@@ -1,39 +1,189 @@
-/* Quran fonts for Obsidian */
-
-/* Uthmanic Hafs font for Arabic ayah content */
 @font-face {
   font-family: "Uthmanic Hafs";
   src: local("KFGQPC HAFS Uthmanic Script"),
-       url("file:///C:/ilmon/Masūdāt/quran_querer/data/fonts/UthmanicHafs1-Ver17.ttf");
-  unicode-range: U+0600-06FF, U+0750-077F, U+08A0-08FF, U+FB50-FDFF, U+FE70-FEFF;
+       local("Uthmanic Hafs"),
+       url("file:///C:/ilmon/Mas%C5%ABd%C4%81t/quran_querer/data/fonts/UthmanicHafs1-Ver17.ttf") format("truetype");
 }
-
-/* Surah Names font for Arabic surah name */
+@font-face {
+  font-family: "Quran Bismillah";
+  src: url("data:font/ttf;base64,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") format("truetype");
+}
 @font-face {
   font-family: "Surah Names";
   src: local("icomoon"),
-       url("file:///C:/ilmon/Masūdāt/quran_querer/data/fonts/surah_names.ttf");
-  unicode-range: U+0600-06FF, U+0750-077F, U+08A0-08FF, U+FB50-FDFF, U+FE70-FEFF;
+       local("Surah Names"),
+       url("file:///C:/ilmon/Mas%C5%ABd%C4%81t/quran_querer/data/fonts/surah_names.ttf") format("truetype");
 }
-
-/* Arabic content in ayah notes */
 .quran-arabic {
   font-family: "Uthmanic Hafs", "KFGQPC HAFS Uthmanic Script", "Traditional Arabic", serif;
   font-size: 1.4em;
   line-height: 1.8;
   direction: rtl;
 }
-
-/* Bismillah callout in surah notes */
-.callout[data-callout="quote"] .callout-title {
-  font-family: "Uthmanic Hafs", "KFGQPC HAFS Uthmanic Script", "Traditional Arabic", serif;
-  font-size: 1.5em;
-  direction: rtl;
+.quran-bismillah {
+  font-family: "Quran Bismillah", "Uthmanic Hafs", serif;
+  font-weight: 400;
+  font-synthesis: none;
 }
-
-/* Surah Arabic name in frontmatter */
+.callout[data-callout="quote"] .quran-bismillah {
+  position: relative;
+  display: inline-block;
+  font-size: 0;
+  line-height: 2;
+  vertical-align: middle;
+}
+.callout[data-callout="quote"] .quran-bismillah > a {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  font-size: 0;
+  font-weight: 400;
+  font-synthesis: none;
+  color: inherit;
+  text-decoration: none;
+}
+.callout[data-callout="quote"] .quran-bismillah::before {
+  content: "\FDFD";
+  font-family: "Quran Bismillah", "Uthmanic Hafs", serif;
+  font-size: 28.8px;
+  font-weight: 400;
+  font-synthesis: none;
+  line-height: 2;
+  direction: rtl;
+  unicode-bidi: isolate;
+  display: inline-block;
+}
+.quran-surah-name {
+  font-family: "Surah Names", serif;
+  font-size: 0;
+  font-weight: 400;
+  font-synthesis: none;
+  direction: ltr;
+  unicode-bidi: isolate;
+  display: inline-block;
+  vertical-align: middle;
+}
+.quran-surah-name::before {
+  font-family: "Surah Names", serif;
+  font-size: 2rem;
+  line-height: 1;
+}
+.quran-surah-name.surah-1::before { content: "\E904"; }
+.quran-surah-name.surah-2::before { content: "\E905"; }
+.quran-surah-name.surah-3::before { content: "\E906"; }
+.quran-surah-name.surah-4::before { content: "\E907"; }
+.quran-surah-name.surah-5::before { content: "\E908"; }
+.quran-surah-name.surah-6::before { content: "\E90B"; }
+.quran-surah-name.surah-7::before { content: "\E90C"; }
+.quran-surah-name.surah-8::before { content: "\E90D"; }
+.quran-surah-name.surah-9::before { content: "\E90E"; }
+.quran-surah-name.surah-10::before { content: "\E90F"; }
+.quran-surah-name.surah-11::before { content: "\E910"; }
+.quran-surah-name.surah-12::before { content: "\E911"; }
+.quran-surah-name.surah-13::before { content: "\E912"; }
+.quran-surah-name.surah-14::before { content: "\E913"; }
+.quran-surah-name.surah-15::before { content: "\E914"; }
+.quran-surah-name.surah-16::before { content: "\E915"; }
+.quran-surah-name.surah-17::before { content: "\E916"; }
+.quran-surah-name.surah-18::before { content: "\E917"; }
+.quran-surah-name.surah-19::before { content: "\E918"; }
+.quran-surah-name.surah-20::before { content: "\E919"; }
+.quran-surah-name.surah-21::before { content: "\E91A"; }
+.quran-surah-name.surah-22::before { content: "\E91B"; }
+.quran-surah-name.surah-23::before { content: "\E91C"; }
+.quran-surah-name.surah-24::before { content: "\E91D"; }
+.quran-surah-name.surah-25::before { content: "\E91E"; }
+.quran-surah-name.surah-26::before { content: "\E91F"; }
+.quran-surah-name.surah-27::before { content: "\E920"; }
+.quran-surah-name.surah-28::before { content: "\E921"; }
+.quran-surah-name.surah-29::before { content: "\E922"; }
+.quran-surah-name.surah-30::before { content: "\E923"; }
+.quran-surah-name.surah-31::before { content: "\E924"; }
+.quran-surah-name.surah-32::before { content: "\E925"; }
+.quran-surah-name.surah-33::before { content: "\E926"; }
+.quran-surah-name.surah-34::before { content: "\E92E"; }
+.quran-surah-name.surah-35::before { content: "\E92F"; }
+.quran-surah-name.surah-36::before { content: "\E930"; }
+.quran-surah-name.surah-37::before { content: "\E931"; }
+.quran-surah-name.surah-38::before { content: "\E909"; }
+.quran-surah-name.surah-39::before { content: "\E90A"; }
+.quran-surah-name.surah-40::before { content: "\E927"; }
+.quran-surah-name.surah-41::before { content: "\E928"; }
+.quran-surah-name.surah-42::before { content: "\E929"; }
+.quran-surah-name.surah-43::before { content: "\E92A"; }
+.quran-surah-name.surah-44::before { content: "\E92B"; }
+.quran-surah-name.surah-45::before { content: "\E92C"; }
+.quran-surah-name.surah-46::before { content: "\E92D"; }
+.quran-surah-name.surah-47::before { content: "\E932"; }
+.quran-surah-name.surah-48::before { content: "\E902"; }
+.quran-surah-name.surah-49::before { content: "\E933"; }
+.quran-surah-name.surah-50::before { content: "\E934"; }
+.quran-surah-name.surah-51::before { content: "\E935"; }
+.quran-surah-name.surah-52::before { content: "\E936"; }
+.quran-surah-name.surah-53::before { content: "\E937"; }
+.quran-surah-name.surah-54::before { content: "\E938"; }
+.quran-surah-name.surah-55::before { content: "\E939"; }
+.quran-surah-name.surah-56::before { content: "\E93A"; }
+.quran-surah-name.surah-57::before { content: "\E93B"; }
+.quran-surah-name.surah-58::before { content: "\E93C"; }
+.quran-surah-name.surah-59::before { content: "\E900"; }
+.quran-surah-name.surah-60::before { content: "\E901"; }
+.quran-surah-name.surah-61::before { content: "\E941"; }
+.quran-surah-name.surah-62::before { content: "\E942"; }
+.quran-surah-name.surah-63::before { content: "\E943"; }
+.quran-surah-name.surah-64::before { content: "\E944"; }
+.quran-surah-name.surah-65::before { content: "\E945"; }
+.quran-surah-name.surah-66::before { content: "\E946"; }
+.quran-surah-name.surah-67::before { content: "\E947"; }
+.quran-surah-name.surah-68::before { content: "\E948"; }
+.quran-surah-name.surah-69::before { content: "\E949"; }
+.quran-surah-name.surah-70::before { content: "\E94A"; }
+.quran-surah-name.surah-71::before { content: "\E94B"; }
+.quran-surah-name.surah-72::before { content: "\E94C"; }
+.quran-surah-name.surah-73::before { content: "\E94D"; }
+.quran-surah-name.surah-74::before { content: "\E94E"; }
+.quran-surah-name.surah-75::before { content: "\E94F"; }
+.quran-surah-name.surah-76::before { content: "\E950"; }
+.quran-surah-name.surah-77::before { content: "\E951"; }
+.quran-surah-name.surah-78::before { content: "\E952"; }
+.quran-surah-name.surah-79::before { content: "\E93D"; }
+.quran-surah-name.surah-80::before { content: "\E93E"; }
+.quran-surah-name.surah-81::before { content: "\E93F"; }
+.quran-surah-name.surah-82::before { content: "\E940"; }
+.quran-surah-name.surah-83::before { content: "\E953"; }
+.quran-surah-name.surah-84::before { content: "\E954"; }
+.quran-surah-name.surah-85::before { content: "\E955"; }
+.quran-surah-name.surah-86::before { content: "\E956"; }
+.quran-surah-name.surah-87::before { content: "\E957"; }
+.quran-surah-name.surah-88::before { content: "\E958"; }
+.quran-surah-name.surah-89::before { content: "\E959"; }
+.quran-surah-name.surah-90::before { content: "\E95A"; }
+.quran-surah-name.surah-91::before { content: "\E95B"; }
+.quran-surah-name.surah-92::before { content: "\E95C"; }
+.quran-surah-name.surah-93::before { content: "\E95D"; }
+.quran-surah-name.surah-94::before { content: "\E95E"; }
+.quran-surah-name.surah-95::before { content: "\E95F"; }
+.quran-surah-name.surah-96::before { content: "\E960"; }
+.quran-surah-name.surah-97::before { content: "\E961"; }
+.quran-surah-name.surah-98::before { content: "\E962"; }
+.quran-surah-name.surah-99::before { content: "\E963"; }
+.quran-surah-name.surah-100::before { content: "\E964"; }
+.quran-surah-name.surah-101::before { content: "\E965"; }
+.quran-surah-name.surah-102::before { content: "\E966"; }
+.quran-surah-name.surah-103::before { content: "\E967"; }
+.quran-surah-name.surah-104::before { content: "\E968"; }
+.quran-surah-name.surah-105::before { content: "\E969"; }
+.quran-surah-name.surah-106::before { content: "\E96A"; }
+.quran-surah-name.surah-107::before { content: "\E96B"; }
+.quran-surah-name.surah-108::before { content: "\E96C"; }
+.quran-surah-name.surah-109::before { content: "\E96D"; }
+.quran-surah-name.surah-110::before { content: "\E96E"; }
+.quran-surah-name.surah-111::before { content: "\E96F"; }
+.quran-surah-name.surah-112::before { content: "\E970"; }
+.quran-surah-name.surah-113::before { content: "\E971"; }
+.quran-surah-name.surah-114::before { content: "\E972"; }
 [data-property-key="surahArabicName"] {
-  font-family: "Surah Names", "Uthmanic Hafs", "Traditional Arabic", serif;
+  font-family: "Uthmanic Hafs", "KFGQPC HAFS Uthmanic Script", "Traditional Arabic", serif;
   font-size: 1.2em;
   direction: rtl;
 }

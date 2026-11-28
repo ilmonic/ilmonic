@@ -4,24 +4,39 @@
     "type": "split",
     "children": [
       {
-        "id": "f821d57d14f1e1c1",
+        "id": "7e658d17c92ead84",
         "type": "tabs",
         "children": [
           {
-            "id": "13495f5f2be1e26f",
+            "id": "bed5f96dea2df324",
             "type": "leaf",
             "state": {
               "type": "markdown",
               "state": {
-                "file": "Mudawwanāt/Punishment As Merciful Sin Remission.md",
+                "file": "Masūdāt/quran_querer/test/golden/v3/ayah-1-1.md",
                 "mode": "source",
                 "source": false
               },
               "icon": "lucide-file",
-              "title": "Punishment As Merciful Sin Remission"
+              "title": "ayah-1-1"
+            }
+          },
+          {
+            "id": "597c0ada508960a6",
+            "type": "leaf",
+            "state": {
+              "type": "markdown",
+              "state": {
+                "file": "Masūdāt/Qur’ān/آل عمران · Ali 'Imran/آل عمران · Ali 'Imran · 11.md",
+                "mode": "preview",
+                "source": false
+              },
+              "icon": "lucide-file",
+              "title": "آل عمران · Ali 'Imran · 11"
             }
           }
-        ]
+        ],
+        "currentTab": 1
       }
     ],
     "direction": "vertical"
@@ -40,7 +55,7 @@
             "state": {
               "type": "search",
               "state": {
-                "query": "",
+                "query": "[aliases: 1:7]",
                 "matchingCase": false,
                 "explainSearch": false,
                 "collapseAll": false,
@@ -79,8 +94,7 @@
               "title": "Files"
             }
           }
-        ],
-        "currentTab": 2
+        ]
       }
     ],
     "direction": "horizontal",
@@ -118,6 +132,28 @@
               },
               "icon": "highlighter",
               "title": "Zotero annotations"
+            }
+          },
+          {
+            "id": "17c14a949187cf4f",
+            "type": "leaf",
+            "state": {
+              "type": "binders-contents",
+              "state": {
+                "folded": []
+              },
+              "icon": "book-open",
+              "title": "Contents"
+            }
+          },
+          {
+            "id": "f169b50774ffadca",
+            "type": "leaf",
+            "state": {
+              "type": "binders-inspector",
+              "state": {},
+              "icon": "sticky-note",
+              "title": "Inspector"
             }
           }
         ],
@@ -183,7 +219,6 @@
             "state": {
               "type": "localgraph",
               "state": {
-                "file": "Mudawwanāt/Punishment As Merciful Sin Remission.md",
                 "options": {
                   "collapse-filter": true,
                   "search": "",
@@ -246,55 +281,55 @@
       "zotlit:Open Zotero library": false
     }
   },
-  "active": "13495f5f2be1e26f",
+  "active": "597c0ada508960a6",
   "lastOpenFiles": [
-    "Masūdāt/quran_querer/scripts/verifyOutput.js.tmp.1596.1795755788448",
-    "Masūdāt/quran_querer/scripts/verifyOutput.js.tmp.1596.1795755770465",
-    "Masūdāt/quran_querer/scripts/checkSurahGlyphs.mjs",
-    "Masūdāt/quran_querer/scripts/checkSurahGlyphs.mjs.tmp.1596.1795755719269",
-    "Masūdāt/quran_querer/test/surahGlyph.test.mjs",
-    "Masūdāt/quran_querer/test/surahGlyph.test.mjs.tmp.1596.1795755652609",
-    "Masūdāt/quran_querer/scripts/statusRun.js.tmp.1596.1795755559807",
-    "Masūdāt/quran_querer/test/cli.test.mjs.tmp.1596.1795755556931",
-    "Masūdāt/quran_querer/test/golden.test.mjs.tmp.1596.1795755554177",
-    "Masūdāt/quran_querer/test/golden.test.mjs.tmp.1596.1795755548979",
-    "Masūdāt/quran_querer/scripts/verifyOutput.js.tmp.1596.1795755545648",
-    "Mudawwanāt/The Boundless Divine Grace.md",
-    "Mudawwanāt/Preparation Is The Perpetual Pursuit.md",
-    "README.md",
-    "The Calamity Of Aberrated Cogitation.md",
-    "الجمعة · Al-Jumu'ah · 5.md",
-    "الفرقان · Al-Furqan · 53.md",
-    "Masūdāt/quran_querer/status/missing-footnote-routes.md",
-    "Masūdāt/quran_querer/status/SPOT_CHECK.md",
-    "Masūdāt/quran_querer/status/user-answers.md",
-    "Masūdāt/quran_querer/status/2-104-layouts.md",
-    "Masūdāt/quran_querer/test/golden/v3/ayah-1-7.md",
-    "Masūdāt/quran_querer/test/golden/ayah-18-66.md",
+    "Masūdāt/Qur’ān/آل عمران · Ali 'Imran/آل عمران · Ali 'Imran · 10.md",
+    "Masūdāt/quran_querer/test/golden/v3/ayah-4-11.md",
     "Masūdāt/quran_querer/test/golden/v3/ayah-1-1.md",
     "Masūdāt/quran_querer/test/golden/v3/ayah-73-1.md",
-    "Masūdāt/quran_querer/test/golden/v3/ayah-18-66.md",
-    "Masūdāt/quran_querer/test/golden/v3/surah-9.md",
-    "Masūdāt/quran_querer/test/golden/v3/surah-1.md",
-    "Masūdāt/quran_querer/test/golden/v2/ayah-73-3.md",
-    "Masūdāt/quran_querer/test/golden/v2/ayah-18-66.md",
+    "Masūdāt/Qur’ān/آل عمران · Ali 'Imran/آل عمران · Ali 'Imran · 11.md",
+    "Masūdāt/quran_querer/test/golden/v3/ayah-9-1.md",
+    "Masūdāt/Qur’ān/الفاتحة · Al-Fatihah/الفاتحة · Al-Fatihah · 7.md",
+    "Masūdāt/quran_querer/status/PROGRESS.md.tmp.6000.1795888506945",
+    "Masūdāt/quran_querer/test/golden/v3/ayah-1-7.md",
+    "Arkhīf/Murfaqāt/20261127 - branding, maybe, idk.png",
+    "Masūdāt/quran_querer/status/finish-real-font-fix-preview.log",
+    "Masūdāt/quran_querer/status/finish-real-font-fix-tests.log",
+    "Masūdāt/Qur’ān/الفاتحة · Al-Fatihah/الفاتحة · Al-Fatihah.md",
+    "Masūdāt/quran_querer/status/finish-deploy-dry-run.log",
+    "Masūdāt/quran_querer/status/finish-deploy-tests.log",
     "Masūdāt/quran_querer/test/golden/v3/ayah-2-104.md",
-    "Masūdāt/quran_querer/test/golden/v3/surah-73.md",
-    "Masūdāt/quran_querer/test/golden/baseline/ayah-73-1.md",
-    "Masūdāt/quran_querer/test/golden/baseline/ayah-1-1.md",
-    "Masūdāt/quran_querer/test/golden/baseline/surah-9.md",
-    "Masūdāt/quran_querer/test/golden/baseline/surah-1.md",
-    "Arkhīf/Murfaqāt/Tagging_with_Templates.png",
-    "Arkhīf/Murfaqāt/Pasted image 20261018164155.png",
-    "Arkhīf/Murfaqāt/11012026 - examtomorrowbutthisishype.png",
+    "Untitled.md",
+    "Masūdāt/quran_querer/CONSTITUTION.md.tmp.6000.1795880850194",
+    "Masūdāt/quran_querer/status/finish-restage-check.log",
+    "Masūdāt/quran_querer/status/finish-restage-verify-output.log",
+    "Masūdāt/quran_querer/status/finish-restage.log",
+    "Masūdāt/quran_querer/status/finish-template-preview.log",
+    "Masūdāt/quran_querer/status/PROGRESS.md",
+    "chapter 11.md",
+    "ILM                                      ONIC.md",
+    "Arkhīf/Murfaqāt/20261127 - oneDayEventually.jpg",
     "Arkhīf/Murfaqāt/20261107 - perfectedtheliteratureflow.png",
+    "Arkhīf/Murfaqāt/20261101 - examtomorrowbutthisishype.png",
+    "Arkhīf/Murfaqāt/Tagging_with_Templates.png",
+    "Arkhīf/Murfaqāt/notes.png",
+    "Masūdāt/Journals/261127 - Sovereignty, my deepest desire.md",
+    "Masūdāt/Journals/261029 - Initial Architecture Idea.md",
+    "Masūdāt/Journals/261116 - Mid November Transitions.md",
+    "Masūdāt/Ilmonic/The Work I've Done So Far.md",
+    "Masūdāt/Ilmonic/Reasons Behinds Ilmonic.md",
+    "Masūdāt/Ilmonic/amazingly it's really that interseting.md",
+    "Masūdāt/Ilmonic/What does this note do even.md",
+    "how exhortation came about.md",
+    "Masūdāt/Ilmonic/Ilmonic.md",
+    "Masūdāt/quran_querer/LINK_CHANGES.md",
+    "Masūdāt/quran_querer/TEMPLATES.md",
+    "Masūdāt/quran_querer/status/task8-step1.md",
     "Masūdāt/Journals/WIN_20261023_16_19_19_Pro.jpg",
     "Arkhīf/Murfaqāt/Pasted image 20261020104214.png",
     "Arkhīf/Murfaqāt/Pasted image 20261116085324.png",
     "Arkhīf/Lawḥāt/11062026 - Ilmon'sVaultStructure.canvas",
     "Arkhīf/20261107 - perfectedtheliteratureflow.png",
-    "20261107 - perfectedtheliteratureflow.png",
-    "Murfaqāt/20261107 - perfectedtheliteratureflow.png",
     "Tiesin Workflow Overview V1.canvas"
   ]
 }

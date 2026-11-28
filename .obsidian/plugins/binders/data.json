@@ -1,0 +1,99 @@
+{
+  "orderExplorer": true,
+  "openOnClick": true,
+  "hideBinderNotes": true,
+  "explorerLabels": true,
+  "titleProp": "title",
+  "synopsisProp": "synopsis",
+  "statusProp": "status",
+  "labelProp": "label",
+  "targetProp": "target",
+  "storyDateProp": "story-date",
+  "storyOrderProp": "story-order",
+  "notesProp": "notes",
+  "labels": [
+    {
+      "name": "Red",
+      "color": "red"
+    },
+    {
+      "name": "Orange",
+      "color": "orange"
+    },
+    {
+      "name": "Yellow",
+      "color": "yellow"
+    },
+    {
+      "name": "Green",
+      "color": "green"
+    },
+    {
+      "name": "Cyan",
+      "color": "cyan"
+    },
+    {
+      "name": "Blue",
+      "color": "blue"
+    },
+    {
+      "name": "Purple",
+      "color": "purple"
+    },
+    {
+      "name": "Pink",
+      "color": "pink"
+    }
+  ],
+  "statuses": [
+    "Idea",
+    "Draft",
+    "Revised",
+    "Done"
+  ],
+  "outlinerColumns": [
+    {
+      "id": "label"
+    },
+    {
+      "id": "status"
+    },
+    {
+      "id": "words"
+    }
+  ],
+  "compile": {
+    "separator": "* * *",
+    "folderHeadings": true,
+    "sceneHeadings": false,
+    "title": true,
+    "stripComments": true,
+    "stripTabs": true
+  },
+  "compiled": {},
+  "compiledTo": {},
+  "exportsFolder": "Exports",
+  "stylesFolder": "Export styles",
+  "authorName": "ilmonic",
+  "contact": "",
+  "exportKind": "manuscript",
+  "exportFile": "docx",
+  "exportPaper": "letter",
+  "exportStyle": "",
+  "exportMatter": false,
+  "exportOutside": true,
+  "exportSnapshots": true,
+  "tabParagraphs": true,
+  "indentParagraphs": false,
+  "sidePanes": true,
+  "focusTypewriter": true,
+  "focusPlace": false,
+  "focusNumbers": false,
+  "focusDim": true,
+  "focusDark": true,
+  "focusNeighbours": false,
+  "focusGoal": 0,
+  "focusFullscreen": false,
+  "bookWords": true,
+  "recordProgress": true
+}

@@ -4,5 +4,8 @@
   "baseFontSize": 18,
   "theme": "obsidian",
   "interfaceFontFamily": "Segoe UI",
-  "showRibbon": true
+  "showRibbon": true,
+  "enabledCssSnippets": [
+    "quran"
+  ]
 }
