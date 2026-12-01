@@ -1,0 +1,29 @@
+---
+aliases:
+  - 48:11
+  - Surah Al-Fath, verse 11
+  - Qur'an 48:11
+  - The nomadic Arabs
+  - who stayed behind
+  - will say to you O Prophet
+  - We were preoccupied with our wealth and families
+  - so ask for forgiveness for us
+  - They say with their tongues what is not in their hearts
+  - Say
+  - Who then can stand between you and Allah in any way
+  - if He intends harm or benefit for you
+  - In fact
+  - Allah is All-Aware of what you do
+tags:
+  - noteType/reference
+  - subjectType/ayah
+surahName: "[[Marājiʿ/Qur’ān/الفتح · Al-Fath/الفتح · Al-Fath|Al-Fath]]"
+surahArabicName: "[الفتح](https://quran.com/48)"
+surahNumber: 48
+ayahNumber: 11
+arabicContent: سَيَقُولُ لَكَ ٱلْمُخَلَّفُونَ مِنَ ٱلْأَعْرَابِ شَغَلَتْنَآ أَمْوَٰلُنَا وَأَهْلُونَا فَٱسْتَغْفِرْ لَنَا ۚ يَقُولُونَ بِأَلْسِنَتِهِم مَّا لَيْسَ فِى قُلُوبِهِمْ ۚ قُلْ فَمَن يَمْلِكُ لَكُم مِّنَ ٱللَّهِ شَيْـًٔا إِنْ أَرَادَ بِكُمْ ضَرًّا أَوْ أَرَادَ بِكُمْ نَفْعًۢا ۚ بَلْ كَانَ ٱللَّهُ بِمَا تَعْمَلُونَ خَبِيرًۢا
+---
+> [!quote] <span class="quran-bismillah">[بِسْمِ ٱللَّهِ ٱلرَّحْمَـٰنِ ٱلرَّحِيمِ](https://quran.com/48/11)</span>
+> <span class="quran-arabic">سَيَقُولُ لَكَ ٱلْمُخَلَّفُونَ مِنَ ٱلْأَعْرَابِ شَغَلَتْنَآ أَمْوَٰلُنَا وَأَهْلُونَا فَٱسْتَغْفِرْ لَنَا ۚ يَقُولُونَ بِأَلْسِنَتِهِم مَّا لَيْسَ فِى قُلُوبِهِمْ ۚ قُلْ فَمَن يَمْلِكُ لَكُم مِّنَ ٱللَّهِ شَيْـًٔا إِنْ أَرَادَ بِكُمْ ضَرًّا أَوْ أَرَادَ بِكُمْ نَفْعًۢا ۚ بَلْ كَانَ ٱللَّهُ بِمَا تَعْمَلُونَ خَبِيرًۢا</span>
+>
+> The nomadic Arabs, who stayed behind, will say to you ˹O Prophet˺, “We were preoccupied with our wealth and families, so ask for forgiveness for us.” They say with their tongues what is not in their hearts. Say, “Who then can stand between you and Allah in any way, if He intends harm or benefit for you? In fact, Allah is All-Aware of what you do.

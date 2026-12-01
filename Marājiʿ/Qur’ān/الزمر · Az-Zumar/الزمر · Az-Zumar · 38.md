@@ -1,0 +1,30 @@
+---
+aliases:
+  - 39:38
+  - Surah Az-Zumar, verse 38
+  - Qur'an 39:38
+  - If you ask them O Prophet who created the heavens and the earth
+  - they will certainly say
+  - Allah
+  - Ask them
+  - Consider then whatever idols you invoke besides Allah
+  - if it was Allah’s Will to harm me
+  - could they undo that harm
+  - Or if He willed some mercy for me
+  - could they withhold His mercy
+  - Say
+  - Allah is sufficient for me
+  - In Him alone the faithful put their trust
+tags:
+  - noteType/reference
+  - subjectType/ayah
+surahName: "[[Marājiʿ/Qur’ān/الزمر · Az-Zumar/الزمر · Az-Zumar|Az-Zumar]]"
+surahArabicName: "[الزمر](https://quran.com/39)"
+surahNumber: 39
+ayahNumber: 38
+arabicContent: وَلَئِن سَأَلْتَهُم مَّنْ خَلَقَ ٱلسَّمَـٰوَٰتِ وَٱلْأَرْضَ لَيَقُولُنَّ ٱللَّهُ ۚ قُلْ أَفَرَءَيْتُم مَّا تَدْعُونَ مِن دُونِ ٱللَّهِ إِنْ أَرَادَنِىَ ٱللَّهُ بِضُرٍّ هَلْ هُنَّ كَـٰشِفَـٰتُ ضُرِّهِۦٓ أَوْ أَرَادَنِى بِرَحْمَةٍ هَلْ هُنَّ مُمْسِكَـٰتُ رَحْمَتِهِۦ ۚ قُلْ حَسْبِىَ ٱللَّهُ ۖ عَلَيْهِ يَتَوَكَّلُ ٱلْمُتَوَكِّلُونَ
+---
+> [!quote] <span class="quran-bismillah">[بِسْمِ ٱللَّهِ ٱلرَّحْمَـٰنِ ٱلرَّحِيمِ](https://quran.com/39/38)</span>
+> <span class="quran-arabic">وَلَئِن سَأَلْتَهُم مَّنْ خَلَقَ ٱلسَّمَـٰوَٰتِ وَٱلْأَرْضَ لَيَقُولُنَّ ٱللَّهُ ۚ قُلْ أَفَرَءَيْتُم مَّا تَدْعُونَ مِن دُونِ ٱللَّهِ إِنْ أَرَادَنِىَ ٱللَّهُ بِضُرٍّ هَلْ هُنَّ كَـٰشِفَـٰتُ ضُرِّهِۦٓ أَوْ أَرَادَنِى بِرَحْمَةٍ هَلْ هُنَّ مُمْسِكَـٰتُ رَحْمَتِهِۦ ۚ قُلْ حَسْبِىَ ٱللَّهُ ۖ عَلَيْهِ يَتَوَكَّلُ ٱلْمُتَوَكِّلُونَ</span>
+>
+> If you ask them ˹O Prophet˺ who created the heavens and the earth, they will certainly say, “Allah!” Ask ˹them˺, “Consider then whatever ˹idols˺ you invoke besides Allah: if it was Allah’s Will to harm me, could they undo that harm? Or if He willed ˹some˺ mercy for me, could they withhold His mercy?” Say, “Allah is sufficient for me. In Him ˹alone˺ the faithful put their trust.”

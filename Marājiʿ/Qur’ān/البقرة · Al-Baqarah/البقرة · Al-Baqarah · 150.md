@@ -1,0 +1,27 @@
+---
+aliases:
+  - 2:150
+  - Surah Al-Baqarah, verse 150
+  - Qur'an 2:150
+  - Wherever you are O Prophet
+  - turn your face towards the Sacred Mosque
+  - And wherever you believers are
+  - face towards it
+  - so that people will have no argument against you
+  - except the wrongdoers among them
+  - Do not fear them
+  - fear Me
+  - so that I may continue to perfect My favour upon you and so you may be rightly guided
+tags:
+  - noteType/reference
+  - subjectType/ayah
+surahName: "[[Marājiʿ/Qur’ān/البقرة · Al-Baqarah/البقرة · Al-Baqarah|Al-Baqarah]]"
+surahArabicName: "[البقرة](https://quran.com/2)"
+surahNumber: 2
+ayahNumber: 150
+arabicContent: وَمِنْ حَيْثُ خَرَجْتَ فَوَلِّ وَجْهَكَ شَطْرَ ٱلْمَسْجِدِ ٱلْحَرَامِ ۚ وَحَيْثُ مَا كُنتُمْ فَوَلُّوا۟ وُجُوهَكُمْ شَطْرَهُۥ لِئَلَّا يَكُونَ لِلنَّاسِ عَلَيْكُمْ حُجَّةٌ إِلَّا ٱلَّذِينَ ظَلَمُوا۟ مِنْهُمْ فَلَا تَخْشَوْهُمْ وَٱخْشَوْنِى وَلِأُتِمَّ نِعْمَتِى عَلَيْكُمْ وَلَعَلَّكُمْ تَهْتَدُونَ
+---
+> [!quote] <span class="quran-bismillah">[بِسْمِ ٱللَّهِ ٱلرَّحْمَـٰنِ ٱلرَّحِيمِ](https://quran.com/2/150)</span>
+> <span class="quran-arabic">وَمِنْ حَيْثُ خَرَجْتَ فَوَلِّ وَجْهَكَ شَطْرَ ٱلْمَسْجِدِ ٱلْحَرَامِ ۚ وَحَيْثُ مَا كُنتُمْ فَوَلُّوا۟ وُجُوهَكُمْ شَطْرَهُۥ لِئَلَّا يَكُونَ لِلنَّاسِ عَلَيْكُمْ حُجَّةٌ إِلَّا ٱلَّذِينَ ظَلَمُوا۟ مِنْهُمْ فَلَا تَخْشَوْهُمْ وَٱخْشَوْنِى وَلِأُتِمَّ نِعْمَتِى عَلَيْكُمْ وَلَعَلَّكُمْ تَهْتَدُونَ</span>
+>
+> Wherever you are ˹O Prophet˺, turn your face towards the Sacred Mosque. And wherever you ˹believers˺ are, face towards it, so that people will have no argument against you, except the wrongdoers among them. Do not fear them; fear Me, so that I may ˹continue to˺ perfect My favour upon you and so you may be ˹rightly˺ guided.

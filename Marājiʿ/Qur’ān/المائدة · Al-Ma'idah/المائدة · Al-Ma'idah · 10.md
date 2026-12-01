@@ -1,0 +1,20 @@
+---
+aliases:
+  - 5:10
+  - Surah Al-Ma'idah, verse 10
+  - Qur'an 5:10
+  - As for those who disbelieve and deny Our signs
+  - they are the residents of the Hellfire
+tags:
+  - noteType/reference
+  - subjectType/ayah
+surahName: "[[Marājiʿ/Qur’ān/المائدة · Al-Ma'idah/المائدة · Al-Ma'idah|Al-Ma'idah]]"
+surahArabicName: "[المائدة](https://quran.com/5)"
+surahNumber: 5
+ayahNumber: 10
+arabicContent: وَٱلَّذِينَ كَفَرُوا۟ وَكَذَّبُوا۟ بِـَٔايَـٰتِنَآ أُو۟لَـٰٓئِكَ أَصْحَـٰبُ ٱلْجَحِيمِ
+---
+> [!quote] <span class="quran-bismillah">[بِسْمِ ٱللَّهِ ٱلرَّحْمَـٰنِ ٱلرَّحِيمِ](https://quran.com/5/10)</span>
+> <span class="quran-arabic">وَٱلَّذِينَ كَفَرُوا۟ وَكَذَّبُوا۟ بِـَٔايَـٰتِنَآ أُو۟لَـٰٓئِكَ أَصْحَـٰبُ ٱلْجَحِيمِ</span>
+>
+> As for those who disbelieve and deny Our signs, they are the residents of the Hellfire.

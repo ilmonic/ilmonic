@@ -1,0 +1,19 @@
+---
+aliases:
+  - 37:139
+  - Surah As-Saffat, verse 139
+  - Qur'an 37:139
+  - And Jonah was indeed one of the messengers
+tags:
+  - noteType/reference
+  - subjectType/ayah
+surahName: "[[Marājiʿ/Qur’ān/الصافات · As-Saffat/الصافات · As-Saffat|As-Saffat]]"
+surahArabicName: "[الصافات](https://quran.com/37)"
+surahNumber: 37
+ayahNumber: 139
+arabicContent: وَإِنَّ يُونُسَ لَمِنَ ٱلْمُرْسَلِينَ
+---
+> [!quote] <span class="quran-bismillah">[بِسْمِ ٱللَّهِ ٱلرَّحْمَـٰنِ ٱلرَّحِيمِ](https://quran.com/37/139)</span>
+> <span class="quran-arabic">وَإِنَّ يُونُسَ لَمِنَ ٱلْمُرْسَلِينَ</span>
+>
+> And Jonah was indeed one of the messengers.

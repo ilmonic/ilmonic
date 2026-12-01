@@ -1,0 +1,22 @@
+---
+aliases:
+  - 11:10
+  - Surah Hud, verse 10
+  - Qur'an 11:10
+  - But if We give them a taste of prosperity after being touched with adversity
+  - they say
+  - My ills are gone
+  - and become totally prideful and boastful
+tags:
+  - noteType/reference
+  - subjectType/ayah
+surahName: "[[Marājiʿ/Qur’ān/هود · Hud/هود · Hud|Hud]]"
+surahArabicName: "[هود](https://quran.com/11)"
+surahNumber: 11
+ayahNumber: 10
+arabicContent: وَلَئِنْ أَذَقْنَـٰهُ نَعْمَآءَ بَعْدَ ضَرَّآءَ مَسَّتْهُ لَيَقُولَنَّ ذَهَبَ ٱلسَّيِّـَٔاتُ عَنِّىٓ ۚ إِنَّهُۥ لَفَرِحٌ فَخُورٌ
+---
+> [!quote] <span class="quran-bismillah">[بِسْمِ ٱللَّهِ ٱلرَّحْمَـٰنِ ٱلرَّحِيمِ](https://quran.com/11/10)</span>
+> <span class="quran-arabic">وَلَئِنْ أَذَقْنَـٰهُ نَعْمَآءَ بَعْدَ ضَرَّآءَ مَسَّتْهُ لَيَقُولَنَّ ذَهَبَ ٱلسَّيِّـَٔاتُ عَنِّىٓ ۚ إِنَّهُۥ لَفَرِحٌ فَخُورٌ</span>
+>
+> But if We give them a taste of prosperity after being touched with adversity, they say, “My ills are gone,” and become totally prideful and boastful,

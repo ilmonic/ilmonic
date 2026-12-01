@@ -1,0 +1,23 @@
+---
+aliases:
+  - 5:71
+  - Surah Al-Ma'idah, verse 71
+  - Qur'an 5:71
+  - They thought there would be no consequences
+  - so they turned a blind eye and a deaf ear
+  - Yet Allah turned to them in forgiveness after their repentance
+  - but again many became blind and deaf
+  - And Allah is All-Seeing of what they do
+tags:
+  - noteType/reference
+  - subjectType/ayah
+surahName: "[[Marājiʿ/Qur’ān/المائدة · Al-Ma'idah/المائدة · Al-Ma'idah|Al-Ma'idah]]"
+surahArabicName: "[المائدة](https://quran.com/5)"
+surahNumber: 5
+ayahNumber: 71
+arabicContent: وَحَسِبُوٓا۟ أَلَّا تَكُونَ فِتْنَةٌ فَعَمُوا۟ وَصَمُّوا۟ ثُمَّ تَابَ ٱللَّهُ عَلَيْهِمْ ثُمَّ عَمُوا۟ وَصَمُّوا۟ كَثِيرٌ مِّنْهُمْ ۚ وَٱللَّهُ بَصِيرٌۢ بِمَا يَعْمَلُونَ
+---
+> [!quote] <span class="quran-bismillah">[بِسْمِ ٱللَّهِ ٱلرَّحْمَـٰنِ ٱلرَّحِيمِ](https://quran.com/5/71)</span>
+> <span class="quran-arabic">وَحَسِبُوٓا۟ أَلَّا تَكُونَ فِتْنَةٌ فَعَمُوا۟ وَصَمُّوا۟ ثُمَّ تَابَ ٱللَّهُ عَلَيْهِمْ ثُمَّ عَمُوا۟ وَصَمُّوا۟ كَثِيرٌ مِّنْهُمْ ۚ وَٱللَّهُ بَصِيرٌۢ بِمَا يَعْمَلُونَ</span>
+>
+> They thought there would be no consequences, so they turned a blind eye and a deaf ear. Yet Allah turned to them in forgiveness ˹after their repentance˺, but again many became blind and deaf. And Allah is All-Seeing of what they do.

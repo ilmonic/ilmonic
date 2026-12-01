@@ -14,7 +14,7 @@ In working towards both objectives mentioned above, the notes will have to be:
 3. **Refined Candor**: Polished, Unvarnished and Visually-appealing *(publishing objective, this is purely for my own enjoyment)*
 
 In the pursuit of the much anticipated *(yet somehow sudden)* epiphanies there must be a reliable system to follow. I will of course outsource the thinking on that to:
-4. **Luhmann's Zettlekasten System**: Implying three types of notes *(fleeting `Masūdāt`, literature `Mudawwanāt` and permanent)*, a system that proves itself over and over again.
+4. **Luhmann's Zettelkasten System**: Implying three types of notes *(literature `Mudawwanāt` and permanent)*, a system that proves itself over and over again. *(for the fleeting that's a separate irrelevant flow)*
 
 And to fulfill the publishing criteria, as well as the credibility for my own most often lacking speech:
 5. **Traceability**: All claims are referenced and instantly clearly verifiable. With "**References**" having their own established ecosystems *(`Marājiʿ`)*.
@@ -34,7 +34,7 @@ That is ONLY serving as a navigational anchor *(as well as cool factor, very imp
 | `Arkhīf/`     | أرشيف  | archive         | Everything that is not a note. Contains `Murfaqāt/`, `Qawālib/`, `Sijillāt/` and `Lawḥāt/`                                         |
 | `Marājiʿ/`    | مراجع  | references      | Markdown notes about one specific work, person, concept or domain                                                                  |
 | `Mudawwanāt/` | مدونات | written records | Markdown notes of type `literature`, with their own template. Permanent notes are not here, they live in the root                  |
-| `Masūdāt/`    | مسودات | drafts          | Unpublished *(gitignored)*, unfinished writing. No template, no required references. Promoted to the root *(permanent)* or deleted |
+
 *`Arkhīf`* contains all that's excluded from search. But serves in the creation *(`Qawālib`)*, querying *(`Sijillāt`)* and organizations *(`Lawḥāt`)* of the notes and their references.
 
 | Subfolder          | Arabic | Meaning     | Holds                                                                         |

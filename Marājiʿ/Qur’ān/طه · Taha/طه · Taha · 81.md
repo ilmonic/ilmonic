@@ -1,0 +1,23 @@
+---
+aliases:
+  - 20:81
+  - Surah Taha, verse 81
+  - Qur'an 20:81
+  - Saying
+  - Eat from the good things We have provided for you
+  - but do not transgress in them
+  - or My wrath will befall you
+  - And whoever My wrath befalls is certainly doomed
+tags:
+  - noteType/reference
+  - subjectType/ayah
+surahName: "[[Marājiʿ/Qur’ān/طه · Taha/طه · Taha|Taha]]"
+surahArabicName: "[طه](https://quran.com/20)"
+surahNumber: 20
+ayahNumber: 81
+arabicContent: كُلُوا۟ مِن طَيِّبَـٰتِ مَا رَزَقْنَـٰكُمْ وَلَا تَطْغَوْا۟ فِيهِ فَيَحِلَّ عَلَيْكُمْ غَضَبِى ۖ وَمَن يَحْلِلْ عَلَيْهِ غَضَبِى فَقَدْ هَوَىٰ
+---
+> [!quote] <span class="quran-bismillah">[بِسْمِ ٱللَّهِ ٱلرَّحْمَـٰنِ ٱلرَّحِيمِ](https://quran.com/20/81)</span>
+> <span class="quran-arabic">كُلُوا۟ مِن طَيِّبَـٰتِ مَا رَزَقْنَـٰكُمْ وَلَا تَطْغَوْا۟ فِيهِ فَيَحِلَّ عَلَيْكُمْ غَضَبِى ۖ وَمَن يَحْلِلْ عَلَيْهِ غَضَبِى فَقَدْ هَوَىٰ</span>
+>
+> ˹Saying,˺ “Eat from the good things We have provided for you, but do not transgress in them, or My wrath will befall you. And whoever My wrath befalls is certainly doomed.

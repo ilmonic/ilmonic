@@ -1,0 +1,36 @@
+---
+aliases:
+  - 2:187
+  - Surah Al-Baqarah, verse 187
+  - Qur'an 2:187
+  - It has been made permissible for you to be intimate with your wives during the nights preceding the fast
+  - Your spouses are a garment for you as you are for them
+  - Allah knows that you were deceiving yourselves
+  - So He has accepted your repentance and pardoned you
+  - So now you may be intimate with them and seek what Allah has prescribed for you
+  - You may eat and drink until you see the light of dawn breaking the darkness of night
+  - then complete the fast until nightfall
+  - Do not be intimate with your spouses while you are meditating in the mosques
+  - These are the limits set by Allah
+  - so do not exceed them
+  - This is how Allah makes His revelations clear to people
+  - so they may become mindful of Him
+tags:
+  - noteType/reference
+  - subjectType/ayah
+surahName: "[[Marājiʿ/Qur’ān/البقرة · Al-Baqarah/البقرة · Al-Baqarah|Al-Baqarah]]"
+surahArabicName: "[البقرة](https://quran.com/2)"
+surahNumber: 2
+ayahNumber: 187
+arabicContent: أُحِلَّ لَكُمْ لَيْلَةَ ٱلصِّيَامِ ٱلرَّفَثُ إِلَىٰ نِسَآئِكُمْ ۚ هُنَّ لِبَاسٌ لَّكُمْ وَأَنتُمْ لِبَاسٌ لَّهُنَّ ۗ عَلِمَ ٱللَّهُ أَنَّكُمْ كُنتُمْ تَخْتَانُونَ أَنفُسَكُمْ فَتَابَ عَلَيْكُمْ وَعَفَا عَنكُمْ ۖ فَٱلْـَٔـٰنَ بَـٰشِرُوهُنَّ وَٱبْتَغُوا۟ مَا كَتَبَ ٱللَّهُ لَكُمْ ۚ وَكُلُوا۟ وَٱشْرَبُوا۟ حَتَّىٰ يَتَبَيَّنَ لَكُمُ ٱلْخَيْطُ ٱلْأَبْيَضُ مِنَ ٱلْخَيْطِ ٱلْأَسْوَدِ مِنَ ٱلْفَجْرِ ۖ ثُمَّ أَتِمُّوا۟ ٱلصِّيَامَ إِلَى ٱلَّيْلِ ۚ وَلَا تُبَـٰشِرُوهُنَّ وَأَنتُمْ عَـٰكِفُونَ فِى ٱلْمَسَـٰجِدِ ۗ تِلْكَ حُدُودُ ٱللَّهِ فَلَا تَقْرَبُوهَا ۗ كَذَٰلِكَ يُبَيِّنُ ٱللَّهُ ءَايَـٰتِهِۦ لِلنَّاسِ لَعَلَّهُمْ يَتَّقُونَ
+---
+> [!quote] <span class="quran-bismillah">[بِسْمِ ٱللَّهِ ٱلرَّحْمَـٰنِ ٱلرَّحِيمِ](https://quran.com/2/187)</span>
+> <span class="quran-arabic">أُحِلَّ لَكُمْ لَيْلَةَ ٱلصِّيَامِ ٱلرَّفَثُ إِلَىٰ نِسَآئِكُمْ ۚ هُنَّ لِبَاسٌ لَّكُمْ وَأَنتُمْ لِبَاسٌ لَّهُنَّ ۗ عَلِمَ ٱللَّهُ أَنَّكُمْ كُنتُمْ تَخْتَانُونَ أَنفُسَكُمْ فَتَابَ عَلَيْكُمْ وَعَفَا عَنكُمْ ۖ فَٱلْـَٔـٰنَ بَـٰشِرُوهُنَّ وَٱبْتَغُوا۟ مَا كَتَبَ ٱللَّهُ لَكُمْ ۚ وَكُلُوا۟ وَٱشْرَبُوا۟ حَتَّىٰ يَتَبَيَّنَ لَكُمُ ٱلْخَيْطُ ٱلْأَبْيَضُ مِنَ ٱلْخَيْطِ ٱلْأَسْوَدِ مِنَ ٱلْفَجْرِ ۖ ثُمَّ أَتِمُّوا۟ ٱلصِّيَامَ إِلَى ٱلَّيْلِ ۚ وَلَا تُبَـٰشِرُوهُنَّ وَأَنتُمْ عَـٰكِفُونَ فِى ٱلْمَسَـٰجِدِ ۗ تِلْكَ حُدُودُ ٱللَّهِ فَلَا تَقْرَبُوهَا ۗ كَذَٰلِكَ يُبَيِّنُ ٱللَّهُ ءَايَـٰتِهِۦ لِلنَّاسِ لَعَلَّهُمْ يَتَّقُونَ</span>
+>
+> It has been made permissible for you to be intimate with your wives during the nights preceding the fast. Your spouses are a garment[^1] for you as you are for them. Allah knows that you were deceiving yourselves.[^2] So He has accepted your repentance and pardoned you. So now you may be intimate with them and seek what Allah has prescribed for you.[^3] ˹You may˺ eat and drink until you see the light of dawn breaking the darkness of night, then complete the fast until nightfall. Do not be intimate with your spouses while you are meditating in the mosques. These are the limits set by Allah, so do not exceed them. This is how Allah makes His revelations clear to people, so they may become mindful ˹of Him˺.
+
+[^1]: “Garment” (libâs) is a metaphor for comfort, chastity, and protection.
+
+[^2]: Initially, intimate relations during the night of Ramaḍân were not permissible. Since some Muslims could not resist not having intercourse with their spouses, this verse was revealed allowing intimacy during the nights preceding the fast.
+
+[^3]: This implies offspring.

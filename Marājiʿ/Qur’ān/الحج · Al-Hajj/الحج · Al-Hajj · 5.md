@@ -1,0 +1,45 @@
+---
+aliases:
+  - 22:5
+  - Surah Al-Hajj, verse 5
+  - Qur'an 22:5
+  - O humanity
+  - If you are in doubt about the Resurrection
+  - then know that We did create you from dust
+  - then from a sperm-drop
+  - then developed you into a clinging clot of blood
+  - then a lump of flesh
+  - fully formed or unformed
+  - in order to demonstrate Our power to you
+  - Then We settle whatever embryo We will in the womb for an appointed term
+  - then bring you forth as infants
+  - so that you may reach your prime
+  - Some of you may die young
+  - while others are left to reach the most feeble stage of life so that they may know nothing after having known much
+  - And you see the earth lifeless
+  - but as soon as We send down rain upon it
+  - it begins to stir to life and swell
+  - producing every type of pleasant plant
+tags:
+  - noteType/reference
+  - subjectType/ayah
+surahName: "[[Marājiʿ/Qur’ān/الحج · Al-Hajj/الحج · Al-Hajj|Al-Hajj]]"
+surahArabicName: "[الحج](https://quran.com/22)"
+surahNumber: 22
+ayahNumber: 5
+arabicContent: يَـٰٓأَيُّهَا ٱلنَّاسُ إِن كُنتُمْ فِى رَيْبٍ مِّنَ ٱلْبَعْثِ فَإِنَّا خَلَقْنَـٰكُم مِّن تُرَابٍ ثُمَّ مِن نُّطْفَةٍ ثُمَّ مِنْ عَلَقَةٍ ثُمَّ مِن مُّضْغَةٍ مُّخَلَّقَةٍ وَغَيْرِ مُخَلَّقَةٍ لِّنُبَيِّنَ لَكُمْ ۚ وَنُقِرُّ فِى ٱلْأَرْحَامِ مَا نَشَآءُ إِلَىٰٓ أَجَلٍ مُّسَمًّى ثُمَّ نُخْرِجُكُمْ طِفْلًا ثُمَّ لِتَبْلُغُوٓا۟ أَشُدَّكُمْ ۖ وَمِنكُم مَّن يُتَوَفَّىٰ وَمِنكُم مَّن يُرَدُّ إِلَىٰٓ أَرْذَلِ ٱلْعُمُرِ لِكَيْلَا يَعْلَمَ مِنۢ بَعْدِ عِلْمٍ شَيْـًٔا ۚ وَتَرَى ٱلْأَرْضَ هَامِدَةً فَإِذَآ أَنزَلْنَا عَلَيْهَا ٱلْمَآءَ ٱهْتَزَّتْ وَرَبَتْ وَأَنۢبَتَتْ مِن كُلِّ زَوْجٍۭ بَهِيجٍ
+---
+> [!quote] <span class="quran-bismillah">[بِسْمِ ٱللَّهِ ٱلرَّحْمَـٰنِ ٱلرَّحِيمِ](https://quran.com/22/5)</span>
+> <span class="quran-arabic">يَـٰٓأَيُّهَا ٱلنَّاسُ إِن كُنتُمْ فِى رَيْبٍ مِّنَ ٱلْبَعْثِ فَإِنَّا خَلَقْنَـٰكُم مِّن تُرَابٍ ثُمَّ مِن نُّطْفَةٍ ثُمَّ مِنْ عَلَقَةٍ ثُمَّ مِن مُّضْغَةٍ مُّخَلَّقَةٍ وَغَيْرِ مُخَلَّقَةٍ لِّنُبَيِّنَ لَكُمْ ۚ وَنُقِرُّ فِى ٱلْأَرْحَامِ مَا نَشَآءُ إِلَىٰٓ أَجَلٍ مُّسَمًّى ثُمَّ نُخْرِجُكُمْ طِفْلًا ثُمَّ لِتَبْلُغُوٓا۟ أَشُدَّكُمْ ۖ وَمِنكُم مَّن يُتَوَفَّىٰ وَمِنكُم مَّن يُرَدُّ إِلَىٰٓ أَرْذَلِ ٱلْعُمُرِ لِكَيْلَا يَعْلَمَ مِنۢ بَعْدِ عِلْمٍ شَيْـًٔا ۚ وَتَرَى ٱلْأَرْضَ هَامِدَةً فَإِذَآ أَنزَلْنَا عَلَيْهَا ٱلْمَآءَ ٱهْتَزَّتْ وَرَبَتْ وَأَنۢبَتَتْ مِن كُلِّ زَوْجٍۭ بَهِيجٍ</span>
+>
+> O humanity! If you are in doubt about the Resurrection, then ˹know that˺ We did create you[^1] from dust, then from a sperm-drop,[^2] then ˹developed you into˺ a clinging clot ˹of blood˺,[^3] then a lump of flesh[^4]—fully formed or unformed[^5]—in order to demonstrate ˹Our power˺ to you. ˹Then˺ We settle whatever ˹embryo˺ We will in the womb for an appointed term, then bring you forth as infants, so that you may reach your prime. Some of you ˹may˺ die ˹young˺, while others are left to reach the most feeble stage of life so that they may know nothing after having known much. And you see the earth lifeless, but as soon as We send down rain upon it, it begins to stir ˹to life˺ and swell, producing every type of pleasant plant.
+
+[^1]: Your father, Adam.
+
+[^2]: Nuṭfah refers to the union of male and female gametes (sperm and egg) which results in the zygote after fertilization.
+
+[^3]: ’Alaqah, meaning the embryo resembles a leech.
+
+[^4]: Muḍghah, meaning it resembles a chewed morsel.
+
+[^5]: Fully formed or defected, evolving into a healthy embryo or ending in miscarriage.

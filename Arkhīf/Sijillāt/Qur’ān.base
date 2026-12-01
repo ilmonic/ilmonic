@@ -1,5 +1,45 @@
+filters:
+  and:
+    - file.ext == "md"
+    - file.folder.startsWith("Marājiʿ/Qur’ān")
 views:
   - type: table
-    name: View
-  - type: list
-    name: AyatOfThisSurah
+    name: suwar
+    filters:
+      and:
+        - file.tags.contains("subjectType/surah")
+    order:
+      - file.name
+      - revelationPlace
+      - surahNumber
+      - revelationOrder
+      - verses
+      - surahArabicName
+    sort:
+      - property: verses
+        direction: DESC
+      - property: surahNumber
+        direction: ASC
+  - type: table
+    name: ayāt
+    filters:
+      and:
+        - file.tags.contains("subjectType/ayah")
+    order:
+      - file.name
+      - surahNumber
+      - ayahNumber
+      - arabicContent
+      - surahArabicName
+      - surahName
+    sort:
+      - property: surahNumber
+        direction: ASC
+      - property: ayahNumber
+        direction: ASC
+    columnSize:
+      note.surahNumber: 83
+      note.ayahNumber: 79
+      note.arabicContent: 524
+      note.surahArabicName: 144
+      note.surahName: 123

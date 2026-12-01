@@ -1,0 +1,25 @@
+---
+aliases:
+  - 33:16
+  - Surah Al-Ahzab, verse 16
+  - Qur'an 33:16
+  - Say
+  - O Prophet
+  - Fleeing will not benefit you if you try to escape a natural or violent death
+  - If it is not your time
+  - you will only be allowed enjoyment for a little while
+tags:
+  - noteType/reference
+  - subjectType/ayah
+surahName: "[[Marājiʿ/Qur’ān/الأحزاب · Al-Ahzab/الأحزاب · Al-Ahzab|Al-Ahzab]]"
+surahArabicName: "[الأحزاب](https://quran.com/33)"
+surahNumber: 33
+ayahNumber: 16
+arabicContent: قُل لَّن يَنفَعَكُمُ ٱلْفِرَارُ إِن فَرَرْتُم مِّنَ ٱلْمَوْتِ أَوِ ٱلْقَتْلِ وَإِذًا لَّا تُمَتَّعُونَ إِلَّا قَلِيلًا
+---
+> [!quote] <span class="quran-bismillah">[بِسْمِ ٱللَّهِ ٱلرَّحْمَـٰنِ ٱلرَّحِيمِ](https://quran.com/33/16)</span>
+> <span class="quran-arabic">قُل لَّن يَنفَعَكُمُ ٱلْفِرَارُ إِن فَرَرْتُم مِّنَ ٱلْمَوْتِ أَوِ ٱلْقَتْلِ وَإِذًا لَّا تُمَتَّعُونَ إِلَّا قَلِيلًا</span>
+>
+> Say, ˹O Prophet,˺ “Fleeing will not benefit you if you ˹try to˺ escape a natural or violent death. ˹If it is not your time,˺ you will only be allowed enjoyment for a little while.”[^1]
+
+[^1]: Until the end of your short life on earth.

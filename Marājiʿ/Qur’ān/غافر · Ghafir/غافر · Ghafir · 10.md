@@ -1,0 +1,23 @@
+---
+aliases:
+  - 40:10
+  - Surah Ghafir, verse 10
+  - Qur'an 40:10
+  - Indeed
+  - it will be announced to the disbelievers
+  - Allah’s contempt for you
+  - as you disbelieved when invited to belief
+  - was far worse than your contempt for one another Today
+tags:
+  - noteType/reference
+  - subjectType/ayah
+surahName: "[[Marājiʿ/Qur’ān/غافر · Ghafir/غافر · Ghafir|Ghafir]]"
+surahArabicName: "[غافر](https://quran.com/40)"
+surahNumber: 40
+ayahNumber: 10
+arabicContent: إِنَّ ٱلَّذِينَ كَفَرُوا۟ يُنَادَوْنَ لَمَقْتُ ٱللَّهِ أَكْبَرُ مِن مَّقْتِكُمْ أَنفُسَكُمْ إِذْ تُدْعَوْنَ إِلَى ٱلْإِيمَـٰنِ فَتَكْفُرُونَ
+---
+> [!quote] <span class="quran-bismillah">[بِسْمِ ٱللَّهِ ٱلرَّحْمَـٰنِ ٱلرَّحِيمِ](https://quran.com/40/10)</span>
+> <span class="quran-arabic">إِنَّ ٱلَّذِينَ كَفَرُوا۟ يُنَادَوْنَ لَمَقْتُ ٱللَّهِ أَكْبَرُ مِن مَّقْتِكُمْ أَنفُسَكُمْ إِذْ تُدْعَوْنَ إِلَى ٱلْإِيمَـٰنِ فَتَكْفُرُونَ</span>
+>
+> Indeed, it will be announced to the disbelievers, “Allah’s contempt for you—as you disbelieved when invited to belief—was far worse than your contempt for one another ˹Today˺.”

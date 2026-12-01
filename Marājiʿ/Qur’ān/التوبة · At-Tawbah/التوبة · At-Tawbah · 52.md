@@ -1,0 +1,24 @@
+---
+aliases:
+  - 9:52
+  - Surah At-Tawbah, verse 52
+  - Qur'an 9:52
+  - Say
+  - Are you awaiting anything to befall us except one of the two best things
+  - victory or martyrdom
+  - But We are awaiting Allah to afflict you with torment either from Him or at our hands
+  - So keep waiting
+  - We too are waiting with you
+tags:
+  - noteType/reference
+  - subjectType/ayah
+surahName: "[[Marājiʿ/Qur’ān/التوبة · At-Tawbah/التوبة · At-Tawbah|At-Tawbah]]"
+surahArabicName: "[التوبة](https://quran.com/9)"
+surahNumber: 9
+ayahNumber: 52
+arabicContent: قُلْ هَلْ تَرَبَّصُونَ بِنَآ إِلَّآ إِحْدَى ٱلْحُسْنَيَيْنِ ۖ وَنَحْنُ نَتَرَبَّصُ بِكُمْ أَن يُصِيبَكُمُ ٱللَّهُ بِعَذَابٍ مِّنْ عِندِهِۦٓ أَوْ بِأَيْدِينَا ۖ فَتَرَبَّصُوٓا۟ إِنَّا مَعَكُم مُّتَرَبِّصُونَ
+---
+> [!quote] <span class="quran-bismillah">[بِسْمِ ٱللَّهِ ٱلرَّحْمَـٰنِ ٱلرَّحِيمِ](https://quran.com/9/52)</span>
+> <span class="quran-arabic">قُلْ هَلْ تَرَبَّصُونَ بِنَآ إِلَّآ إِحْدَى ٱلْحُسْنَيَيْنِ ۖ وَنَحْنُ نَتَرَبَّصُ بِكُمْ أَن يُصِيبَكُمُ ٱللَّهُ بِعَذَابٍ مِّنْ عِندِهِۦٓ أَوْ بِأَيْدِينَا ۖ فَتَرَبَّصُوٓا۟ إِنَّا مَعَكُم مُّتَرَبِّصُونَ</span>
+>
+> Say, “Are you awaiting anything to befall us except one of the two best things: ˹victory or martyrdom˺? But We are awaiting Allah to afflict you with torment either from Him or at our hands. So keep waiting! We too are waiting with you.”

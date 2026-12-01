@@ -1,0 +1,19 @@
+---
+aliases:
+  - 37:40
+  - Surah As-Saffat, verse 40
+  - Qur'an 37:40
+  - But not the chosen servants of Allah
+tags:
+  - noteType/reference
+  - subjectType/ayah
+surahName: "[[Marājiʿ/Qur’ān/الصافات · As-Saffat/الصافات · As-Saffat|As-Saffat]]"
+surahArabicName: "[الصافات](https://quran.com/37)"
+surahNumber: 37
+ayahNumber: 40
+arabicContent: إِلَّا عِبَادَ ٱللَّهِ ٱلْمُخْلَصِينَ
+---
+> [!quote] <span class="quran-bismillah">[بِسْمِ ٱللَّهِ ٱلرَّحْمَـٰنِ ٱلرَّحِيمِ](https://quran.com/37/40)</span>
+> <span class="quran-arabic">إِلَّا عِبَادَ ٱللَّهِ ٱلْمُخْلَصِينَ</span>
+>
+> But not the chosen servants of Allah.

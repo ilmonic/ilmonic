@@ -25,7 +25,7 @@ __export(main_exports, {
   default: () => QuranHadithFetcherPlugin
 });
 module.exports = __toCommonJS(main_exports);
-var import_obsidian6 = require("obsidian");
+var import_obsidian8 = require("obsidian");
 
 // src/core/http.ts
 var import_obsidian = require("obsidian");
@@ -51,6 +51,20 @@ var PROVIDER_POLICIES = [
 ];
 function policyForUrl(url) {
   return PROVIDER_POLICIES.find((item) => item.match.test(url))?.policy ?? DEFAULT_POLICY;
+}
+function providerLabelForUrl(url) {
+  try {
+    const host = new URL(url).hostname.toLowerCase();
+    if (host.endsWith("jsdelivr.net")) return "jsDelivr";
+    if (host.endsWith("githubusercontent.com")) return "GitHub";
+    if (host.endsWith("alquran.cloud")) return "Al Quran Cloud";
+    if (host.endsWith("ummahapi.com")) return "UmmahAPI";
+    if (host.endsWith("hadithapi.pages.dev")) return "Hadith API (pages.dev)";
+    if (host.endsWith("quranpedia.net")) return "Quranpedia";
+    return host;
+  } catch {
+    return "provider";
+  }
 }
 function normalizeHeaders(headers) {
   if (!headers) return {};
@@ -141,7 +155,7 @@ var ObsidianHttpClient = class {
           return { status: response.status, text: response.text, headers };
         }
         if (!isRetryableStatus(response.status) || attempt >= policy.maxAttempts - 1) {
-          throw new AppError(response.status === 429 ? "Rate limited by provider." : `HTTP Code ${response.status}`, "http", response.status);
+          throw new AppError(response.status === 429 ? `Rate limited by ${providerLabelForUrl(url)}.` : `HTTP Code ${response.status}`, "http", response.status);
         }
         const delay = retryAfterMs(headers) ?? backoffMs(attempt);
         await sleep(delay, signal);
@@ -212,6 +226,10 @@ var DEFAULT_FORMATTING = {
   hadithClose: "",
   callout: "quote",
   customCalloutType: "",
+  footnoteCallout: "note",
+  footnoteCustomCalloutType: "",
+  tafsirCallout: "abstract",
+  tafsirCustomCalloutType: "",
   showLink: true,
   ayahNumberOpen: "\u27EA",
   ayahNumberClose: "\u27EB",
@@ -222,13 +240,21 @@ var DEFAULT_FORMATTING = {
   codeSyntaxMode: "replace",
   traditionalHadithTerms: true
 };
-function wrapLine(text2, prefix, suffix) {
-  return `${prefix}${text2}${suffix}`;
+function wrapLine(text3, prefix, suffix) {
+  return `${prefix}${text3}${suffix}`;
+}
+function calloutType(style, customType) {
+  if (style === "none") return "";
+  const type = style === "custom" ? customType.trim() : style;
+  return type ? type.charAt(0).toUpperCase() + type.slice(1) : "";
 }
 function prefixCallout(cfg) {
-  if (cfg.callout === "none") return "";
-  const type = cfg.callout === "custom" ? cfg.customCalloutType.trim() : cfg.callout;
-  return type ? `> [!${type.charAt(0).toUpperCase()}${type.slice(1)}] ` : "";
+  const type = calloutType(cfg.callout, cfg.customCalloutType);
+  return type ? `> [!${type}] ` : "";
+}
+function nestedCalloutLine(cfg, style, customType, title, prefix) {
+  const type = calloutType(style, customType);
+  return type ? `${prefix}[!${type}] ${title}` : `${prefix}${title}`;
 }
 function contentLinePrefix(cfg) {
   return prefixCallout(cfg) ? cfg.linePrefix : "";
@@ -237,8 +263,8 @@ function separatorLine(cfg) {
   return prefixCallout(cfg) ? ">" : "";
 }
 function gradeDisplay(grade, traditionalTerms) {
-  const text2 = traditionalTerms ? grade.text.replace(/^Sound\b/iu, "Sahih").replace(/^Good\b/iu, "Hasan") : grade.text;
-  return `${text2}${grade.author ? ` (${formatScholarName(grade.author)})` : ""}`;
+  const text3 = traditionalTerms ? grade.text.replace(/^Sound\b/iu, "Sahih").replace(/^Good\b/iu, "Hasan") : grade.text;
+  return `${text3}${grade.author ? ` (${formatScholarName(grade.author)})` : ""}`;
 }
 var ARABIC_DIGITS = ["\u0660", "\u0661", "\u0662", "\u0663", "\u0664", "\u0665", "\u0666", "\u0667", "\u0668", "\u0669"];
 function formatAyahDigits(number, arabic) {
@@ -252,14 +278,14 @@ function decodeHtmlEntities(value) {
   return value.replace(/&#39;|&#x27;|&apos;/gi, "'").replace(/&quot;|&#x22;/gi, '"').replace(/&amp;/gi, "&").replace(/&lt;/gi, "<").replace(/&gt;/gi, ">").replace(/&#(\d+);/g, (_, n) => String.fromCodePoint(Number(n))).replace(/&#x([0-9a-f]+);/gi, (_, n) => String.fromCodePoint(parseInt(n, 16)));
 }
 function quranTranslationText(ayah, showFootnotes, renumbered) {
-  const text2 = ayah.translation?.text ?? "";
+  const text3 = ayah.translation?.text ?? "";
   if (!showFootnotes) {
-    if (!ayah.footnotes?.length) return text2;
+    if (!ayah.footnotes?.length) return text3;
     const numbers2 = new Set(ayah.footnotes.map((footnote) => footnote.number));
-    return text2.replace(/\[(\d+)\]/g, (match, n) => numbers2.has(Number(n)) ? "" : match).replace(/\s{2,}/g, " ").trim();
+    return text3.replace(/\[(\d+)\]/g, (match, n) => numbers2.has(Number(n)) ? "" : match).replace(/\s{2,}/g, " ").trim();
   }
-  if (!renumbered || renumbered.size === 0) return text2;
-  return text2.replace(/\[(\d+)\]/g, (match, n) => {
+  if (!renumbered || renumbered.size === 0) return text3;
+  return text3.replace(/\[(\d+)\]/g, (match, n) => {
     const replacement = renumbered.get(Number(n));
     return replacement === void 0 ? match : `[${replacement}]`;
   });
@@ -292,15 +318,15 @@ function quranBlockText(result, cfg, options) {
   const separator = separatorLine(cfg);
   if (result.reference.startAyah !== result.reference.endAyah && (mode === "merged" || mode === "merged-mushaf")) {
     const mushafOrder = mode === "merged-mushaf";
-    const mergeAyah = (text2, number) => mushafOrder ? `${text2} ${number}` : `${number} ${text2}`;
+    const mergeAyah = (text3, number) => mushafOrder ? `${text3} ${number}` : `${number} ${text3}`;
     if (arabic.length) {
-      const text2 = arabic.map((a) => mergeAyah(a.arabic, formatAyahNumber(a.reference.startAyah, cfg, cfg.arabicAyahNumbers))).join(" ");
-      lines.push(wrapLine(`${cfg.quranAyahOpen}${text2}${cfg.quranAyahClose}`, linePrefix, cfg.lineSuffix));
+      const text3 = arabic.map((a) => mergeAyah(a.arabic, formatAyahNumber(a.reference.startAyah, cfg, cfg.arabicAyahNumbers))).join(" ");
+      lines.push(wrapLine(`${cfg.quranAyahOpen}${text3}${cfg.quranAyahClose}`, linePrefix, cfg.lineSuffix));
     }
     if (english.length) {
       if (arabic.length) lines.push(separator);
-      const text2 = english.map((a) => mergeAyah(quranTranslationText(a, Boolean(options.quranFootnotes), footnoteOutput.byAyah.get(a.reference.startAyah)), formatAyahNumber(a.reference.startAyah, cfg, false))).join(" ");
-      lines.push(wrapLine(`${cfg.quranAyahOpen}${text2}${cfg.quranAyahClose}`, linePrefix, cfg.lineSuffix));
+      const text3 = english.map((a) => mergeAyah(quranTranslationText(a, Boolean(options.quranFootnotes), footnoteOutput.byAyah.get(a.reference.startAyah)), formatAyahNumber(a.reference.startAyah, cfg, false))).join(" ");
+      lines.push(wrapLine(`${cfg.quranAyahOpen}${text3}${cfg.quranAyahClose}`, linePrefix, cfg.lineSuffix));
     }
   } else if (result.reference.startAyah !== result.reference.endAyah && mode === "alternate") {
     const byNumber = new Map(ayahs.map((ayah) => [ayah.reference.startAyah, ayah]));
@@ -323,14 +349,21 @@ function quranBlockText(result, cfg, options) {
   } else if (result.reference.startAyah !== result.reference.endAyah && mode === "numbered") {
     const byNumber = new Map(ayahs.map((ayah) => [ayah.reference.startAyah, ayah]));
     const last = result.reference.endAyah;
+    const arabicLines = [];
+    const englishLines = [];
     for (let number = result.reference.startAyah; number <= last; number++) {
       const ayah = byNumber.get(number);
       if (!ayah) continue;
-      if (options.arabic && ayah.arabic) lines.push(wrapLine(`${formatAyahDigits(number, cfg.arabicAyahNumbers)}: ${cfg.quranAyahOpen}${ayah.arabic}${cfg.quranAyahClose}`, linePrefix, cfg.lineSuffix));
-      if (options.arabic && options.english && ayah.arabic && ayah.translation) lines.push(separator);
-      if (options.english && ayah.translation) lines.push(wrapLine(`${number}: ${cfg.quranAyahOpen}${quranTranslationText(ayah, Boolean(options.quranFootnotes), footnoteOutput.byAyah.get(ayah.reference.startAyah))}${cfg.quranAyahClose}`, linePrefix, cfg.lineSuffix));
-      if (number < last && (options.arabic || options.english)) lines.push(separator);
+      if (options.arabic && ayah.arabic) {
+        arabicLines.push(wrapLine(`${formatAyahDigits(number, cfg.arabicAyahNumbers)}: ${cfg.quranAyahOpen}${ayah.arabic}${cfg.quranAyahClose}`, linePrefix, cfg.lineSuffix));
+      }
+      if (options.english && ayah.translation) {
+        englishLines.push(wrapLine(`${number}: ${cfg.quranAyahOpen}${quranTranslationText(ayah, Boolean(options.quranFootnotes), footnoteOutput.byAyah.get(ayah.reference.startAyah))}${cfg.quranAyahClose}`, linePrefix, cfg.lineSuffix));
+      }
     }
+    lines.push(...arabicLines);
+    if (arabicLines.length && englishLines.length) lines.push(separator);
+    lines.push(...englishLines);
   } else {
     for (const ayah of ayahs) if (options.arabic && ayah.arabic) lines.push(wrapLine(`${cfg.quranAyahOpen}${ayah.arabic}${cfg.quranAyahClose}`, linePrefix, cfg.lineSuffix));
     if (options.arabic && options.english && arabic.length && english.length) lines.push(separator);
@@ -342,9 +375,38 @@ function quranBlockText(result, cfg, options) {
       lines.push("Footnotes:");
       for (const footnote of footnoteOutput.footnotes) lines.push(`- [${footnote.number}]: ${footnote.text}`);
     } else {
+      const prefix = calloutType(cfg.footnoteCallout, cfg.footnoteCustomCalloutType) ? ">> " : "> ";
       lines.push(separator);
-      lines.push(">> [!Note] Footnotes");
-      for (const footnote of footnoteOutput.footnotes) lines.push(`>> - [${footnote.number}]: ${footnote.text}`);
+      lines.push(nestedCalloutLine(cfg, cfg.footnoteCallout, cfg.footnoteCustomCalloutType, "Footnotes", prefix));
+      for (const footnote of footnoteOutput.footnotes) lines.push(`${prefix}- [${footnote.number}]: ${footnote.text}`);
+    }
+  }
+  const tafsir = result.tafsir;
+  if (options.tafsir && tafsir && tafsir.ayahs.some((ayah) => ayah.text)) {
+    const withText = tafsir.ayahs.filter((ayah) => Boolean(ayah.text));
+    const label = result.reference.startAyah === result.reference.endAyah ? `${result.reference.surah}:${result.reference.startAyah}` : `${result.reference.surah}:${result.reference.startAyah}-${result.reference.endAyah}`;
+    const title = `${tafsir.name}, ${label}`;
+    const addText = (text3, prefix) => {
+      const textLines = text3.split("\n");
+      textLines.forEach((line, index) => {
+        lines.push(`${prefix}${line}`.trimEnd());
+        if (index < textLines.length - 1) lines.push(prefix.trimEnd());
+      });
+    };
+    if (cfg.callout === "none") {
+      lines.push("");
+      lines.push(title);
+      addText(withText[0].text, "");
+    } else if (withText.length === 1 || withText.every((ayah) => ayah.text === withText[0].text)) {
+      lines.push(separator);
+      lines.push(nestedCalloutLine(cfg, cfg.tafsirCallout, cfg.tafsirCustomCalloutType, title, ">> "));
+      addText(withText[0].text, ">> ");
+    } else {
+      for (const ayah of withText) {
+        lines.push(separator);
+        lines.push(nestedCalloutLine(cfg, cfg.tafsirCallout, cfg.tafsirCustomCalloutType, `${tafsir.name}, ${result.reference.surah}:${ayah.reference.startAyah}`, ">> "));
+        addText(ayah.text, ">> ");
+      }
     }
   }
   return lines;
@@ -372,7 +434,7 @@ function formatHadith(result, cfg, options) {
   const separateIsnad = options.hadithSeparateIsnad !== false;
   const arabicText = result.arabic ?? "(Arabic: Not found)";
   const englishText = result.english ?? "(English: Not found)";
-  const pushWrapped = (text2) => lines.push(wrapLine(text2, linePrefix, cfg.lineSuffix));
+  const pushWrapped = (text3) => lines.push(wrapLine(text3, linePrefix, cfg.lineSuffix));
   if (options.arabic) {
     if (separateIsnad) {
       if (result.arabicIsnad) pushWrapped(result.arabicIsnad);
@@ -386,10 +448,9 @@ function formatHadith(result, cfg, options) {
       pushWrapped(englishText);
     } else pushWrapped(result.englishIsnad ? `${result.englishIsnad} ${englishText}` : englishText);
   }
-  if (options.grading) {
+  if (options.grading && result.grades.length) {
     if (lines.length) lines.push(separator);
-    if (!result.grades.length) pushWrapped("Grading: Not found");
-    else if (result.grades.length === 1) pushWrapped(`Grading: ${gradeDisplay(result.grades[0], cfg.traditionalHadithTerms)}`);
+    if (result.grades.length === 1) pushWrapped(`Grading: ${gradeDisplay(result.grades[0], cfg.traditionalHadithTerms)}`);
     else {
       pushWrapped("- Grading:");
       for (const grade of result.grades) lines.push(`${linePrefix}  - ${gradeDisplay(grade, cfg.traditionalHadithTerms)}${cfg.lineSuffix}`);
@@ -413,20 +474,20 @@ var ARABIC_PHRASES = [
   ["\u0635\u0644\u0649", "\u0627\u0644\u0644\u0647", "\u0639\u0644\u064A\u0647", "\u0648\u0633\u0644\u0645"],
   ["\u0635\u0644\u0649", "\u0627\u0644\u0644\u0647", "\u0639\u0644\u064A\u0647", "\u0648", "\u0633\u0644\u0645"]
 ];
-function protectExistingBlessings(text2) {
+function protectExistingBlessings(text3) {
   const tokens = [];
-  const protectedText = text2.replace(/\(\s*ﷺ\s*\)|ﷺ/gu, (match) => {
+  const protectedText = text3.replace(/\(\s*ﷺ\s*\)|ﷺ/gu, (match) => {
     const token = `QHFBLESSINGTOKEN${tokens.length}X`;
     tokens.push(match);
     return token;
   });
   return { text: protectedText, tokens };
 }
-function restoreBlessings(text2, tokens) {
-  return text2.replace(/QHFBLESSINGTOKEN(\d+)X/gu, (_, index) => tokens[Number(index)] ?? "\uFDFA");
+function restoreBlessings(text3, tokens) {
+  return text3.replace(/QHFBLESSINGTOKEN(\d+)X/gu, (_, index) => tokens[Number(index)] ?? "\uFDFA");
 }
-function normalizeArabicBlessingCore(text2, restoreExisting = true, protectExisting = true) {
-  const protectedValue = protectExisting ? protectExistingBlessings(text2) : { text: text2, tokens: [] };
+function normalizeArabicBlessingCore(text3, restoreExisting = true, protectExisting = true) {
+  const protectedValue = protectExisting ? protectExistingBlessings(text3) : { text: text3, tokens: [] };
   const normalizedText = protectedValue.text.normalize("NFKC");
   const tokens = [...normalizedText.matchAll(/\S+/gu)].map((m) => {
     const raw = m[0];
@@ -465,11 +526,11 @@ function normalizeArabicBlessingCore(text2, restoreExisting = true, protectExist
   }
   return restoreExisting ? restoreBlessings(out, protectedValue.tokens) : out;
 }
-function normalizeArabicBlessing(text2) {
-  return normalizeArabicBlessingCore(text2);
+function normalizeArabicBlessing(text3) {
+  return normalizeArabicBlessingCore(text3);
 }
-function normalizeBlessing(text2) {
-  const protectedValue = protectExistingBlessings(text2);
+function normalizeBlessing(text3) {
+  const protectedValue = protectExistingBlessings(text3);
   let out = protectedValue.text;
   for (const [pattern, replacement] of BARE_ENGLISH_PATTERNS) {
     out = out.replace(pattern, replacement === "SPACE" ? " \uFDFA" : "\uFDFA");
@@ -534,39 +595,84 @@ var ENGLISH_PATTERNS = [
 var DEFAULT_REPLACEMENT_RULES = [
   { id: "lord-to-rabb", language: "en", title: "Fix Inaccurate translation of Rabb", description: "Lord is an inaccurate and restrictive translation of the word Rabb. The word Rabb is more detailed in meaning and has no alternative in the english language", from: "Lord", to: "Rabb", enabled: true, caseSensitive: false },
   { id: "verse-to-ayat", language: "en", title: "Fix Mistranslation of Ayah", description: "Verse means a part of a poem or Bible, and this is a grave mistranslation of the word Ayah.", from: "Verse", to: "Ayah", enabled: true, caseSensitive: false },
-  { id: "verses-to-ayat", language: "en", title: "Fix Mistranslation of Ayah", description: "", from: "Verses", to: "Ayah", enabled: true, caseSensitive: false },
-  { id: "ayat-to-ayah", language: "en", title: "Use Standard English letters for Ayah", description: "", from: "Ay\xE2t", to: "Ayah", enabled: true, caseSensitive: false },
-  { id: "quran-apostrophe", language: "en", title: "Use Standard English spelling for Quran", description: "", from: "Qur'an", to: "Quran", enabled: true, caseSensitive: false },
-  { id: "ayesha-backtick", language: "en", title: "Use Standard English spelling for Ayesha", description: "", from: "`Ayesha", to: "Ayesha", enabled: true, caseSensitive: false },
+  { id: "verses-to-ayat", language: "en", title: "Fix Mistranslation of Ayaat", description: "", from: "Verses", to: "Ayaat", enabled: true, caseSensitive: false },
+  { id: "quran-apostrophe", language: "en", title: "Use Standard English spelling for Quran", description: "", from: "Qur'an", to: "Quran", enabled: false, caseSensitive: false },
+  { id: "ayesha-backtick", language: "en", title: "Use Standard English spelling for Ayesha", description: "", from: "`Ayesha", to: "Ayesha", enabled: false, caseSensitive: false },
   { id: "apostle-to-messenger", language: "en", title: "Apostle To more well known Messenger", description: "", from: "Apostle", to: "Messenger", enabled: true, caseSensitive: false },
-  { id: "apostles-to-messengers", language: "en", title: "Apostles To more well known Messengers", description: "", from: "Apostles", to: "Messengers", enabled: true, caseSensitive: false }
+  { id: "apostles-to-messengers", language: "en", title: "Apostles To more well known Messengers", description: "", from: "Apostles", to: "Messengers", enabled: true, caseSensitive: false },
+  { id: "b-to-ibn", language: "en", title: "Expand abbreviated Ibn", description: "", from: "b.", to: "Ibn", enabled: true, caseSensitive: false }
 ];
+function serializeCustomReplacementRules(rules) {
+  const conversions = rules.filter((rule) => rule.id.startsWith("custom-")).map((rule) => ({
+    id: rule.id,
+    language: "en",
+    title: rule.title,
+    description: rule.description,
+    from: rule.from,
+    to: rule.to,
+    enabled: rule.enabled,
+    caseSensitive: false
+  }));
+  const payload = { version: 1, type: "quran-hadith-fetcher-conversions", conversions };
+  return JSON.stringify(payload, null, 2);
+}
+function parseCustomReplacementRulesJson(raw) {
+  let parsed;
+  try {
+    parsed = JSON.parse(raw);
+  } catch {
+    throw new Error("The selected file is not valid JSON.");
+  }
+  const candidates = Array.isArray(parsed) ? parsed : parsed && typeof parsed === "object" && Array.isArray(parsed.conversions) ? parsed.conversions : null;
+  if (!candidates) throw new Error("The JSON file does not contain a conversions list.");
+  const rules = [];
+  candidates.forEach((value, index) => {
+    if (!value || typeof value !== "object") return;
+    const rule = value;
+    const from = typeof rule.from === "string" ? rule.from.trim() : "";
+    const to = typeof rule.to === "string" ? rule.to.trim() : "";
+    if (!from || !to) return;
+    const id = typeof rule.id === "string" && rule.id.trim() ? rule.id.trim() : `custom-import-${index + 1}`;
+    rules.push({
+      id: id.startsWith("custom-") ? id : `custom-${id}`,
+      language: "en",
+      title: typeof rule.title === "string" && rule.title.trim() ? rule.title.trim() : "Custom conversion",
+      description: typeof rule.description === "string" ? rule.description : "",
+      from,
+      to,
+      enabled: rule.enabled !== false,
+      caseSensitive: false
+    });
+  });
+  if (!rules.length) throw new Error("No valid custom conversions were found in the JSON file.");
+  return rules;
+}
 function isWordCharacter(value) {
   return value !== void 0 && /[\p{L}\p{N}_]/u.test(value);
 }
-function replaceCustomLiteral(text2, source, replacement, caseSensitive) {
-  if (!source) return text2;
-  const haystack = caseSensitive ? text2 : text2.toLocaleLowerCase("en-US");
+function replaceCustomLiteral(text3, source, replacement, caseSensitive) {
+  if (!source) return text3;
+  const haystack = caseSensitive ? text3 : text3.toLocaleLowerCase("en-US");
   const needle = caseSensitive ? source : source.toLocaleLowerCase("en-US");
   let output = "";
   let cursor = 0;
   while (cursor <= haystack.length - needle.length) {
     const index = haystack.indexOf(needle, cursor);
     if (index < 0) break;
-    const before = text2[index - 1];
-    const after = text2[index + source.length];
+    const before = text3[index - 1];
+    const after = text3[index + source.length];
     if (!isWordCharacter(before) && !isWordCharacter(after)) {
-      output += text2.slice(cursor, index) + replacement;
+      output += text3.slice(cursor, index) + replacement;
       cursor = index + source.length;
     } else {
-      output += text2.slice(cursor, index + source.length);
+      output += text3.slice(cursor, index + source.length);
       cursor = index + source.length;
     }
   }
-  return output + text2.slice(cursor);
+  return output + text3.slice(cursor);
 }
-function convertToRomanEnglish(text2) {
-  const protectedValue = protectExistingBlessings(text2);
+function convertToRomanEnglish(text3) {
+  const protectedValue = protectExistingBlessings(text3);
   const converted = protectedValue.text.normalize("NFKD").replace(/\p{M}+/gu, "").replace(/[‘’‚‛ʻʼ]/gu, "'").replace(/[“”„‟]/gu, '"').replace(/[‐‑‒–—―]/gu, "-").replace(/…/gu, "...").replace(/\u00A0/gu, " ").replace(/[ʿʾ]/gu, "").replace(/[Ææ]/gu, (c) => c === "\xC6" ? "AE" : "ae").replace(/[Œœ]/gu, (c) => c === "\u0152" ? "OE" : "oe").replace(/[Ðð]/gu, (c) => c === "\xD0" ? "D" : "d").replace(/[Þþ]/gu, (c) => c === "\xDE" ? "TH" : "th").replace(/[Łł]/gu, (c) => c === "\u0141" ? "L" : "l").replace(/[Øø]/gu, (c) => c === "\xD8" ? "O" : "o").replace(/[Đđ]/gu, (c) => c === "\u0110" ? "D" : "d").replace(/[Ħħ]/gu, (c) => c === "\u0126" ? "H" : "h").replace(/ı/gu, "i").replace(/[Ŧŧ]/gu, (c) => c === "\u0166" ? "T" : "t").replace(/[Əə]/gu, (c) => c === "\u018F" ? "E" : "e").replace(/ß/gu, "ss");
   return restoreBlessings(converted, protectedValue.tokens);
 }
@@ -585,43 +691,43 @@ var RA_ENGLISH_PATTERNS = [
   [/\bMay\s+Allah\s+be\s+pleased\s+with\s+them\b/giu, "\u0631\u0636\u064A \u0627\u0644\u0644\u0651\u0647 \u0639\u0646\u0647\u0645"]
   // May Allah be pleased with them → رضي اللّه عنهم
 ];
-function protectExistingRa(text2) {
+function protectExistingRa(text3) {
   const tokens = [];
-  const protectedText = text2.replace(/\(\s*(?:رَضِيَ ٱللَّٰهُ عَنْهُ|رضي اللّه (?:عنه|عنها|عنهم))\s*\)|رَضِيَ ٱللَّٰهُ عَنْهُ|رضي اللّه (?:عنه|عنها|عنهم)/gu, (match) => {
+  const protectedText = text3.replace(/\(\s*(?:رَضِيَ ٱللَّٰهُ عَنْهُ|رضي اللّه (?:عنه|عنها|عنهم))\s*\)|رَضِيَ ٱللَّٰهُ عَنْهُ|رضي اللّه (?:عنه|عنها|عنهم)/gu, (match) => {
     const token = `QHFRATOKEN${tokens.length}X`;
     tokens.push(match);
     return token;
   });
   return { text: protectedText, tokens };
 }
-function restoreRa(text2, tokens) {
-  return text2.replace(/QHFRATOKEN(\d+)X/gu, (_, index) => tokens[Number(index)] ?? "");
+function restoreRa(text3, tokens) {
+  return text3.replace(/QHFRATOKEN(\d+)X/gu, (_, index) => tokens[Number(index)] ?? "");
 }
-function normalizeStandaloneRa(text2) {
-  const protectedValue = protectExistingRa(text2);
+function normalizeStandaloneRa(text3) {
+  const protectedValue = protectExistingRa(text3);
   let out = protectedValue.text;
   for (const [pattern, replacement] of RA_ENGLISH_PATTERNS) out = out.replace(pattern, replacement);
   out = out.replace(STANDALONE_RA_PATTERN, (_match, prefix) => `${prefix}\u0631\u064E\u0636\u0650\u064A\u064E \u0671\u0644\u0644\u064E\u0651\u0670\u0647\u064F \u0639\u064E\u0646\u0652\u0647\u064F`);
   out = out.replace(/\(\s*(رَضِيَ ٱللَّٰهُ عَنْهُ|رضي اللّه (?:عنه|عنها|عنهم))\s*\)/gu, "($1)");
   return restoreRa(out, protectedValue.tokens);
 }
-function modifyCodeSyntax(text2, mode) {
-  if (mode === "replace") return text2.replace(/`/gu, "\u02BF");
-  if (mode === "remove") return text2.replace(/`/gu, "");
-  return text2;
+function modifyCodeSyntax(text3, mode) {
+  if (mode === "replace") return text3.replace(/`/gu, "\u02BF");
+  if (mode === "remove") return text3.replace(/`/gu, "");
+  return text3;
 }
-function applyEnglishReplacements(text2, rules) {
+function applyEnglishReplacements(text3, rules) {
   return rules.filter((rule) => rule.enabled && rule.language === "en" && rule.from.trim().length > 0).reduce((current, rule) => {
     if (rule.id !== "ayat-to-ayah") {
       return replaceCustomLiteral(current, rule.from, rule.to, rule.caseSensitive);
     }
     const pattern = /(^|[^\p{L}\p{N}_])Ay(?:a|â)t(?=$|[^\p{L}\p{N}_])/giu;
     return current.replace(pattern, (_match, prefix) => `${prefix}${rule.to}`);
-  }, text2);
+  }, text3);
 }
-function transformFetchedEnglishText(text2, options) {
-  if (!options.textConversionsEnabled) return text2;
-  let out = options.blessingNormalization ? normalizeBlessing(text2) : text2;
+function transformFetchedEnglishText(text3, options) {
+  if (!options.textConversionsEnabled) return text3;
+  let out = options.blessingNormalization ? normalizeBlessing(text3) : text3;
   out = applyEnglishReplacements(out, options.replacementRules);
   out = options.romanEnglish ? convertToRomanEnglish(out) : out;
   out = options.raNormalization ? normalizeStandaloneRa(out) : out;
@@ -637,9 +743,9 @@ function transformFetchedHadithGrade(grade, options) {
 function transformFetchedHadithGrades(grades, options) {
   return grades.map((grade) => transformFetchedHadithGrade(grade, options));
 }
-function transformFetchedArabicText(text2, options) {
-  if (!options.textConversionsEnabled || !options.blessingNormalization) return text2;
-  return normalizeArabicBlessing(text2);
+function transformFetchedArabicText(text3, options) {
+  if (!options.textConversionsEnabled || !options.blessingNormalization) return text3;
+  return normalizeArabicBlessing(text3);
 }
 
 // src/core/url.ts
@@ -665,8 +771,8 @@ function makeQuranUrl(website, template, surah, ayah, ayahLast, translationId = 
 }
 var HADITH_SLUGS = { abudawud: "abudawud", ibnmajah: "ibnmajah", nasai: "nasai", tirmidhi: "tirmidhi", bukhari: "bukhari", muslim: "muslim", malik: "malik" };
 function hadithLinkDestinationForReference(configured, providerId, collectionId, isInBookReference) {
-  if (providerId !== "hadith-api" && providerId !== "hadith-json") return void 0;
   if (configured !== "provider") return configured;
+  if (providerId !== "hadith-api" && providerId !== "hadith-json") return void 0;
   return collectionId.toLowerCase() === "muslim" && !isInBookReference ? "sunnah" : void 0;
 }
 function buildHadithSourceUrl(destination, collectionId, canonicalReference) {
@@ -865,12 +971,16 @@ var ProviderRegistry = class {
   constructor() {
     __publicField(this, "quran", /* @__PURE__ */ new Map());
     __publicField(this, "hadith", /* @__PURE__ */ new Map());
+    __publicField(this, "tafsir", /* @__PURE__ */ new Map());
   }
   registerQuran(provider) {
     this.quran.set(provider.metadata.id, provider);
   }
   registerHadith(provider) {
     this.hadith.set(provider.metadata.id, provider);
+  }
+  registerTafsir(provider) {
+    this.tafsir.set(provider.metadata.id, provider);
   }
   getQuran(id) {
     const p = this.quran.get(id);
@@ -882,11 +992,19 @@ var ProviderRegistry = class {
     if (!p) throw new Error(`Unknown Hadith provider: ${id}`);
     return p;
   }
+  getTafsir(id) {
+    const p = this.tafsir.get(id);
+    if (!p) throw new Error(`Unknown Tafsir provider: ${id}`);
+    return p;
+  }
   listQuran() {
     return [...this.quran.values()];
   }
   listHadith() {
     return [...this.hadith.values()];
+  }
+  listTafsir() {
+    return [...this.tafsir.values()];
   }
 };
 
@@ -1113,23 +1231,23 @@ function parseFootnoteField(value) {
   if (typeof value === "string") {
     const normalized = cleanEnglishTranslation(value);
     const chunks = normalized.split(/↩︎|↩/u).map((chunk) => chunk.trim()).filter(Boolean);
-    return chunks.map((text2, index) => ({ number: index + 1, text: cleanFootnoteText(text2) })).filter((note) => note.text.length > 0);
+    return chunks.map((text3, index) => ({ number: index + 1, text: cleanFootnoteText(text3) })).filter((note) => note.text.length > 0);
   }
   if (Array.isArray(value)) {
     return value.flatMap((entry, index) => {
       if (typeof entry === "string") return [{ number: index + 1, text: cleanFootnoteText(cleanEnglishTranslation(entry)) }];
       if (!isRecord(entry)) return [];
-      const text2 = asNonEmptyString(entry.text) ?? asNonEmptyString(entry.body) ?? asNonEmptyString(entry.content);
-      if (!text2) return [];
+      const text3 = asNonEmptyString(entry.text) ?? asNonEmptyString(entry.body) ?? asNonEmptyString(entry.content);
+      if (!text3) return [];
       const numberValue = Number(entry.number ?? entry.num ?? index + 1);
-      return [{ number: Number.isInteger(numberValue) ? numberValue : index + 1, text: cleanFootnoteText(cleanEnglishTranslation(text2)) }];
+      return [{ number: Number.isInteger(numberValue) ? numberValue : index + 1, text: cleanFootnoteText(cleanEnglishTranslation(text3)) }];
     }).filter((note) => note.text.length > 0);
   }
   if (isRecord(value)) {
-    const text2 = asNonEmptyString(value.text) ?? asNonEmptyString(value.body) ?? asNonEmptyString(value.content);
-    if (text2) {
+    const text3 = asNonEmptyString(value.text) ?? asNonEmptyString(value.body) ?? asNonEmptyString(value.content);
+    if (text3) {
       const numberValue = Number(value.number ?? value.num ?? 1);
-      return [{ number: Number.isInteger(numberValue) ? numberValue : 1, text: cleanFootnoteText(cleanEnglishTranslation(text2)) }];
+      return [{ number: Number.isInteger(numberValue) ? numberValue : 1, text: cleanFootnoteText(cleanEnglishTranslation(text3)) }];
     }
   }
   return [];
@@ -1225,8 +1343,8 @@ function translationTextForItem(item, translation, reference) {
     const id = asNonEmptyString(candidate.id)?.toLowerCase();
     const name = asNonEmptyString(candidate.name)?.toLowerCase();
     const alias = asNonEmptyString(candidate.alias)?.toLowerCase();
-    const text2 = asNonEmptyString(candidate.text) ?? asNonEmptyString(candidate.body) ?? asNonEmptyString(candidate.content);
-    if (text2 && (id === target || name === targetName || alias === target || alias === "en-hilali-khan")) return parseTranslation(text2, reference.surah, itemAyahNumber(item), item.footnote_en ?? item.footnotes_en);
+    const text3 = asNonEmptyString(candidate.text) ?? asNonEmptyString(candidate.body) ?? asNonEmptyString(candidate.content);
+    if (text3 && (id === target || name === targetName || alias === target || alias === "en-hilali-khan")) return parseTranslation(text3, reference.surah, itemAyahNumber(item), item.footnote_en ?? item.footnotes_en);
     return void 0;
   };
   if (isRecord(item.translations)) {
@@ -1478,7 +1596,7 @@ var QuranUnlockedProvider = class {
     this.http = http;
     this.cacheEnabled = cacheEnabled;
     __publicField(this, "metadata", { id: "quran-unlocked", name: "Quran Unlocked", kind: "quran", baseUrl: "https://quran.islamunlocked.com", projectUrl: "https://quran.islamunlocked.com/quran" });
-    __publicField(this, "capabilities", { arabicText: true, englishTranslation: true, multipleTranslations: true, collectionListing: false, rangeRetrieval: true, grading: false, metadata: true, directSourceUrls: true, search: false });
+    __publicField(this, "capabilities", { arabicText: true, englishTranslation: true, multipleTranslations: true, collectionListing: false, rangeRetrieval: true, grading: false, metadata: true, directSourceUrls: true, search: false, quranFootnotes: true });
     __publicField(this, "cache", new MemoryCacheStore());
     __publicField(this, "rangeLoads", new SingleFlight());
   }
@@ -1811,8 +1929,8 @@ function extractEnglishIsnad(item) {
   return candidates.find((value) => Boolean(value));
 }
 function referenceKey(value) {
-  const text2 = scalarText(value);
-  return text2?.toLowerCase();
+  const text3 = scalarText(value);
+  return text3?.toLowerCase();
 }
 function itemMatchesReference(item, reference) {
   const target = String(reference.hadithNumber).trim().toLowerCase();
@@ -1865,17 +1983,17 @@ function resolvedReference(item, requested) {
 }
 function gradeTextAndGrader(raw, item) {
   const obj = isRecord2(raw) ? raw : void 0;
-  let text2 = str2(obj?.grade_en) ?? str2(obj?.grade) ?? str2(item.grade_grade_en) ?? str2(item.grade_grade);
+  let text3 = str2(obj?.grade_en) ?? str2(obj?.grade) ?? str2(item.grade_grade_en) ?? str2(item.grade_grade);
   let grader = str2(obj?.shortName_en) ?? str2(obj?.grader_en) ?? str2(obj?.name_en) ?? str2(obj?.source_en) ?? str2(item.grader_shortName_en) ?? str2(item.grader_name_en) ?? str2(item.graded_by_en) ?? str2(obj?.shortName) ?? str2(obj?.grader) ?? str2(obj?.name) ?? str2(obj?.source) ?? str2(item.grader_shortName) ?? str2(item.grader_name) ?? str2(item.graded_by);
-  if (!text2) return {};
-  const match = text2.match(/^(.*?)\s*\(([^()]{2,120})\)\s*$/);
+  if (!text3) return {};
+  const match = text3.match(/^(.*?)\s*\(([^()]{2,120})\)\s*$/);
   const gradePart = match?.[1]?.trim();
   const graderPart = match?.[2]?.trim();
   if (!grader && gradePart && graderPart) {
-    text2 = gradePart;
+    text3 = gradePart;
     grader = graderPart;
   }
-  return { text: text2, grader };
+  return { text: text3, grader };
 }
 function gradeFromItem(item) {
   const rawGrades = [];
@@ -1887,12 +2005,12 @@ function gradeFromItem(item) {
   const out = [];
   const seen = /* @__PURE__ */ new Set();
   for (const raw of rawGrades) {
-    const { text: text2, grader } = gradeTextAndGrader(raw, item);
-    if (!text2) continue;
-    const key = `${grader?.normalize("NFKC").trim().toLocaleLowerCase("en-US") ?? ""}\0${text2.normalize("NFKC").trim().toLocaleLowerCase("en-US")}`;
+    const { text: text3, grader } = gradeTextAndGrader(raw, item);
+    if (!text3) continue;
+    const key = `${grader?.normalize("NFKC").trim().toLocaleLowerCase("en-US") ?? ""}\0${text3.normalize("NFKC").trim().toLocaleLowerCase("en-US")}`;
     if (seen.has(key)) continue;
     seen.add(key);
-    out.push({ id: `grade:${key}`, text: text2, ...grader ? { author: grader } : {} });
+    out.push({ id: `grade:${key}`, text: text3, ...grader ? { author: grader } : {} });
   }
   return out;
 }
@@ -1901,12 +2019,12 @@ function parseHadithUnlockedResponse(raw, reference, collection, sourceUrl) {
   const collectionName = decodeEntities(collection.name);
   if (!item) return { kind: "hadith", reference, collectionName, grades: [], source: { providerId: collection.providerId, providerName: "Hadith Unlocked", sourceUrl, retrievedAt: (/* @__PURE__ */ new Date()).toISOString(), collectionId: collection.id, collectionName } };
   const result = { kind: "hadith", reference: resolvedReference(item, reference), collectionName, grades: gradeFromItem(item), source: { providerId: collection.providerId, providerName: "Hadith Unlocked", sourceUrl, retrievedAt: (/* @__PURE__ */ new Date()).toISOString(), collectionId: collection.id, collectionName } };
-  const text2 = (value) => value ? decodeEntities(value) : void 0;
-  const arabic = text2(str2(item.body) ?? str2(item.body_ar) ?? str2(item.text_arabic) ?? str2(item.full_arabic) ?? nestedText(item.text, ["ar", "arabic"]));
-  const english = text2(str2(item.body_en) ?? str2(item.text_english) ?? str2(item.full_english) ?? nestedText(item.text, ["en", "english"]));
-  const arabicIsnad = text2(extractArabicIsnad(item));
-  const englishIsnad = text2(extractEnglishIsnad(item));
-  const title = text2(nestedText(item.title, ["en", "english"]) ?? str2(item.title_en));
+  const text3 = (value) => value ? decodeEntities(value) : void 0;
+  const arabic = text3(str2(item.body) ?? str2(item.body_ar) ?? str2(item.text_arabic) ?? str2(item.full_arabic) ?? nestedText(item.text, ["ar", "arabic"]));
+  const english = text3(str2(item.body_en) ?? str2(item.text_english) ?? str2(item.full_english) ?? nestedText(item.text, ["en", "english"]));
+  const arabicIsnad = text3(extractArabicIsnad(item));
+  const englishIsnad = text3(extractEnglishIsnad(item));
+  const title = text3(nestedText(item.title, ["en", "english"]) ?? str2(item.title_en));
   if (title) result.title = title;
   if (arabicIsnad) result.arabicIsnad = arabicIsnad;
   if (englishIsnad) result.englishIsnad = englishIsnad;
@@ -2091,10 +2209,10 @@ function str3(value) {
 function isRecord3(value) {
   return typeof value === "object" && value !== null;
 }
-function splitEnglishIsnad(text2) {
-  if (!text2) return {};
-  const match = /^([^:\r\n]*:)(?:(?:[ \t]*\r?\n[ \t]*)|(?=\S))([\s\S]+)$/u.exec(text2);
-  if (!match) return { text: text2 };
+function splitEnglishIsnad(text3) {
+  if (!text3) return {};
+  const match = /^([^:\r\n]*:)(?:(?:[ \t]*\r?\n[ \t]*)|(?=\S))([\s\S]+)$/u.exec(text3);
+  if (!match) return { text: text3 };
   return { isnad: match[1].trim(), text: match[2].trim() || void 0 };
 }
 function normalizeGrades(value) {
@@ -2418,8 +2536,8 @@ function collect(value, out) {
   }
   const r = record(value);
   if (!r) return;
-  const text2 = typeof r.text === "string" ? r.text : void 0;
-  if (text2) out.push(r);
+  const text3 = typeof r.text === "string" ? r.text : void 0;
+  if (text3) out.push(r);
   for (const key of ["data", "quran", "chapter", "ayahs", "verses", "items", "result"]) {
     if (key in r) collect(r[key], out);
   }
@@ -2437,10 +2555,10 @@ function parseQuranApiEdition(raw, reference) {
   for (const item of items) {
     const surah = surahNumber(item);
     const number = verseNumber(item);
-    const text2 = typeof item.text === "string" ? item.text.trim() : "";
-    if (!text2 || number === void 0) continue;
+    const text3 = typeof item.text === "string" ? item.text.trim() : "";
+    if (!text3 || number === void 0) continue;
     if (surah !== void 0 && surah !== reference.surah) continue;
-    verses.set(number, text2);
+    verses.set(number, text3);
   }
   return {
     surahName: SURAH_NAMES[reference.surah - 1] ?? `Surah ${reference.surah}`,
@@ -2547,8 +2665,8 @@ var QuranApiProvider = class {
     const translationOffline = offlineTranslation !== null && offlineTranslation !== void 0 ? parseQuranApiEdition(offlineTranslation, reference) : null;
     for (const number of numbers2) {
       const arabic = arabicOffline?.verses.get(number);
-      const text2 = translationOffline?.verses.get(number);
-      if (arabic || text2) cached.set(number, this.makeCachedAyah(reference, number, translation, arabic, text2, arabicOffline?.surahName));
+      const text3 = translationOffline?.verses.get(number);
+      if (arabic || text3) cached.set(number, this.makeCachedAyah(reference, number, translation, arabic, text3, arabicOffline?.surahName));
     }
     const missing2 = numbers2.filter((number) => {
       const ayah = cached.get(number)?.ayah;
@@ -2567,9 +2685,9 @@ var QuranApiProvider = class {
       const allNumbers = /* @__PURE__ */ new Set([...arabicRaw.verses.keys(), ...translationRaw.verses.keys(), ...stillMissing]);
       for (const number of allNumbers) {
         const arabic = arabicRaw.verses.get(number);
-        const text2 = translationRaw.verses.get(number);
-        if (!arabic && !text2) continue;
-        const value = this.makeCachedAyah(reference, number, translation, arabic, text2, arabicRaw.surahName);
+        const text3 = translationRaw.verses.get(number);
+        if (!arabic && !text3) continue;
+        const value = this.makeCachedAyah(reference, number, translation, arabic, text3, arabicRaw.surahName);
         cached.set(number, mergeCached(cached.get(number), value));
         if (this.cacheEnabled()) await setCacheBestEffort(this.cache, { version: 1, key: this.cacheKey(reference.surah, number, translation.id), storedAt: Date.now(), value: cached.get(number) });
       }
@@ -2597,8 +2715,8 @@ var QuranApiProvider = class {
     if (reference.startAyah === reference.endAyah) return `${BASE2}/editions/${encodeURIComponent(translationId)}/${reference.surah}/${reference.startAyah}.json`;
     return `${BASE2}/editions/${encodeURIComponent(translationId)}/${reference.surah}.json`;
   }
-  makeCachedAyah(reference, number, translation, arabic, text2, surahName) {
-    return { surahName: surahName ?? `Surah ${reference.surah}`, ayah: { reference: { kind: "quran", surah: reference.surah, startAyah: number, endAyah: number }, ...arabic ? { arabic } : {}, ...text2 ? { translation: { id: translation.id, language: translation.language, name: translation.name, text: text2, providerId: this.metadata.id } } : {} } };
+  makeCachedAyah(reference, number, translation, arabic, text3, surahName) {
+    return { surahName: surahName ?? `Surah ${reference.surah}`, ayah: { reference: { kind: "quran", surah: reference.surah, startAyah: number, endAyah: number }, ...arabic ? { arabic } : {}, ...text3 ? { translation: { id: translation.id, language: translation.language, name: translation.name, text: text3, providerId: this.metadata.id } } : {} } };
   }
   fetchVerse(surah, ayah, translation, ctx, needArabic, needTranslation) {
     const key = `${surah}:${ayah}:${translation.id}:ar=${needArabic}:en=${needTranslation}`;
@@ -2666,9 +2784,9 @@ function parseQuranProjectVerse(raw, reference, translation) {
 // src/providers/quran-project/provider.ts
 var BASE3 = "https://quranapi.pages.dev/api";
 var TRANSLATIONS2 = [
-  { id: "en", language: "en", name: "English", providerId: "quran-project" },
-  { id: "bn", language: "bn", name: "Bengali", providerId: "quran-project" },
-  { id: "ur", language: "ur", name: "Urdu", providerId: "quran-project" }
+  { id: "en", language: "en", name: "The Clear Quran", author: "Dr. Mustafa Khattab", providerId: "quran-project" },
+  { id: "bn", language: "bn", name: "Rawai Al-bayan", author: "Bayaan Foundation", providerId: "quran-project" },
+  { id: "ur", language: "ur", name: "Fatah Muhammad Jalandhari", author: "Fatah Muhammad Jalandhari", providerId: "quran-project" }
 ];
 var QuranProjectProvider = class {
   constructor(http, cacheEnabled = () => true, offline) {
@@ -2732,9 +2850,9 @@ var QuranProjectProvider = class {
     const allNumbers = /* @__PURE__ */ new Set([...parsed.arabic.keys(), ...languageMap?.keys() ?? []]);
     for (const number of allNumbers) {
       const arabic = parsed.arabic.get(number);
-      const text2 = languageMap?.get(number);
-      if (!arabic && !text2) continue;
-      const value = { surahName: parsed.surahName, ayah: { reference: { kind: "quran", surah: reference.surah, startAyah: number, endAyah: number }, ...arabic ? { arabic } : {}, ...text2 ? { translation: { id: translation.id, language: translation.language, name: translation.name, text: text2, providerId: this.metadata.id } } : {} } };
+      const text3 = languageMap?.get(number);
+      if (!arabic && !text3) continue;
+      const value = { surahName: parsed.surahName, ayah: { reference: { kind: "quran", surah: reference.surah, startAyah: number, endAyah: number }, ...arabic ? { arabic } : {}, ...text3 ? { translation: { id: translation.id, language: translation.language, name: translation.name, text: text3, providerId: this.metadata.id } } : {} } };
       cached.set(number, value);
       if (this.cacheEnabled()) void setCacheBestEffort(this.cache, { version: 1, key: this.cacheKey(reference.surah, number, translation.id), storedAt: Date.now(), value });
     }
@@ -2767,10 +2885,317 @@ var QuranProjectProvider = class {
   }
 };
 
+// src/providers/ummahapi/provider.ts
+var BASE4 = "https://ummahapi.com/api/quran";
+var TRANSLATIONS3 = [
+  { id: "sahih_international", language: "en", name: "Saheeh International" },
+  { id: "pickthall", language: "en", name: "Pickthall" },
+  { id: "yusuf_ali", language: "en", name: "Yusuf Ali" },
+  { id: "urdu", language: "ur", name: "Urdu" },
+  { id: "turkish", language: "tr", name: "Turkish" },
+  { id: "indonesian", language: "id", name: "Indonesian" },
+  { id: "french", language: "fr", name: "French" },
+  { id: "german", language: "de", name: "German" },
+  { id: "bengali", language: "bn", name: "Bengali" },
+  { id: "spanish", language: "es", name: "Spanish" },
+  { id: "malay", language: "ms", name: "Malay" },
+  { id: "bosnian", language: "bs", name: "Bosnian" }
+];
+function str4(value) {
+  return typeof value === "string" && value.trim() ? value.trim() : void 0;
+}
+var UmmahApiQuranProvider = class {
+  constructor(http, cacheEnabled = () => true, _offline) {
+    this.http = http;
+    this.cacheEnabled = cacheEnabled;
+    this._offline = _offline;
+    __publicField(this, "metadata", { id: "ummahapi", name: "UmmahAPI", kind: "quran", baseUrl: BASE4, projectUrl: "https://ummahapi.com/api/docs" });
+    __publicField(this, "capabilities", { arabicText: true, englishTranslation: true, multipleTranslations: true, collectionListing: false, rangeRetrieval: true, grading: false, metadata: true, directSourceUrls: true, search: false });
+    __publicField(this, "cache", new MemoryCacheStore());
+    __publicField(this, "loads", new SingleFlight());
+  }
+  async listTranslations(_ctx) {
+    return TRANSLATIONS3.map((item) => ({ ...item, providerId: this.metadata.id }));
+  }
+  async listOfflineDatabases(_ctx) {
+    return [];
+  }
+  async fetchQuran(reference, translation, ctx) {
+    if (translation.providerId !== this.metadata.id) throw new AppError("Translation belongs to a different provider.", "validation");
+    const key = makeCacheKey({ provider: this.metadata.id, surah: reference.surah, translation: translation.id });
+    return this.loads.run(key, async () => {
+      if (this.cacheEnabled()) {
+        const cached = await this.cache.get(key);
+        if (cached) return this.sliceResult(structuredClone(cached.value), reference);
+      }
+      const url = `${BASE4}/surah/${reference.surah}?translation=${encodeURIComponent(translation.id)}`;
+      const raw = (await this.http.getJson(url, ctx.signal)).json;
+      const verses = Array.isArray(raw.data?.verses) ? raw.data.verses : [];
+      if (!verses.length) throw new AppError(`Surah ${reference.surah} was not found in UmmahAPI.`, "parse");
+      const ayahs = [];
+      for (const verse of verses) {
+        const number = typeof verse.ayah === "number" ? verse.ayah : Number(verse.ayah);
+        if (!Number.isInteger(number)) continue;
+        const arabic = str4(verse.arabic);
+        const text3 = str4(verse.translation);
+        ayahs.push({
+          reference: { kind: "quran", surah: reference.surah, startAyah: number, endAyah: number },
+          ...arabic ? { arabic } : {},
+          ...text3 ? { translation: { id: translation.id, language: translation.language, name: translation.name, text: text3, providerId: this.metadata.id } } : {}
+        });
+      }
+      const result = {
+        kind: "quran",
+        reference: { kind: "quran", surah: reference.surah, startAyah: 1, endAyah: ayahs.length },
+        surahName: str4(raw.data?.surah?.name_english) ?? `Surah ${reference.surah}`,
+        ayahs,
+        source: { providerId: this.metadata.id, providerName: this.metadata.name, sourceUrl: url, retrievedAt: (/* @__PURE__ */ new Date()).toISOString(), translationId: translation.id, translationName: translation.name }
+      };
+      if (this.cacheEnabled()) await setCacheBestEffort(this.cache, { version: 1, key, storedAt: Date.now(), value: result });
+      return this.sliceResult(structuredClone(result), reference);
+    });
+  }
+  sliceResult(result, reference) {
+    const ayahs = result.ayahs.filter((ayah) => ayah.reference.startAyah >= reference.startAyah && ayah.reference.startAyah <= reference.endAyah);
+    return { ...result, reference: { kind: "quran", surah: reference.surah, startAyah: reference.startAyah, endAyah: reference.endAyah }, ayahs };
+  }
+  async healthCheck(ctx) {
+    const started = performance.now();
+    try {
+      const result = await this.http.getJson(`${BASE4}/surah/1?translation=sahih_international`, ctx.signal);
+      return { providerId: this.metadata.id, ok: true, status: result.status, latencyMs: Math.round(performance.now() - started) };
+    } catch (error) {
+      const err = error;
+      return { providerId: this.metadata.id, ok: false, status: err.status, latencyMs: Math.round(performance.now() - started), errorKind: ["network", "http", "timeout", "parse", "unknown"].includes(err.kind) ? err.kind : "unknown", message: err.userMessage };
+    }
+  }
+};
+
+// src/providers/quranpedia/provider.ts
+var BASE5 = "https://api.quranpedia.net/v1";
+var MUSHAF_ID = 1;
+function str5(value) {
+  return typeof value === "string" && value.trim() ? value.trim() : void 0;
+}
+function cleanTranslation(value) {
+  return value.replace(/<br\s*\/?>/giu, " ").replace(/<[^>]+>/gu, " ").replace(/\s+/gu, " ").trim();
+}
+function cleanFootnoteText2(value) {
+  return value.replace(/^\(V\.\s*\d+\s*:\s*\d+\s*\)\.?\s*/iu, "").replace(/^\[?\d+\]?\s*[:.)-]\s*/u, "").replace(/^[-–—:]\s*/u, "").replace(/^[::]\s*/u, "").replace(/\s+/gu, " ").trim();
+}
+function parseFootnotes(value) {
+  const text3 = value.replace(/<br\s*\/?>/giu, "\n").replace(/<[^>]+>/gu, " ").replace(/[ \t]+/gu, " ");
+  const notes = [];
+  for (const match of text3.matchAll(/\[(\d+)\]\s*([\s\S]*?)(?=\n?\s*\[\d+\]|$)/gu)) {
+    const number = Number(match[1]);
+    const body = cleanFootnoteText2(match[2] ?? "");
+    if (Number.isInteger(number) && body) notes.push({ number, text: body });
+  }
+  return notes;
+}
+function parseTranslation2(value) {
+  const noteBlock = /<div[^>]*class="foot-notes"[^>]*>([\s\S]*?)<\/div>/iu.exec(value);
+  return {
+    text: cleanTranslation(noteBlock ? value.slice(0, noteBlock.index) : value),
+    footnotes: noteBlock ? parseFootnotes(noteBlock[1] ?? "") : []
+  };
+}
+var QuranpediaProvider = class {
+  constructor(http, cacheEnabled = () => true, _offline) {
+    this.http = http;
+    this.cacheEnabled = cacheEnabled;
+    this._offline = _offline;
+    __publicField(this, "metadata", { id: "quranpedia", name: "Quranpedia", kind: "quran", baseUrl: BASE5, projectUrl: "https://api.quranpedia.net/" });
+    __publicField(this, "capabilities", { arabicText: true, englishTranslation: true, multipleTranslations: true, collectionListing: false, rangeRetrieval: true, grading: false, metadata: true, directSourceUrls: true, search: false, quranFootnotes: true });
+    __publicField(this, "cache", new MemoryCacheStore());
+    __publicField(this, "loads", new SingleFlight());
+    __publicField(this, "books", null);
+  }
+  async listTranslations(ctx) {
+    if (!this.books) this.books = this.loadTranslations(ctx).catch((error) => {
+      this.books = null;
+      throw error;
+    });
+    return (await this.books).map((item) => ({ ...item }));
+  }
+  async listOfflineDatabases(_ctx) {
+    return [];
+  }
+  async loadTranslations(ctx) {
+    const raw = (await this.http.getJson(`${BASE5}/translation-books`, ctx.signal)).json;
+    if (!Array.isArray(raw)) throw new AppError("Quranpedia returned an unexpected translation list.", "parse");
+    const seen = /* @__PURE__ */ new Set();
+    return raw.flatMap((value) => {
+      if (!value || typeof value !== "object") return [];
+      const item = value;
+      const id = typeof item.id === "number" ? String(item.id) : str5(item.id);
+      if (!id || seen.has(id)) return [];
+      seen.add(id);
+      const language = normalizeLanguageCode(str5(item.language?.code) ?? str5(item.language?.en_name) ?? "en");
+      const knownName = id === "1947" ? "Saheeh International" : id === "1948" ? "Hilali-Khan" : id === "13625" ? "Muhammad Junagirhi" : void 0;
+      const name = knownName ?? str5(item.short_name) ?? str5(item.name) ?? str5(item.language?.en_name) ?? `Translation ${id}`;
+      return [{ id, language, name, providerId: this.metadata.id }];
+    }).sort((a, b) => a.language.localeCompare(b.language) || a.name.localeCompare(b.name));
+  }
+  async fetchQuran(reference, translation, ctx) {
+    if (translation.providerId !== this.metadata.id) throw new AppError("Translation belongs to a different provider.", "validation");
+    const key = makeCacheKey({ provider: this.metadata.id, surah: reference.surah, translation: translation.id });
+    return this.loads.run(key, async () => {
+      if (this.cacheEnabled()) {
+        const cached = await this.cache.get(key);
+        if (cached) return this.sliceResult(structuredClone(cached.value), reference);
+      }
+      const [arabicRaw, translationRaw] = await Promise.all([
+        this.http.getJson(`${BASE5}/mushafs/${MUSHAF_ID}/${reference.surah}`, ctx.signal),
+        this.http.getJson(`${BASE5}/translation/${encodeURIComponent(translation.id)}/${reference.surah}`, ctx.signal)
+      ]);
+      const arabic = Array.isArray(arabicRaw.json) ? arabicRaw.json : [];
+      const translated = Array.isArray(translationRaw.json) ? translationRaw.json : [];
+      const translationByAyah = /* @__PURE__ */ new Map();
+      for (const item of translated) {
+        const number = typeof item.ayah_number === "number" ? item.ayah_number : Number(item.ayah_number);
+        const raw = str5(item.translation_text);
+        if (Number.isInteger(number) && raw) translationByAyah.set(number, parseTranslation2(raw));
+      }
+      const ayahs = [];
+      for (const item of arabic) {
+        const number = typeof item.number === "number" ? item.number : Number(item.number);
+        if (!Number.isInteger(number)) continue;
+        const arabicText = str5(item.text);
+        const parsed = translationByAyah.get(number);
+        ayahs.push({
+          reference: { kind: "quran", surah: reference.surah, startAyah: number, endAyah: number },
+          ...arabicText ? { arabic: arabicText } : {},
+          ...parsed ? { translation: { id: translation.id, language: translation.language, name: translation.name, text: parsed.text, providerId: this.metadata.id } } : {},
+          ...parsed?.footnotes.length ? { footnotes: parsed.footnotes } : {}
+        });
+      }
+      const result = {
+        kind: "quran",
+        reference: { kind: "quran", surah: reference.surah, startAyah: 1, endAyah: ayahs.length },
+        surahName: `Surah ${reference.surah}`,
+        ayahs,
+        source: { providerId: this.metadata.id, providerName: this.metadata.name, sourceUrl: translationRaw.json ? `${BASE5}/translation/${encodeURIComponent(translation.id)}/${reference.surah}` : `${BASE5}/mushafs/${MUSHAF_ID}/${reference.surah}`, retrievedAt: (/* @__PURE__ */ new Date()).toISOString(), translationId: translation.id, translationName: translation.name }
+      };
+      if (this.cacheEnabled()) await setCacheBestEffort(this.cache, { version: 1, key, storedAt: Date.now(), value: result });
+      return this.sliceResult(structuredClone(result), reference);
+    });
+  }
+  sliceResult(result, reference) {
+    return { ...result, reference: { kind: "quran", surah: reference.surah, startAyah: reference.startAyah, endAyah: reference.endAyah }, ayahs: result.ayahs.filter((ayah) => ayah.reference.startAyah >= reference.startAyah && ayah.reference.startAyah <= reference.endAyah) };
+  }
+  async healthCheck(ctx) {
+    const started = performance.now();
+    try {
+      const result = await this.http.getJson(`${BASE5}/mushafs/${MUSHAF_ID}/1`, ctx.signal);
+      return { providerId: this.metadata.id, ok: true, status: result.status, latencyMs: Math.round(performance.now() - started) };
+    } catch (error) {
+      const err = error;
+      return { providerId: this.metadata.id, ok: false, status: err.status, latencyMs: Math.round(performance.now() - started), errorKind: ["network", "http", "timeout", "parse", "unknown"].includes(err.kind) ? err.kind : "unknown", message: err.userMessage };
+    }
+  }
+};
+
+// src/providers/quranenc/provider.ts
+var BASE6 = "https://quranenc.com/api/v1";
+var TRANSLATIONS4 = [
+  { id: "english_hilali_khan", language: "en", name: "Hilali and Khan" },
+  { id: "english_saheeh", language: "en", name: "Noor International Center" },
+  { id: "english_rwwad", language: "en", name: "Rowwad Translation Center" },
+  { id: "english_waleed", language: "en", name: "Dr. Waleed Bleyhesh Al-Amri" }
+];
+function str6(value) {
+  return typeof value === "string" && value.trim() ? value.trim() : void 0;
+}
+function clean(value) {
+  return value.replace(/<br\s*\/?>/giu, " ").replace(/<[^>]+>/gu, " ").replace(/\s+/gu, " ").trim();
+}
+function parseFootnotes2(value) {
+  const text3 = str6(value);
+  if (!text3) return [];
+  const notes = [];
+  for (const match of text3.matchAll(/\[(\d+)\]\s*([\s\S]*?)(?=\n?\s*\[\d+\]|$)/gu)) {
+    const number = Number(match[1]);
+    const body = clean(match[2] ?? "");
+    if (Number.isInteger(number) && body) notes.push({ number, text: body });
+  }
+  return notes;
+}
+var QuranEncProvider = class {
+  constructor(http, cacheEnabled = () => true, _offline) {
+    this.http = http;
+    this.cacheEnabled = cacheEnabled;
+    this._offline = _offline;
+    __publicField(this, "metadata", { id: "quranenc", name: "QuranEnc", kind: "quran", baseUrl: BASE6, projectUrl: "https://quranenc.com/en/home" });
+    __publicField(this, "capabilities", { arabicText: true, englishTranslation: true, multipleTranslations: true, collectionListing: false, rangeRetrieval: true, grading: false, metadata: true, directSourceUrls: true, search: false, quranFootnotes: true });
+    __publicField(this, "cache", new MemoryCacheStore());
+    __publicField(this, "loads", new SingleFlight());
+  }
+  async listTranslations(_ctx) {
+    return TRANSLATIONS4.map((item) => ({ ...item, providerId: this.metadata.id }));
+  }
+  async listOfflineDatabases(_ctx) {
+    return [];
+  }
+  async fetchQuran(reference, translation, ctx) {
+    if (translation.providerId !== this.metadata.id) throw new AppError("Translation belongs to a different provider.", "validation");
+    const key = makeCacheKey({ provider: this.metadata.id, surah: reference.surah, translation: translation.id });
+    return this.loads.run(key, async () => {
+      if (this.cacheEnabled()) {
+        const cached = await this.cache.get(key);
+        if (cached) return this.sliceResult(structuredClone(cached.value), reference);
+      }
+      const url = `${BASE6}/translation/sura/${encodeURIComponent(translation.id)}/${reference.surah}`;
+      const raw = (await this.http.getJson(url, ctx.signal)).json;
+      const rows = Array.isArray(raw.result) ? raw.result : [];
+      const ayahs = [];
+      for (const row of rows) {
+        const number = typeof row.aya === "number" ? row.aya : Number(row.aya);
+        if (!Number.isInteger(number)) continue;
+        const arabic = str6(row.arabic_text);
+        const text3 = str6(row.translation);
+        const footnotes = parseFootnotes2(row.footnotes);
+        ayahs.push({
+          reference: { kind: "quran", surah: reference.surah, startAyah: number, endAyah: number },
+          ...arabic ? { arabic } : {},
+          ...text3 ? { translation: { id: translation.id, language: translation.language, name: translation.name, text: clean(text3), providerId: this.metadata.id } } : {},
+          ...footnotes.length ? { footnotes } : {}
+        });
+      }
+      if (!ayahs.length) throw new AppError(`Surah ${reference.surah} was not found in QuranEnc.`, "parse");
+      const result = {
+        kind: "quran",
+        reference: { kind: "quran", surah: reference.surah, startAyah: 1, endAyah: ayahs.length },
+        surahName: `Surah ${reference.surah}`,
+        ayahs,
+        source: { providerId: this.metadata.id, providerName: this.metadata.name, sourceUrl: url, retrievedAt: (/* @__PURE__ */ new Date()).toISOString(), translationId: translation.id, translationName: translation.name }
+      };
+      if (this.cacheEnabled()) await setCacheBestEffort(this.cache, { version: 1, key, storedAt: Date.now(), value: result });
+      return this.sliceResult(structuredClone(result), reference);
+    });
+  }
+  sliceResult(result, reference) {
+    return { ...result, reference: { kind: "quran", surah: reference.surah, startAyah: reference.startAyah, endAyah: reference.endAyah }, ayahs: result.ayahs.filter((ayah) => ayah.reference.startAyah >= reference.startAyah && ayah.reference.startAyah <= reference.endAyah) };
+  }
+  async healthCheck(ctx) {
+    const started = performance.now();
+    try {
+      const result = await this.http.getJson(`${BASE6}/translation/sura/english_hilali_khan/1`, ctx.signal);
+      return { providerId: this.metadata.id, ok: true, status: result.status, latencyMs: Math.round(performance.now() - started) };
+    } catch (error) {
+      const err = error;
+      return { providerId: this.metadata.id, ok: false, status: err.status, latencyMs: Math.round(performance.now() - started), errorKind: ["network", "http", "timeout", "parse", "unknown"].includes(err.kind) ? err.kind : "unknown", message: err.userMessage };
+    }
+  }
+};
+
 // src/providers/hadith-json/provider.ts
-var BASE4 = "https://raw.githubusercontent.com/AhmedBaset/hadith-json/v1.2.0";
+var BASE7 = "https://raw.githubusercontent.com/AhmedBaset/hadith-json/v1.2.0";
 var DATASET_VERSION = "v1.2.0";
-var HADITH_API_MUSLIM_EDITION = "https://cdn.jsdelivr.net/gh/fawazahmed0/hadith-api@1/editions/eng-muslim.min.json";
+var HADITH_API_CANONICAL_EDITIONS = {
+  bukhari: "https://cdn.jsdelivr.net/gh/fawazahmed0/hadith-api@1/editions/eng-bukhari.min.json",
+  muslim: "https://cdn.jsdelivr.net/gh/fawazahmed0/hadith-api@1/editions/eng-muslim.min.json"
+};
 var TRANSLATION = { id: "en", language: "en", name: "English", providerId: "hadith-json" };
 var COLLECTIONS = [
   { id: "bukhari", name: "Sahih Al-Bukhari", providerId: "hadith-json", author: "Imam Muhammad Ibn Ismail Al-Bukhari" },
@@ -2815,9 +3240,9 @@ function asRecord(value) {
 }
 function cleanText(value) {
   const normalized = value.replace(/\\n/gu, " ").replace(/\r?\n/gu, " ").replace(/\s+/gu, " ").trim();
-  return normalized.replace(/:/gu, (colon, index, text2) => {
-    const before = text2[index - 1] ?? "";
-    const after = text2[index + 1] ?? "";
+  return normalized.replace(/:/gu, (colon, index, text3) => {
+    const before = text3[index - 1] ?? "";
+    const after = text3[index + 1] ?? "";
     if (/\d/u.test(before) && /\d/u.test(after)) return colon;
     return after && !/\s/u.test(after) ? `${colon} ` : colon;
   });
@@ -2826,6 +3251,16 @@ function asText(value) {
   if (typeof value !== "string") return void 0;
   const cleaned = cleanText(value);
   return cleaned || void 0;
+}
+function normalizeCanonicalReference(value) {
+  if (typeof value !== "string" && typeof value !== "number") return void 0;
+  const text3 = String(value).trim().toLowerCase();
+  if (!text3) return void 0;
+  const match = /^(\d+)(?:\.(\d+))?$/u.exec(text3);
+  if (!match) return /^\d+[a-z]$/u.test(text3) ? text3 : void 0;
+  const suffix = match[2] ? String.fromCharCode(96 + Number(match[2])) : "";
+  if (suffix && (suffix < "a" || suffix > "z")) return void 0;
+  return `${match[1]}${suffix}`;
 }
 function pickBookData(raw) {
   if (Array.isArray(raw)) return raw;
@@ -2840,13 +3275,13 @@ var HadithJsonProvider = class {
     this.cacheEnabled = cacheEnabled;
     this.offline = offline;
     this.persistentCache = persistentCache;
-    __publicField(this, "metadata", { id: "hadith-json", name: "Hadith JSON", kind: "hadith", baseUrl: BASE4, projectUrl: "https://github.com/AhmedBaset/hadith-json" });
+    __publicField(this, "metadata", { id: "hadith-json", name: "HadithJSON (not recommended)", kind: "hadith", baseUrl: BASE7, projectUrl: "https://github.com/AhmedBaset/hadith-json" });
     __publicField(this, "capabilities", { arabicText: true, englishTranslation: true, multipleTranslations: false, collectionListing: true, rangeRetrieval: true, grading: false, metadata: true, directSourceUrls: true, search: false });
     __publicField(this, "bookMemoryCache", /* @__PURE__ */ new Map());
     __publicField(this, "bookIndexCache", /* @__PURE__ */ new Map());
     __publicField(this, "maxMemoryBooks", 3);
     __publicField(this, "bookLoads", /* @__PURE__ */ new Map());
-    __publicField(this, "muslimCanonicalIndex", null);
+    __publicField(this, "canonicalIndexes", /* @__PURE__ */ new Map());
   }
   async listCollections(_ctx) {
     return COLLECTIONS.map((x) => normalizeHadithCollectionMetadata(x));
@@ -2855,13 +3290,13 @@ var HadithJsonProvider = class {
     return [{ ...TRANSLATION }];
   }
   async listOfflineDatabases(_ctx) {
-    return COLLECTIONS.map((c) => ({ id: `hadith-json:${c.id}`, providerId: this.metadata.id, kind: "hadith", label: c.name, description: `Arabic and English hadith database for ${c.name}, pinned to hadith-json v1.2.0.`, parts: [{ id: "book", label: c.name, url: `${BASE4}/db/by_book/${BOOK_PATHS[c.id]}.json`, fileName: "book.json" }] }));
+    return COLLECTIONS.map((c) => ({ id: `hadith-json:${c.id}`, providerId: this.metadata.id, kind: "hadith", label: c.name, description: `Arabic and English hadith database for ${c.name}, pinned to hadith-json v1.2.0.`, parts: [{ id: "book", label: c.name, url: `${BASE7}/db/by_book/${BOOK_PATHS[c.id]}.json`, fileName: "book.json" }] }));
   }
   async fetchHadith(reference, translation, ctx) {
     const collection = this.getCollection(reference.collectionId);
     this.validateTranslation(translation);
     const data = await this.loadBook(collection.id, ctx);
-    const providerNumber = await this.resolveMuslimReference(reference, data, ctx);
+    const providerNumber = await this.resolveProviderReference(reference, data, ctx);
     return this.parseFromBook(reference, collection, translation, data, providerNumber);
   }
   async fetchHadithRange(reference, translation, ctx) {
@@ -2870,7 +3305,7 @@ var HadithJsonProvider = class {
     const end = reference.endHadithNumber ?? reference.hadithNumber;
     if (end === reference.hadithNumber) {
       const data2 = await this.loadBook(collection.id, ctx);
-      const providerNumber = await this.resolveMuslimReference(reference, data2, ctx);
+      const providerNumber = await this.resolveProviderReference(reference, data2, ctx);
       return [this.parseFromBook(reference, collection, translation, data2, providerNumber)];
     }
     if (typeof reference.hadithNumber !== "number" || typeof end !== "number") throw new AppError("Alphabetic Hadith ranges are not supported.", "validation");
@@ -2879,7 +3314,7 @@ var HadithJsonProvider = class {
     const results = [];
     for (let number = reference.hadithNumber; number <= end; number++) {
       const item = { kind: "hadith", collectionId: collection.id, hadithNumber: number };
-      const providerNumber = await this.resolveMuslimReference(item, data, ctx);
+      const providerNumber = await this.resolveProviderReference(item, data, ctx);
       results.push(this.parseFromBook(item, collection, translation, data, providerNumber));
     }
     return results;
@@ -2921,10 +3356,17 @@ var HadithJsonProvider = class {
     }
     const index = /* @__PURE__ */ new Map();
     const items = pickBookData(data);
+    const chapterOrdinals = /* @__PURE__ */ new Map();
     items.forEach((value, position) => {
       const positionKey = String(position + 1);
       if (!index.has(positionKey)) index.set(positionKey, value);
       const record2 = asRecord(value);
+      if (typeof record2?.chapterId === "string" || typeof record2?.chapterId === "number") {
+        const chapterKey = String(record2.chapterId);
+        const ordinal = (chapterOrdinals.get(chapterKey) ?? 0) + 1;
+        chapterOrdinals.set(chapterKey, ordinal);
+        index.set(`chapter:${chapterKey}:${ordinal}`, value);
+      }
       for (const candidate of [record2?.idInBook, record2?.hadithnumber, record2?.hadithNumber, record2?.num, record2?.ref]) {
         if (typeof candidate !== "string" && typeof candidate !== "number") continue;
         const raw = String(candidate).trim();
@@ -2942,28 +3384,42 @@ var HadithJsonProvider = class {
     }
     return index;
   }
-  async resolveMuslimReference(reference, data, ctx) {
-    if (reference.collectionId !== "muslim" || reference.referenceSystem === "provider") return reference.hadithNumber;
-    if (!this.muslimCanonicalIndex) this.muslimCanonicalIndex = this.loadMuslimCanonicalIndex(ctx);
-    const canonical = String(reference.hadithNumber).toLowerCase();
-    const providerId = (await this.muslimCanonicalIndex).get(canonical);
-    if (providerId === void 0) throw new AppError(`Canonical Sahih Muslim reference ${reference.hadithNumber} was not found.`, "parse");
-    if (!this.indexBook("muslim", data).has(String(providerId))) throw new AppError(`Hadith JSON has no verified crosswalk for Sahih Muslim ${reference.hadithNumber}.`, "parse");
-    return providerId;
+  async resolveProviderReference(reference, data, ctx) {
+    if (reference.referenceSystem === "provider") return reference.hadithNumber;
+    if (!HADITH_API_CANONICAL_EDITIONS[reference.collectionId]) return reference.hadithNumber;
+    const canonical = normalizeCanonicalReference(reference.hadithNumber);
+    if (!canonical) return reference.hadithNumber;
+    const crosswalk = await this.getCanonicalIndex(reference.collectionId, ctx).catch(() => null);
+    if (!crosswalk || !crosswalk.size) return reference.hadithNumber;
+    const providerKey = crosswalk.get(canonical);
+    if (providerKey && this.indexBook(reference.collectionId, data).has(providerKey)) return providerKey;
+    return reference.hadithNumber;
   }
-  async loadMuslimCanonicalIndex(ctx) {
-    const raw = (await this.http.getJson(HADITH_API_MUSLIM_EDITION, ctx.signal)).json;
+  getCanonicalIndex(collectionId, ctx) {
+    let index = this.canonicalIndexes.get(collectionId);
+    if (!index) {
+      index = this.loadCanonicalIndex(collectionId, ctx);
+      this.canonicalIndexes.set(collectionId, index);
+      void index.catch(() => {
+        if (this.canonicalIndexes.get(collectionId) === index) this.canonicalIndexes.delete(collectionId);
+      });
+    }
+    return index;
+  }
+  async loadCanonicalIndex(collectionId, ctx) {
+    const url = HADITH_API_CANONICAL_EDITIONS[collectionId];
+    if (!url) return /* @__PURE__ */ new Map();
+    const raw = (await this.http.getJson(url, ctx.signal)).json;
     const hadiths = raw && typeof raw === "object" && Array.isArray(raw.hadiths) ? raw.hadiths : [];
     const index = /* @__PURE__ */ new Map();
     for (const value of hadiths) {
       if (!value || typeof value !== "object") continue;
       const item = value;
-      if (typeof item.reference?.hadith !== "number" || typeof item.arabicnumber !== "string") continue;
-      const match = /^(\d+)(?:\.(\d+))?$/u.exec(item.arabicnumber.trim());
-      if (!match) continue;
-      const suffix = match[2] ? String.fromCharCode(96 + Number(match[2])) : "";
-      if (suffix && (suffix < "a" || suffix > "z")) continue;
-      index.set(`${match[1]}${suffix}`, item.reference.hadith);
+      const canonical = normalizeCanonicalReference(item.arabicnumber);
+      const book = Number(item.reference?.book);
+      const hadith = Number(item.reference?.hadith);
+      if (!canonical || !Number.isInteger(book) || !Number.isInteger(hadith)) continue;
+      if (!index.has(canonical)) index.set(canonical, `chapter:${book}:${hadith}`);
     }
     return index;
   }
@@ -2995,7 +3451,7 @@ var HadithJsonProvider = class {
       }
       const path = BOOK_PATHS[collectionId];
       if (!path) throw new AppError("Unknown collection.", "validation");
-      const raw = await this.http.getJson(`${BASE4}/db/by_book/${path}.json`, ctx.signal);
+      const raw = await this.http.getJson(`${BASE7}/db/by_book/${path}.json`, ctx.signal);
       const data = raw.json;
       if (this.cacheEnabled()) {
         this.rememberBook(collectionId, data);
@@ -3018,7 +3474,7 @@ var HadithJsonProvider = class {
     const arabic = asText(record2?.arabic);
     const englishText = asText(english?.text);
     const narrator = asText(english?.narrator);
-    const sourceUrl = `${BASE4}/db/by_book/${BOOK_PATHS[collection.id]}.json`;
+    const sourceUrl = `${BASE7}/db/by_book/${BOOK_PATHS[collection.id]}.json`;
     return { kind: "hadith", reference, collectionName: collection.name, title: void 0, arabic, english: englishText, englishIsnad: narrator, grades: [], source: { providerId: this.metadata.id, providerName: this.metadata.name, sourceUrl, retrievedAt: (/* @__PURE__ */ new Date()).toISOString(), collectionId: collection.id, collectionName: collection.name, translationId: translation.id, translationName: translation.name } };
   }
   // Health checks must stay lightweight: downloading a complete Bukhari file just to
@@ -3026,10 +3482,785 @@ var HadithJsonProvider = class {
   async healthCheck(ctx) {
     const started = performance.now();
     try {
-      const r = await this.http.getText(`${BASE4}/README.md`, ctx.signal);
+      const r = await this.http.getText(`${BASE7}/README.md`, ctx.signal);
       return { providerId: this.metadata.id, ok: true, status: r.status, latencyMs: Math.round(performance.now() - started) };
     } catch (e) {
       const err = e;
+      return { providerId: this.metadata.id, ok: false, status: err.status, latencyMs: Math.round(performance.now() - started), errorKind: ["network", "http", "timeout", "parse", "unknown"].includes(err.kind) ? err.kind : "unknown", message: err.userMessage };
+    }
+  }
+};
+
+// src/providers/hadith-datasets/provider.ts
+var BASE8 = "https://huggingface.co/datasets/meeAtif/hadith_datasets/resolve";
+var REVISION = "cd62605e4fef3c46968a5f9fdcccbbbffdf631b5";
+var DATASET_VERSION2 = "2026-02-09";
+var TRANSLATION2 = { id: "en", language: "en", name: "English", providerId: "hadith-datasets" };
+var COLLECTIONS2 = [
+  { id: "bukhari", name: "Sahih Al-Bukhari", providerId: "hadith-datasets", author: "Imam Muhammad Ibn Ismail Al-Bukhari", file: "Sahih al-Bukhari.json" },
+  { id: "muslim", name: "Sahih Muslim", providerId: "hadith-datasets", author: "Imam Muslim Ibn Al-Hajjaj Al-Naysaburi", file: "Sahih Muslim.json" },
+  { id: "abudawud", name: "Sunan Abi Dawud", providerId: "hadith-datasets", author: "Imam Sulayman Ibn Al-Ashath Abu Dawud Al-Sijistani", file: "Sunan Abi Dawud.json" },
+  { id: "tirmidhi", name: "Jami' At-Tirmidhi", providerId: "hadith-datasets", author: "Imam Abu Isa Muhammad Ibn Isa At-Tirmidhi", file: "Jami` at-Tirmidhi.json" },
+  { id: "nasai", name: "Sunan An-Nasa'i", providerId: "hadith-datasets", author: "Imam Ahmad Ibn Shu'ayb An-Nasa'i", file: "Sunan an-Nasa'i.json" },
+  { id: "ibnmajah", name: "Sunan Ibn Majah", providerId: "hadith-datasets", author: "Imam Muhammad Ibn Yazid Ibn Majah Al-Qazwini", file: "Sunan Ibn Majah.json" }
+];
+function asRecord2(value) {
+  return typeof value === "object" && value !== null ? value : void 0;
+}
+function str7(value) {
+  return typeof value === "string" && value.trim() ? value.trim() : void 0;
+}
+function cleanText2(value) {
+  const text3 = str7(value);
+  if (!text3) return void 0;
+  const cleaned = text3.replace(/\\n/gu, " ").replace(/\r?\n/gu, " ").replace(/\s+/gu, " ").trim();
+  return cleaned || void 0;
+}
+function referenceKey2(value) {
+  const text3 = str7(value);
+  if (!text3) return void 0;
+  const match = /(?:^|[/:])(\d+[a-z]?)\/?$/iu.exec(text3);
+  return match?.[1]?.toLowerCase();
+}
+function pickRows(raw) {
+  if (Array.isArray(raw)) return raw;
+  const record2 = asRecord2(raw);
+  if (!record2) return [];
+  for (const key of ["data", "hadiths", "rows", "items"]) if (Array.isArray(record2[key])) return record2[key];
+  return [];
+}
+function parseGrade(value) {
+  const text3 = cleanText2(value);
+  if (!text3) return void 0;
+  const match = /^(.*?)\s*\(([^()]*)\)\s*$/u.exec(text3);
+  if (match?.[1]?.trim() && match[2]?.trim()) {
+    const grade = match[1].trim();
+    const author = match[2].trim();
+    return { id: `${grade}\0${author}`.toLowerCase(), text: grade, author };
+  }
+  return { id: text3.toLowerCase(), text: text3 };
+}
+var HadithDatasetsProvider = class {
+  constructor(http, cacheEnabled = () => true, offline, persistentCache) {
+    this.http = http;
+    this.cacheEnabled = cacheEnabled;
+    this.offline = offline;
+    this.persistentCache = persistentCache;
+    __publicField(this, "metadata", { id: "hadith-datasets", name: "Hadith Datasets (Hugging Face)", kind: "hadith", baseUrl: BASE8, projectUrl: "https://huggingface.co/datasets/meeAtif/hadith_datasets" });
+    __publicField(this, "capabilities", { arabicText: true, englishTranslation: true, multipleTranslations: false, collectionListing: true, rangeRetrieval: true, grading: true, metadata: true, directSourceUrls: true, search: false });
+    __publicField(this, "bookMemoryCache", /* @__PURE__ */ new Map());
+    __publicField(this, "bookIndexCache", /* @__PURE__ */ new Map());
+    __publicField(this, "maxMemoryBooks", 3);
+    __publicField(this, "bookLoads", /* @__PURE__ */ new Map());
+  }
+  bookUrl(collectionId) {
+    const collection = this.getCollection(collectionId);
+    return `${BASE8}/${REVISION}/${encodeURIComponent(collection.file)}`;
+  }
+  async listCollections(_ctx) {
+    return COLLECTIONS2.map(({ id, name, providerId, author }) => normalizeHadithCollectionMetadata({ id, name, providerId, author }));
+  }
+  async listTranslations(_ctx) {
+    return [{ ...TRANSLATION2 }];
+  }
+  async listOfflineDatabases(_ctx) {
+    return COLLECTIONS2.map((collection) => ({
+      id: `hadith-datasets:${collection.id}`,
+      providerId: this.metadata.id,
+      kind: "hadith",
+      label: collection.name,
+      description: `Arabic and English Hadith database for ${collection.name} from the pinned meeAtif/hadith_datasets snapshot.`,
+      parts: [{ id: "book", label: collection.name, url: this.bookUrl(collection.id), fileName: "book.json" }]
+    }));
+  }
+  async fetchHadith(reference, translation, ctx) {
+    const collection = this.getCollection(reference.collectionId);
+    this.validateTranslation(translation);
+    const data = await this.loadBook(collection.id, ctx);
+    return this.parseFromBook(reference, collection, translation, data);
+  }
+  async fetchHadithRange(reference, translation, ctx) {
+    const end = reference.endHadithNumber ?? reference.hadithNumber;
+    if (end === reference.hadithNumber) return [await this.fetchHadith(reference, translation, ctx)];
+    if (typeof reference.hadithNumber !== "number" || typeof end !== "number") throw new AppError("Alphabetic Hadith ranges are not supported.", "validation");
+    if (end < reference.hadithNumber) throw new AppError("Hadith range end must not be before its start.", "validation");
+    const collection = this.getCollection(reference.collectionId);
+    this.validateTranslation(translation);
+    const data = await this.loadBook(collection.id, ctx);
+    const results = [];
+    for (let number = reference.hadithNumber; number <= end; number++) {
+      results.push(this.parseFromBook({ kind: "hadith", collectionId: collection.id, hadithNumber: number }, collection, translation, data));
+    }
+    return results;
+  }
+  getCollection(id) {
+    const collection = COLLECTIONS2.find((item) => item.id === id);
+    if (!collection) throw new AppError("Unknown collection.", "validation");
+    return collection;
+  }
+  validateTranslation(translation) {
+    if (translation.providerId !== this.metadata.id || translation.id !== "en") throw new AppError("Translation is not supported by Hadith Datasets.", "validation");
+  }
+  persistentKey(collectionId) {
+    return `hadith-datasets:${DATASET_VERSION2}:${collectionId}:book`;
+  }
+  rememberBook(collectionId, data) {
+    this.bookMemoryCache.delete(collectionId);
+    this.bookMemoryCache.set(collectionId, data);
+    while (this.bookMemoryCache.size > this.maxMemoryBooks) {
+      const oldest = this.bookMemoryCache.keys().next().value;
+      if (oldest === void 0) break;
+      this.bookMemoryCache.delete(oldest);
+      this.bookIndexCache.delete(oldest);
+    }
+  }
+  /** Build one canonical-number index per hot book so range requests stay O(1) per Hadith. */
+  indexBook(collectionId, data) {
+    const existing = this.bookIndexCache.get(collectionId);
+    if (existing && existing.source === data) {
+      this.bookIndexCache.delete(collectionId);
+      this.bookIndexCache.set(collectionId, existing);
+      return existing.index;
+    }
+    const index = /* @__PURE__ */ new Map();
+    for (const value of pickRows(data)) {
+      const record2 = asRecord2(value);
+      if (!record2) continue;
+      const key = referenceKey2(record2.Reference);
+      if (key && !index.has(key)) index.set(key, value);
+    }
+    this.bookIndexCache.set(collectionId, { source: data, index });
+    while (this.bookIndexCache.size > this.maxMemoryBooks) {
+      const oldest = this.bookIndexCache.keys().next().value;
+      if (oldest === void 0) break;
+      this.bookIndexCache.delete(oldest);
+    }
+    return index;
+  }
+  async loadBook(collectionId, ctx) {
+    const offline = await this.offline?.getJson(`hadith-datasets:${collectionId}`, "book");
+    if (offline !== null && offline !== void 0) return offline;
+    if (this.cacheEnabled()) {
+      const memory = this.bookMemoryCache.get(collectionId);
+      if (memory !== void 0) {
+        this.bookMemoryCache.delete(collectionId);
+        this.bookMemoryCache.set(collectionId, memory);
+        return memory;
+      }
+    }
+    const existingLoad = this.bookLoads.get(collectionId);
+    if (existingLoad) return existingLoad;
+    const load = (async () => {
+      if (this.cacheEnabled()) {
+        const persistent = await this.persistentCache?.get(this.persistentKey(collectionId));
+        if (persistent !== null && persistent !== void 0) {
+          this.rememberBook(collectionId, persistent);
+          return persistent;
+        }
+      }
+      const raw = await this.http.getJson(this.bookUrl(collectionId), ctx.signal);
+      const data = raw.json;
+      if (this.cacheEnabled()) {
+        this.rememberBook(collectionId, data);
+        await setPersistentCacheBestEffort(this.persistentCache, this.persistentKey(collectionId), data);
+      }
+      return data;
+    })();
+    this.bookLoads.set(collectionId, load);
+    try {
+      return await load;
+    } finally {
+      if (this.bookLoads.get(collectionId) === load) this.bookLoads.delete(collectionId);
+    }
+  }
+  parseFromBook(reference, collection, translation, data) {
+    const key = String(reference.hadithNumber).trim().toLowerCase();
+    const item = this.indexBook(collection.id, data).get(key);
+    if (!item) throw new AppError(`Hadith ${reference.hadithNumber} was not found in ${collection.name}.`, "parse");
+    const record2 = asRecord2(item);
+    if (!record2) throw new AppError(`Hadith ${reference.hadithNumber} was not found in ${collection.name}.`, "parse");
+    const grade = parseGrade(record2.Grade);
+    const sourceUrl = str7(record2.Reference) ?? `https://sunnah.com/${collection.id}:${encodeURIComponent(String(reference.hadithNumber))}`;
+    return {
+      kind: "hadith",
+      reference,
+      collectionName: collection.name,
+      title: cleanText2(record2.Chapter_Title_English),
+      arabic: cleanText2(record2.Arabic_Text),
+      english: cleanText2(record2.English_Text),
+      grades: grade ? [grade] : [],
+      source: {
+        providerId: this.metadata.id,
+        providerName: this.metadata.name,
+        sourceUrl,
+        retrievedAt: (/* @__PURE__ */ new Date()).toISOString(),
+        collectionId: collection.id,
+        collectionName: collection.name,
+        translationId: translation.id,
+        translationName: translation.name
+      }
+    };
+  }
+  async healthCheck(ctx) {
+    const started = performance.now();
+    try {
+      const response = await this.http.getText("https://huggingface.co/api/datasets/meeAtif/hadith_datasets", ctx.signal);
+      return { providerId: this.metadata.id, ok: true, status: response.status, latencyMs: Math.round(performance.now() - started) };
+    } catch (error) {
+      const err = error;
+      return { providerId: this.metadata.id, ok: false, status: err.status, latencyMs: Math.round(performance.now() - started), errorKind: ["network", "http", "timeout", "parse", "unknown"].includes(err.kind) ? err.kind : "unknown", message: err.userMessage };
+    }
+  }
+};
+
+// src/providers/hadith-pages/provider.ts
+var BASE9 = "https://hadithapi.pages.dev/api";
+var TRANSLATION3 = { id: "en", language: "en", name: "English", providerId: "hadith-pages" };
+var COLLECTIONS3 = [
+  { id: "bukhari", name: "Sahih Al-Bukhari", providerId: "hadith-pages", author: "Imam Muhammad Ibn Ismail Al-Bukhari" },
+  { id: "muslim", name: "Sahih Muslim", providerId: "hadith-pages", author: "Imam Muslim Ibn Al-Hajjaj Al-Naysaburi" },
+  { id: "abudawud", name: "Sunan Abi Dawud", providerId: "hadith-pages", author: "Imam Sulayman Ibn Al-Ashath Abu Dawud Al-Sijistani" },
+  { id: "tirmidhi", name: "Jami' At-Tirmidhi", providerId: "hadith-pages", author: "Imam Abu Isa Muhammad Ibn Isa At-Tirmidhi" },
+  { id: "nasai", name: "Sunan An-Nasa'i", providerId: "hadith-pages", author: "Imam Ahmad Ibn Shu'ayb An-Nasa'i" },
+  { id: "ibnmajah", name: "Sunan Ibn Majah", providerId: "hadith-pages", author: "Imam Muhammad Ibn Yazid Ibn Majah Al-Qazwini" }
+];
+function str8(value) {
+  return typeof value === "string" && value.trim() ? value.trim() : void 0;
+}
+function clean2(value) {
+  const text3 = str8(value);
+  return text3 ? text3.replace(/\s+/gu, " ").trim() : void 0;
+}
+function referenceNumber(value) {
+  if (typeof value === "number" && Number.isFinite(value)) return value;
+  if (typeof value === "string" && value.trim()) return /^\d+$/u.test(value.trim()) ? Number(value.trim()) : value.trim();
+  return void 0;
+}
+var HadithPagesProvider = class {
+  constructor(http, cacheEnabled = () => true, _offline) {
+    this.http = http;
+    this.cacheEnabled = cacheEnabled;
+    this._offline = _offline;
+    __publicField(this, "metadata", { id: "hadith-pages", name: "Hadith API (pages.dev)", kind: "hadith", baseUrl: BASE9, projectUrl: "https://hadithapi.pages.dev" });
+    __publicField(this, "capabilities", { arabicText: false, englishTranslation: true, multipleTranslations: false, collectionListing: true, rangeRetrieval: true, grading: false, metadata: true, directSourceUrls: true, search: true });
+    __publicField(this, "cache", new MemoryCacheStore());
+    __publicField(this, "loads", new SingleFlight());
+  }
+  async listCollections(_ctx) {
+    return COLLECTIONS3.map((item) => normalizeHadithCollectionMetadata(item));
+  }
+  async listTranslations(_ctx) {
+    return [{ ...TRANSLATION3 }];
+  }
+  async listOfflineDatabases(_ctx) {
+    return [];
+  }
+  async fetchHadith(reference, translation, ctx) {
+    this.validate(reference, translation);
+    const key = makeCacheKey({ provider: this.metadata.id, collection: reference.collectionId, hadith: reference.hadithNumber });
+    return this.loads.run(key, async () => {
+      if (this.cacheEnabled()) {
+        const cached = await this.cache.get(key);
+        if (cached) return structuredClone(cached.value);
+      }
+      const result = reference.collectionId === "nasai" ? await this.fetchNasaiFallback(reference, ctx) : this.parse((await this.http.getJson(`${BASE9}/${encodeURIComponent(reference.collectionId)}/${encodeURIComponent(String(reference.hadithNumber))}`, ctx.signal)).json, reference);
+      if (this.cacheEnabled()) await setCacheBestEffort(this.cache, { version: 1, key, storedAt: Date.now(), value: result });
+      return result;
+    });
+  }
+  async fetchNasaiFallback(reference, ctx) {
+    const url = `https://raw.githubusercontent.com/fawazahmed0/hadith-api/1/editions/eng-nasai/${encodeURIComponent(String(reference.hadithNumber))}.min.json`;
+    const raw = (await this.http.getJson(url, ctx.signal)).json;
+    const target = String(reference.hadithNumber).trim().toLowerCase();
+    const item = (raw.hadiths ?? []).find((value) => {
+      if (!value || typeof value !== "object") return false;
+      const record2 = value;
+      return String(record2.hadithnumber ?? "").trim().toLowerCase() === target;
+    });
+    const english = clean2(item?.text);
+    if (!english) throw new AppError(`Hadith ${reference.hadithNumber} was not found in Sunan An-Nasa'i.`, "parse");
+    const collection = COLLECTIONS3.find((value) => value.id === "nasai");
+    return {
+      kind: "hadith",
+      reference,
+      collectionName: collection.name,
+      english,
+      grades: [],
+      source: { providerId: this.metadata.id, providerName: this.metadata.name, sourceUrl: url, retrievedAt: (/* @__PURE__ */ new Date()).toISOString(), collectionId: collection.id, collectionName: collection.name, translationId: TRANSLATION3.id, translationName: TRANSLATION3.name }
+    };
+  }
+  async fetchHadithRange(reference, translation, ctx) {
+    const end = reference.endHadithNumber ?? reference.hadithNumber;
+    if (end === reference.hadithNumber) return [await this.fetchHadith(reference, translation, ctx)];
+    if (typeof reference.hadithNumber !== "number" || typeof end !== "number") throw new AppError("Alphabetic Hadith ranges are not supported.", "validation");
+    if (end < reference.hadithNumber) throw new AppError("Hadith range end must not be before its start.", "validation");
+    const results = [];
+    const concurrency = 4;
+    for (let start = reference.hadithNumber; start <= end; start += concurrency) {
+      const batch = Array.from({ length: Math.min(concurrency, end - start + 1) }, (_, index) => start + index);
+      results.push(...await Promise.all(batch.map((hadithNumber) => this.fetchHadith({ kind: "hadith", collectionId: reference.collectionId, hadithNumber }, translation, ctx))));
+    }
+    return results;
+  }
+  validate(reference, translation) {
+    if (translation.providerId !== this.metadata.id || translation.id !== "en") throw new AppError("Translation is not supported by Hadith API (pages.dev).", "validation");
+    if (!COLLECTIONS3.some((item) => item.id === reference.collectionId)) throw new AppError("Unknown collection.", "validation");
+  }
+  parse(raw, reference) {
+    if (!raw || typeof raw !== "object") throw new AppError(`Hadith ${reference.hadithNumber} was not found.`, "parse");
+    const item = raw;
+    const collection = COLLECTIONS3.find((value) => value.id === reference.collectionId);
+    const resolved = referenceNumber(item.id);
+    const resolvedReference2 = resolved === void 0 ? reference : { ...reference, hadithNumber: resolved };
+    const english = clean2(item.hadith_english);
+    if (!english) throw new AppError(`Hadith ${reference.hadithNumber} was not found in ${collection.name}.`, "parse");
+    return {
+      kind: "hadith",
+      reference: resolvedReference2,
+      collectionName: collection.name,
+      title: clean2(item.chapterName),
+      englishIsnad: clean2(item.header),
+      english,
+      grades: [],
+      source: {
+        providerId: this.metadata.id,
+        providerName: this.metadata.name,
+        sourceUrl: `${BASE9}/${encodeURIComponent(reference.collectionId)}/${encodeURIComponent(String(reference.hadithNumber))}`,
+        retrievedAt: (/* @__PURE__ */ new Date()).toISOString(),
+        collectionId: collection.id,
+        collectionName: collection.name,
+        translationId: TRANSLATION3.id,
+        translationName: TRANSLATION3.name
+      }
+    };
+  }
+  async healthCheck(ctx) {
+    const started = performance.now();
+    try {
+      const result = await this.http.getJson(`${BASE9}/bukhari/1`, ctx.signal);
+      return { providerId: this.metadata.id, ok: true, status: result.status, latencyMs: Math.round(performance.now() - started) };
+    } catch (error) {
+      const err = error;
+      return { providerId: this.metadata.id, ok: false, status: err.status, latencyMs: Math.round(performance.now() - started), errorKind: ["network", "http", "timeout", "parse", "unknown"].includes(err.kind) ? err.kind : "unknown", message: err.userMessage };
+    }
+  }
+};
+
+// src/core/tafsir.ts
+var LANGUAGE_QUALIFIERS = /* @__PURE__ */ new Set([
+  "arabic",
+  "english",
+  "urdu",
+  "bengali",
+  "russian",
+  "turkish",
+  "persian",
+  "indonesian",
+  "albanian",
+  "french",
+  "spanish",
+  "german",
+  "italian",
+  "portuguese",
+  "dutch",
+  "sinhala",
+  "japanese",
+  "chinese",
+  "tagalog",
+  "malayalam",
+  "tamil",
+  "telugu",
+  "hindi",
+  "kurdish",
+  "pashto",
+  "uzbek",
+  "azerbaijani",
+  "azerbaijani",
+  "serbian",
+  "kyrgyz",
+  "uyghur",
+  "fulah",
+  "bosnian",
+  "vietnamese",
+  "thai",
+  "khmer",
+  "assamese",
+  "swahili",
+  "somali",
+  "hausa",
+  "malay",
+  "bosnian",
+  "serbian",
+  "mokhtasar",
+  "mukhtasar",
+  "abridged",
+  "translation",
+  "tafsir",
+  "tafseer",
+  "tafisr",
+  "tafseer",
+  "commentary"
+]);
+var PARTICLES = /* @__PURE__ */ new Set(["al", "as", "ash", "at", "ar", "an", "ad", "adh", "az", "the", "of", "in", "fi"]);
+var ALIASES = [
+  [/(?:al[- ]?)?m[uo]khtasar/iu, "mukhtasar", "Al-Mukhtasar"],
+  [/\b(?:ibn|ibne|ibn-e)[- ]*(?:kathir|kaseer|katheer)\b/iu, "ibn kathir", "Tafsir Ibn Kathir"],
+  [/\b(?:al[- ]?)?(?:saadi|saddi|sa['’]?di)\b/iu, "saadi", "Tafsir As-Saadi"],
+  [/\b(?:al[- ]?)?jalal(?:ayn|ain)\b/iu, "jalalayn", "Tafsir Al-Jalalayn"],
+  [/\btabari\b/iu, "tabari", "Tafsir al-Tabari"],
+  [/\bqurtubi\b/iu, "qurtubi", "Tafsir Al-Qurtubi"],
+  [/\bbaghawi\b/iu, "baghawi", "Tafsir Al-Baghawi"],
+  [/\bbaydawi\b/iu, "baydawi", "Tafsir Al-Baydawi"],
+  [/\brazi\b/iu, "razi", "Tafsir Al-Razi"],
+  [/\bmuyassar\b/iu, "muyassar", "Tafsir Muyassar"],
+  [/\bwahidi\b/iu, "wahidi", "Tafsir Al-Wahidi"]
+];
+function normalizeName(value) {
+  return value.normalize("NFKC").toLocaleLowerCase("en-US").replace(/\([^)]*\)/gu, " ").replace(/\s+-\s+.*$/u, " ").replace(/[’']/gu, "").replace(/[^\p{L}\p{N}]+/gu, " ").trim();
+}
+function tafsirGroupKey(definition) {
+  const source = `${definition.name} ${definition.author ?? ""}`;
+  const normalized = normalizeName(source);
+  for (const [pattern, key] of ALIASES) if (pattern.test(normalized)) return key;
+  const words = normalized.split(/\s+/u).filter((word) => word && !LANGUAGE_QUALIFIERS.has(word) && !PARTICLES.has(word));
+  return words.join(" ") || normalized || "tafsir";
+}
+function canonicalGroupName(definitions, key) {
+  for (const [, aliasKey, label] of ALIASES) if (aliasKey === key) return label;
+  const withoutLanguage = definitions.map((definition) => definition.name.replace(/\s+-\s+[^-]+$/u, "").replace(/\s*\([^)]*\)\s*$/u, "").trim()).find(Boolean);
+  return withoutLanguage ?? definitions[0]?.name ?? key;
+}
+function preferredTafsirDefinition(definitions) {
+  const isIbnKathir = (item) => /\b(?:ibn|ibne)[- ]?(?:kathir|kaseer|katheer)\b/iu.test(`${item.name} ${item.author ?? ""}`);
+  return definitions.find((item) => item.id === "en-tafisr-ibn-kathir") ?? definitions.find((item) => isIbnKathir(item) && item.language.toLowerCase() === "en") ?? definitions.find((item) => isIbnKathir(item)) ?? definitions.find((item) => item.language.toLowerCase() === "en") ?? definitions[0];
+}
+function groupTafsirDefinitions(definitions) {
+  const groups = /* @__PURE__ */ new Map();
+  for (const definition of definitions) {
+    const key = definition.groupId || tafsirGroupKey(definition);
+    const list = groups.get(key) ?? [];
+    list.push(definition);
+    groups.set(key, list);
+  }
+  return [...groups.entries()].map(([id, items]) => {
+    const byLanguage = /* @__PURE__ */ new Map();
+    for (const item of items) {
+      const existing = byLanguage.get(item.language);
+      if (!existing || item.name.length < existing.name.length || item.name.length === existing.name.length && item.id.length < existing.id.length) {
+        byLanguage.set(item.language, item);
+      }
+    }
+    const explicitName = items.find((item) => item.groupName.trim())?.groupName.trim();
+    return { id, name: explicitName || canonicalGroupName(items, id), definitions: [...byLanguage.values()].sort((a, b) => a.language.localeCompare(b.language)) };
+  }).sort((a, b) => a.name.localeCompare(b.name));
+}
+
+// src/providers/tafsir-spa5k/provider.ts
+var VERSION = "v1.2.3";
+var RAW_BASE = "https://raw.githubusercontent.com/spa5k/tafsir_api/main/tafsir";
+var CDN_BASE = `https://cdn.jsdelivr.net/gh/spa5k/tafsir_api@${VERSION}/tafsir`;
+var BASE10 = RAW_BASE;
+var TOTAL_SURAHS = 114;
+function text2(value) {
+  return typeof value === "string" && value.trim() ? value.trim() : void 0;
+}
+function scalar(value) {
+  if (typeof value === "string") return text2(value);
+  if (typeof value === "number" && Number.isFinite(value)) return String(value);
+  return void 0;
+}
+function decodeEntities2(value) {
+  return value.replace(/&#39;|&#x27;|&apos;/gi, "'").replace(/&quot;|&#x22;/gi, '"').replace(/&amp;/gi, "&").replace(/&lt;/gi, "<").replace(/&gt;/gi, ">").replace(/&#(\d+);/g, (_, n) => String.fromCodePoint(Number(n))).replace(/&#x([0-9a-f]+);/gi, (_, n) => String.fromCodePoint(parseInt(n, 16)));
+}
+function cleanTafsirText(value) {
+  return decodeEntities2(value.replace(/\r\n?/gu, "\n")).trim();
+}
+var Spa5kTafsirProvider = class {
+  constructor(http, cacheEnabled = () => true, offline) {
+    this.http = http;
+    this.cacheEnabled = cacheEnabled;
+    this.offline = offline;
+    __publicField(this, "metadata", {
+      id: "tafsir-spa5k",
+      name: "Tafsir API (spa5k)",
+      kind: "tafsir",
+      baseUrl: `https://cdn.jsdelivr.net/gh/spa5k/tafsir_api@${VERSION}`,
+      projectUrl: "https://github.com/spa5k/tafsir_api"
+    });
+    __publicField(this, "capabilities", {
+      arabicText: true,
+      englishTranslation: true,
+      multipleTranslations: true,
+      collectionListing: false,
+      rangeRetrieval: true,
+      grading: false,
+      metadata: true,
+      directSourceUrls: true,
+      search: false
+    });
+    __publicField(this, "cache", new MemoryCacheStore());
+    __publicField(this, "loads", new SingleFlight());
+    __publicField(this, "editions", null);
+  }
+  async listTafsirs(ctx) {
+    if (!this.editions) {
+      this.editions = this.loadEditions(ctx).catch((error) => {
+        this.editions = null;
+        throw error;
+      });
+    }
+    return (await this.editions).map((definition) => ({ ...definition }));
+  }
+  async loadJson(path, ctx) {
+    let lastError;
+    for (const base of [RAW_BASE, CDN_BASE]) {
+      if (ctx.signal.aborted) throw new AppError("Operation cancelled.", "cancelled");
+      try {
+        return (await this.http.getJson(`${base}/${path}`, ctx.signal)).json;
+      } catch (error) {
+        lastError = error;
+        if (ctx.signal.aborted) throw error;
+      }
+    }
+    throw lastError instanceof Error ? lastError : new AppError("The Tafsir API is unavailable.", "network");
+  }
+  async loadEditions(ctx) {
+    const raw = await this.loadJson("editions.json", ctx);
+    if (!Array.isArray(raw)) throw new AppError("The Tafsir API returned an unexpected editions response.", "parse");
+    const definitions = [];
+    for (const value of raw) {
+      if (!value || typeof value !== "object") continue;
+      const item = value;
+      const slug = scalar(item.slug);
+      const rawName = scalar(item.name);
+      const rawLanguage = scalar(item.language_name);
+      if (!slug || !rawName) continue;
+      const name = rawLanguage ? rawName.replace(new RegExp(`\\s+-\\s+${rawLanguage.replace(/[.*+?^${}()|[\]\\]/gu, "\\$&")}\\s*$`, "iu"), "").trim() || rawName : rawName;
+      const author = scalar(item.author_name);
+      const language = normalizeLanguageCode(rawLanguage ?? "en");
+      const groupId = tafsirGroupKey({ name, author });
+      definitions.push({ id: slug, name, author, language, providerId: this.metadata.id, groupId, groupName: name });
+    }
+    return definitions.sort((a, b) => a.name.localeCompare(b.name) || a.language.localeCompare(b.language));
+  }
+  async listOfflineDatabases(ctx) {
+    const tafsirs = await this.listTafsirs(ctx);
+    return tafsirs.map((tafsir) => ({
+      id: `${this.metadata.id}:${tafsir.id}`,
+      providerId: this.metadata.id,
+      kind: "tafsir",
+      category: "tafsir",
+      label: `${tafsir.name} \u2014 ${tafsir.language}`,
+      description: `Complete ${tafsir.name} tafsir for offline use.`,
+      parts: Array.from({ length: TOTAL_SURAHS }, (_, index) => {
+        const surah = index + 1;
+        return { id: `surah-${surah}`, label: `Surah ${surah}`, url: `${BASE10}/${encodeURIComponent(tafsir.id)}/${surah}.json`, fileName: `surah-${surah}.json` };
+      })
+    }));
+  }
+  async fetchTafsir(reference, tafsir, ctx) {
+    if (tafsir.providerId !== this.metadata.id) throw new AppError("Tafsir edition belongs to a different provider.", "validation");
+    const key = makeCacheKey({ provider: this.metadata.id, tafsir: tafsir.id, surah: reference.surah, start: reference.startAyah, end: reference.endAyah });
+    return this.loads.run(key, async () => {
+      const raw = await this.loadSurah(reference.surah, tafsir, ctx);
+      const rows = Array.isArray(raw) ? raw : [];
+      const ayahs = [];
+      for (let ayah = reference.startAyah; ayah <= reference.endAyah; ayah++) {
+        const row = rows[ayah - 1];
+        if (!row || typeof row !== "object") continue;
+        const value = cleanTafsirText(text2(row.text) ?? "");
+        if (value) ayahs.push({ reference: { kind: "quran", surah: reference.surah, startAyah: ayah, endAyah: ayah }, text: value });
+      }
+      const sourceUrl = `${BASE10}/${encodeURIComponent(tafsir.id)}/${reference.surah}.json`;
+      return {
+        kind: "tafsir",
+        reference,
+        name: tafsir.name,
+        language: tafsir.language,
+        ayahs,
+        source: { providerId: this.metadata.id, providerName: this.metadata.name, sourceUrl, retrievedAt: (/* @__PURE__ */ new Date()).toISOString() }
+      };
+    });
+  }
+  async loadSurah(surah, tafsir, ctx) {
+    const offlineId = `${this.metadata.id}:${tafsir.id}`;
+    const offline = await this.offline?.getJson(offlineId, `surah-${surah}`);
+    if (offline !== null && offline !== void 0) return offline;
+    const key = makeCacheKey({ provider: this.metadata.id, tafsir: tafsir.id, surah });
+    if (this.cacheEnabled()) {
+      const cached = await this.cache.get(key);
+      if (cached) return structuredClone(cached.value);
+    }
+    const raw = await this.loadJson(`${encodeURIComponent(tafsir.id)}/${surah}.json`, ctx);
+    if (this.cacheEnabled()) await setCacheBestEffort(this.cache, { version: 1, key, storedAt: Date.now(), value: raw });
+    return raw;
+  }
+  async healthCheck(ctx) {
+    const started = performance.now();
+    try {
+      const result = await this.http.getJson(`${RAW_BASE}/editions.json`, ctx.signal);
+      return { providerId: this.metadata.id, ok: true, status: result.status, latencyMs: Math.round(performance.now() - started) };
+    } catch (error) {
+      const err = error;
+      return { providerId: this.metadata.id, ok: false, status: err.status, latencyMs: Math.round(performance.now() - started), errorKind: ["network", "http", "timeout", "parse", "unknown"].includes(err.kind) ? err.kind : "unknown", message: err.userMessage };
+    }
+  }
+};
+
+// src/providers/tafsir-ummahapi/provider.ts
+var BASE11 = "https://ummahapi.com/api/tafsir";
+function str9(value) {
+  return typeof value === "string" && value.trim() ? value.trim() : void 0;
+}
+function cleanTafsirText2(value) {
+  return value.replace(/\r\n?/gu, "\n").trim();
+}
+var UmmahApiTafsirProvider = class {
+  constructor(http, cacheEnabled = () => true, _offline) {
+    this.http = http;
+    this.cacheEnabled = cacheEnabled;
+    this._offline = _offline;
+    __publicField(this, "metadata", { id: "tafsir-ummahapi", name: "UmmahAPI Tafsir", kind: "tafsir", baseUrl: BASE11, projectUrl: "https://ummahapi.com/api/docs" });
+    __publicField(this, "capabilities", { arabicText: true, englishTranslation: true, multipleTranslations: true, collectionListing: false, rangeRetrieval: true, grading: false, metadata: true, directSourceUrls: true, search: false });
+    __publicField(this, "cache", new MemoryCacheStore());
+    __publicField(this, "loads", new SingleFlight());
+    __publicField(this, "sources", null);
+  }
+  async listTafsirs(ctx) {
+    if (!this.sources) this.sources = this.loadSources(ctx).catch((error) => {
+      this.sources = null;
+      throw error;
+    });
+    return (await this.sources).map((item) => ({ ...item }));
+  }
+  async listOfflineDatabases(_ctx) {
+    return [];
+  }
+  async loadSources(ctx) {
+    const raw = (await this.http.getJson(BASE11, ctx.signal)).json;
+    const list = Array.isArray(raw.data?.tafasir) ? raw.data.tafasir : [];
+    return list.flatMap((value) => {
+      if (!value || typeof value !== "object") return [];
+      const item = value;
+      const id = str9(item.key);
+      const name = str9(item.name);
+      if (!id || !name) return [];
+      const author = str9(item.author);
+      const language = normalizeLanguageCode(str9(item.language) ?? "en");
+      return [{ id, name, author, language, providerId: this.metadata.id, groupId: tafsirGroupKey({ name, author }), groupName: name }];
+    }).sort((a, b) => a.name.localeCompare(b.name) || a.language.localeCompare(b.language));
+  }
+  async fetchTafsir(reference, tafsir, ctx) {
+    if (tafsir.providerId !== this.metadata.id) throw new AppError("Tafsir edition belongs to a different provider.", "validation");
+    const key = makeCacheKey({ provider: this.metadata.id, tafsir: tafsir.id, surah: reference.surah, start: reference.startAyah, end: reference.endAyah });
+    return this.loads.run(key, async () => {
+      const url = `${BASE11}/${encodeURIComponent(tafsir.id)}/surah/${reference.surah}`;
+      let raw;
+      if (this.cacheEnabled()) {
+        const cached = await this.cache.get(key);
+        if (cached) raw = structuredClone(cached.value);
+      }
+      if (raw === void 0) {
+        raw = (await this.http.getJson(url, ctx.signal)).json;
+        if (this.cacheEnabled()) await setCacheBestEffort(this.cache, { version: 1, key, storedAt: Date.now(), value: raw });
+      }
+      const data = raw.data;
+      const verses = Array.isArray(data?.verses) ? data.verses : [];
+      const ayahs = [];
+      for (const value of verses) {
+        if (!value || typeof value !== "object") continue;
+        const item = value;
+        const number = typeof item.ayah === "number" ? item.ayah : Number(item.ayah);
+        if (!Number.isInteger(number) || number < reference.startAyah || number > reference.endAyah) continue;
+        const text3 = str9(item.text);
+        if (text3) ayahs.push({ reference: { kind: "quran", surah: reference.surah, startAyah: number, endAyah: number }, text: cleanTafsirText2(text3) });
+      }
+      return { kind: "tafsir", reference, name: tafsir.name, language: tafsir.language, ayahs, source: { providerId: this.metadata.id, providerName: this.metadata.name, sourceUrl: url, retrievedAt: (/* @__PURE__ */ new Date()).toISOString() } };
+    });
+  }
+  async healthCheck(ctx) {
+    const started = performance.now();
+    try {
+      const result = await this.http.getJson(BASE11, ctx.signal);
+      return { providerId: this.metadata.id, ok: true, status: result.status, latencyMs: Math.round(performance.now() - started) };
+    } catch (error) {
+      const err = error;
+      return { providerId: this.metadata.id, ok: false, status: err.status, latencyMs: Math.round(performance.now() - started), errorKind: ["network", "http", "timeout", "parse", "unknown"].includes(err.kind) ? err.kind : "unknown", message: err.userMessage };
+    }
+  }
+};
+
+// src/providers/tafsir-quranpedia/provider.ts
+var BASE12 = "https://api.quranpedia.net/v1";
+var CURATED_TAFSIRS = [
+  { id: "542", arabic: "\u0627\u0644\u0646\u0643\u062A \u0648\u0627\u0644\u0639\u064A\u0648\u0646", english: "Al-Nukat wa al-Uyun", author: "Al-Mawardi" },
+  { id: "468", arabic: "\u062A\u0623\u0648\u064A\u0644\u0627\u062A \u0623\u0647\u0644 \u0627\u0644\u0633\u0646\u0629", english: "Tawilat Ahl al-Sunnah", author: "Al-Maturidi" },
+  { id: "475", arabic: "\u0627\u0644\u062A\u0641\u0633\u064A\u0631 \u0627\u0644\u0628\u0633\u064A\u0637", english: "Al-Tafsir al-Basit", author: "Al-Wahidi" },
+  { id: "507", arabic: "\u0644\u0628\u0627\u0628 \u0627\u0644\u062A\u0623\u0648\u064A\u0644 \u0641\u064A \u0645\u0639\u0627\u0646\u064A \u0627\u0644\u062A\u0646\u0632\u064A\u0644", english: "Lubab al-Tawil", author: "Al-Khazin" },
+  { id: "521", arabic: "\u0645\u062E\u062A\u0635\u0631 \u062A\u0641\u0633\u064A\u0631 \u0627\u0628\u0646 \u0643\u062B\u064A\u0631", english: "Mukhtasar Tafsir Ibn Kathir", author: "Al-Sabuni" },
+  { id: "1575", arabic: "\u062A\u064A\u0633\u064A\u0631 \u0627\u0644\u0639\u0644\u064A \u0627\u0644\u0642\u062F\u064A\u0631 \u0644\u0627\u062E\u062A\u0635\u0627\u0631 \u062A\u0641\u0633\u064A\u0631 \u0627\u0628\u0646 \u0643\u062B\u064A\u0631", english: "Taysir al-Ali al-Qadir", author: "Muhammad Nasib al-Rifa'i" },
+  { id: "160", arabic: "\u0635\u0641\u0648\u0629 \u0627\u0644\u062A\u0641\u0627\u0633\u064A\u0631", english: "Safwat al-Tafasir", author: "Al-Sabuni" },
+  { id: "54", arabic: "\u0623\u064A\u0633\u0631 \u0627\u0644\u062A\u0641\u0627\u0633\u064A\u0631", english: "Aysar al-Tafasir", author: "Abu Bakr al-Jaza'iri" },
+  { id: "134", arabic: "\u062A\u0641\u0633\u064A\u0631 \u0627\u0644\u0633\u0645\u0639\u0627\u0646\u064A", english: "Tafsir al-Samani", author: "Al-Sam'ani" },
+  { id: "108", arabic: "\u062A\u0641\u0633\u064A\u0631 \u0627\u0644\u0639\u0632 \u0628\u0646 \u0639\u0628\u062F \u0627\u0644\u0633\u0644\u0627\u0645", english: "Tafsir al-Izz ibn Abd al-Salam", author: "Al-Izz ibn Abd al-Salam" },
+  { id: "400", arabic: "\u0641\u062A\u062D \u0627\u0644\u0628\u064A\u0627\u0646 \u0641\u064A \u0645\u0642\u0627\u0635\u062F \u0627\u0644\u0642\u0631\u0622\u0646", english: "Fath al-Bayan", author: "Siddiq Hasan Khan" },
+  { id: "393", arabic: "\u0632\u0647\u0631\u0629 \u0627\u0644\u062A\u0641\u0627\u0633\u064A\u0631", english: "Zahrat al-Tafasir", author: "Muhammad Abu Zahra" },
+  { id: "547", arabic: "\u062A\u0641\u0633\u064A\u0631 \u0627\u0644\u0631\u0627\u063A\u0628 \u0627\u0644\u0623\u0635\u0641\u0647\u0627\u0646\u064A", english: "Tafsir al-Raghib al-Isfahani", author: "Al-Raghib al-Isfahani" },
+  { id: "6", arabic: "\u062A\u0641\u0633\u064A\u0631 \u0627\u0628\u0646 \u0639\u0631\u0641\u0629", english: "Tafsir Ibn Arafa", author: "Ibn Arafa" },
+  { id: "70", arabic: "\u0627\u0644\u062A\u0641\u0633\u064A\u0631 \u0627\u0644\u0648\u0633\u064A\u0637", english: "Al-Tafsir al-Wasit", author: "Multiple works/catalogue editions" }
+];
+function str10(value) {
+  return typeof value === "string" && value.trim() ? value.trim() : void 0;
+}
+function clean3(value) {
+  return value.replace(/<br\s*\/?>/giu, " ").replace(/<[^>]+>/gu, " ").replace(/\s+/gu, " ").trim();
+}
+var QuranpediaTafsirProvider = class {
+  constructor(http, _cacheEnabled = () => true, _offline) {
+    this.http = http;
+    this._cacheEnabled = _cacheEnabled;
+    this._offline = _offline;
+    __publicField(this, "metadata", { id: "tafsir-quranpedia", name: "Quranpedia Tafsir", kind: "tafsir", baseUrl: BASE12, projectUrl: "https://api.quranpedia.net/" });
+    __publicField(this, "capabilities", { arabicText: true, englishTranslation: false, multipleTranslations: false, collectionListing: false, rangeRetrieval: true, grading: false, metadata: true, directSourceUrls: true, search: false });
+  }
+  async listTafsirs(_ctx) {
+    return CURATED_TAFSIRS.map((item) => ({
+      id: item.id,
+      name: `${item.arabic} (${item.english})`,
+      author: item.author,
+      language: "ar",
+      providerId: this.metadata.id,
+      groupId: `quranpedia:${item.id}`,
+      groupName: `${item.arabic} (${item.english})`
+    }));
+  }
+  async listOfflineDatabases(_ctx) {
+    return [];
+  }
+  async fetchTafsir(reference, tafsir, ctx) {
+    if (tafsir.providerId !== this.metadata.id) throw new AppError("Tafsir edition belongs to a different provider.", "validation");
+    const ayahs = [];
+    for (let ayah = reference.startAyah; ayah <= reference.endAyah; ayah++) {
+      const url = `${BASE12}/ayah/${reference.surah}/${ayah}/book/${encodeURIComponent(tafsir.id)}`;
+      const raw = (await this.http.getJson(url, ctx.signal)).json;
+      const content = Array.isArray(raw.content) ? raw.content : [];
+      const text3 = clean3(content.flatMap((value) => {
+        if (!value || typeof value !== "object") return [];
+        const part = str10(value.text);
+        return part ? [part] : [];
+      }).join("\n"));
+      if (text3) ayahs.push({ reference: { kind: "quran", surah: reference.surah, startAyah: ayah, endAyah: ayah }, text: text3 });
+    }
+    if (!ayahs.length) throw new AppError(`Quranpedia has no Tafsir text for ${tafsir.name} at this reference.`, "parse");
+    return { kind: "tafsir", reference, name: tafsir.name, language: tafsir.language, ayahs, source: { providerId: this.metadata.id, providerName: this.metadata.name, sourceUrl: `${BASE12}/ayah/${reference.surah}/${reference.startAyah}/book/${encodeURIComponent(tafsir.id)}`, retrievedAt: (/* @__PURE__ */ new Date()).toISOString() } };
+  }
+  async healthCheck(ctx) {
+    const started = performance.now();
+    try {
+      const result = await this.http.getJson(`${BASE12}/book/521`, ctx.signal);
+      return { providerId: this.metadata.id, ok: true, status: result.status, latencyMs: Math.round(performance.now() - started) };
+    } catch (error) {
+      const err = error;
       return { providerId: this.metadata.id, ok: false, status: err.status, latencyMs: Math.round(performance.now() - started), errorKind: ["network", "http", "timeout", "parse", "unknown"].includes(err.kind) ? err.kind : "unknown", message: err.userMessage };
     }
   }
@@ -3046,15 +4277,15 @@ function safePartFileName(part) {
 function safeDatabaseName(id) {
   return encodeURIComponent(id);
 }
-async function sha256(text2) {
+async function sha256(text3) {
   const subtle = activeWindow.crypto?.subtle;
   if (!subtle) return void 0;
-  const bytes = new TextEncoder().encode(text2);
+  const bytes = new TextEncoder().encode(text3);
   const digest = await subtle.digest("SHA-256", bytes);
   return [...new Uint8Array(digest)].map((byte) => byte.toString(16).padStart(2, "0")).join("");
 }
-function byteLength(text2) {
-  return new TextEncoder().encode(text2).byteLength;
+function byteLength(text3) {
+  return new TextEncoder().encode(text3).byteLength;
 }
 var ObsidianOfflineDatabaseStore = class {
   constructor(app, pluginId) {
@@ -3083,7 +4314,7 @@ var ObsidianOfflineDatabaseStore = class {
     try {
       const raw = await this.adapter.read(path);
       const parsed = JSON.parse(raw);
-      if (parsed.version !== 1 || parsed.id !== databaseId || typeof parsed.providerId !== "string" || parsed.kind !== "quran" && parsed.kind !== "hadith" || parsed.category !== void 0 && parsed.category !== "quran" && parsed.category !== "quran-translation" && parsed.category !== "hadith" || parsed.categories !== void 0 && (!Array.isArray(parsed.categories) || parsed.categories.some((value) => value !== "quran" && value !== "quran-translation" && value !== "hadith")) || typeof parsed.label !== "string" || !parsed.parts || typeof parsed.parts !== "object") {
+      if (parsed.version !== 1 || parsed.id !== databaseId || typeof parsed.providerId !== "string" || parsed.kind !== "quran" && parsed.kind !== "hadith" && parsed.kind !== "tafsir" || parsed.category !== void 0 && parsed.category !== "quran" && parsed.category !== "quran-translation" && parsed.category !== "hadith" && parsed.category !== "tafsir" || parsed.categories !== void 0 && (!Array.isArray(parsed.categories) || parsed.categories.some((value) => value !== "quran" && value !== "quran-translation" && value !== "hadith" && value !== "tafsir")) || typeof parsed.label !== "string" || !parsed.parts || typeof parsed.parts !== "object") {
         throw new Error("Invalid offline manifest");
       }
       const partEntries = Object.entries(parsed.parts);
@@ -3123,6 +4354,7 @@ var ObsidianOfflineDatabaseStore = class {
     if (manifest.categories?.length) return manifest.categories;
     if (manifest.category) return [manifest.category];
     if (manifest.kind === "hadith") return ["hadith"];
+    if (manifest.kind === "tafsir") return ["tafsir"];
     if (manifest.providerId === "quran-project") return ["quran", "quran-translation"];
     if (manifest.providerId === "quran-api") return manifest.id === "quran-api:arabic" ? ["quran"] : ["quran-translation"];
     return ["quran"];
@@ -3171,10 +4403,10 @@ var ObsidianOfflineDatabaseStore = class {
     const key = `${databaseId}:${partId}`;
     const path = (0, import_obsidian2.normalizePath)(`${this.root}/${safeDatabaseName(databaseId)}/${part.fileName}`);
     try {
-      const text2 = await this.adapter.read(path);
-      const parsed = JSON.parse(text2);
+      const text3 = await this.adapter.read(path);
+      const parsed = JSON.parse(text3);
       if (!this.verifiedParts.has(key) && part.sha256) {
-        const actual = await sha256(text2);
+        const actual = await sha256(text3);
         if (actual && actual !== part.sha256) {
           this.verifiedParts.delete(key);
           throw new AppError("The offline database is corrupted. Please reinstall it.", "parse");
@@ -3421,6 +4653,8 @@ var ObsidianPersistentJsonStore = class {
 var COMMAND_DEFINITIONS = [
   { id: "fetch-quran", name: "Fetch Quran", defaultEnabled: true },
   { id: "fetch-hadith", name: "Fetch Hadith", defaultEnabled: true },
+  { id: "all-in-one", name: "All-in-one fetcher", defaultEnabled: true },
+  { id: "all-in-one-tab", name: "Open All-in-one fetcher in a new tab", defaultEnabled: true },
   { id: "set-quran-provider", name: "Set Quran content provider", defaultEnabled: false },
   { id: "set-quran-language", name: "Set Quran translation language", defaultEnabled: false },
   { id: "set-quran-translation", name: "Set Quran translation", defaultEnabled: false },
@@ -3428,6 +4662,9 @@ var COMMAND_DEFINITIONS = [
   { id: "set-hadith-provider", name: "Set Hadith content provider", defaultEnabled: false },
   { id: "set-hadith-translation", name: "Set Hadith translation", defaultEnabled: false },
   { id: "set-hadith-website", name: "Set Hadith link website", defaultEnabled: false },
+  { id: "set-tafsir-provider", name: "Set Tafsir provider", defaultEnabled: false },
+  { id: "set-tafsir-book", name: "Set Tafsir book", defaultEnabled: false },
+  { id: "set-tafsir-language", name: "Set Tafsir language", defaultEnabled: false },
   { id: "manage-offline-databases", name: "Manage offline databases", defaultEnabled: false },
   { id: "check-provider-health", name: "Check provider health", defaultEnabled: true },
   { id: "normalize-salutations", name: "Normalize all salutations to \uFDFA", defaultEnabled: true },
@@ -3446,6 +4683,7 @@ var DEFAULT_QURAN_OPTIONS = {
   link: true,
   quranRangeMode: "line-by-line",
   quranFootnotes: false,
+  tafsir: false,
   hadithSeparateIsnad: true
 };
 var DEFAULT_HADITH_OPTIONS = {
@@ -3455,6 +4693,7 @@ var DEFAULT_HADITH_OPTIONS = {
   link: true,
   quranRangeMode: "line-by-line",
   quranFootnotes: false,
+  tafsir: false,
   hadithSeparateIsnad: true
 };
 function mergeReplacementRules(raw, legacyRabbConversion) {
@@ -3476,11 +4715,14 @@ function mergeReplacementRules(raw, legacyRabbConversion) {
       caseSensitive: false
     });
   }
+  byId.delete("ayat-to-ayah");
   for (const rule of defaults) {
     if (!byId.has(rule.id)) byId.set(rule.id, rule);
   }
   const lord = byId.get("lord-to-rabb");
   if (lord && typeof legacyRabbConversion === "boolean") lord.enabled = legacyRabbConversion;
+  const verses = byId.get("verses-to-ayat");
+  if (verses && verses.to === "Ayah") verses.to = "Ayaat";
   return [...byId.values()];
 }
 var DEFAULT_SETTINGS = {
@@ -3491,6 +4733,9 @@ var DEFAULT_SETTINGS = {
   quranTranslation: "hilali-khan",
   hadithLanguage: "en",
   hadithTranslation: "eng",
+  tafsirProvider: "tafsir-spa5k",
+  tafsirId: "en-tafisr-ibn-kathir",
+  tafsirLanguage: "en",
   quranWebsite: "quran-unlocked",
   hadithLinkDestination: "provider",
   customQuranUrl: "https://www.myquranwebsite.com/$surah/$ayah-$ayahlast",
@@ -3503,30 +4748,49 @@ var DEFAULT_SETTINGS = {
   textConversionsEnabled: true,
   quranFetchLimit: 30,
   hadithFetchLimit: 15,
+  tafsirFetchLimit: 30,
   commandVisibility: defaultCommandVisibility(),
   lastQuranOptions: structuredClone(DEFAULT_QURAN_OPTIONS),
-  lastHadithOptions: structuredClone(DEFAULT_HADITH_OPTIONS)
+  lastHadithOptions: structuredClone(DEFAULT_HADITH_OPTIONS),
+  lastAllInOneTab: "quran",
+  lastAllInOneSurah: 1,
+  lastAllInOneAyah: "1",
+  lastAllInOneBook: "",
+  lastAllInOneReference: "1"
 };
 function normalizeOptions(raw, defaults) {
-  const source = raw && typeof raw === "object" ? raw : {};
+  const rawSource = raw && typeof raw === "object" ? raw : {};
+  const { hadithMarkSanad: _removedHadithMarkSanad, ...source } = rawSource;
   return {
     ...defaults,
     ...source,
     quranRangeMode: ["line-by-line", "merged", "merged-mushaf", "alternate", "numbered"].includes(source.quranRangeMode) ? source.quranRangeMode : source.quranMergeAyahs === true ? "merged" : defaults.quranRangeMode,
     quranFootnotes: source.quranFootnotes === true,
+    tafsir: source.tafsir === true,
     hadithSeparateIsnad: source.hadithSeparateIsnad !== false
   };
 }
 function normalizeFormatting(raw) {
   const allowed = /* @__PURE__ */ new Set(["none", "quote", "note", "abstract", "info", "todo", "tip", "success", "question", "warning", "failure", "danger", "bug", "example", "cite", "custom"]);
   const callout = allowed.has(raw.callout) ? raw.callout : "quote";
-  return { ...raw, callout, customCalloutType: typeof raw.customCalloutType === "string" ? raw.customCalloutType : "" };
+  const footnoteCallout = allowed.has(raw.footnoteCallout) ? raw.footnoteCallout : "note";
+  const tafsirCallout = allowed.has(raw.tafsirCallout) ? raw.tafsirCallout : "abstract";
+  return {
+    ...raw,
+    callout,
+    customCalloutType: typeof raw.customCalloutType === "string" ? raw.customCalloutType : "",
+    footnoteCallout,
+    footnoteCustomCalloutType: typeof raw.footnoteCustomCalloutType === "string" ? raw.footnoteCustomCalloutType : "",
+    tafsirCallout,
+    tafsirCustomCalloutType: typeof raw.tafsirCustomCalloutType === "string" ? raw.tafsirCustomCalloutType : ""
+  };
 }
 function migrateSettings(raw) {
   if (!raw || typeof raw !== "object") return structuredClone(DEFAULT_SETTINGS);
   const rawSource = raw;
   const { arabicEnabled: _arabicEnabled, englishEnabled: _englishEnabled, hadithGradingEnabled: _hadithGradingEnabled, linkInsertion: _linkInsertion, rabbConversion: _legacyRabbConversion, romanEnglish: _sourceRomanEnglish, romanEnglishAyat: _legacyRomanEnglishAyat, disableAllTextConversions: _legacyDisableAllTextConversions, ...source } = rawSource;
   const legacyApiHadithDefault = source.schemaVersion !== void 0 && source.schemaVersion < 8 && source.hadithProvider === "hadith-api";
+  const removedHadithProvider = source.hadithProvider === "kafela" || source.hadithProvider === "sahih-al-bukhari";
   const legacyProviderDefaults = source.schemaVersion !== void 0 && source.schemaVersion < 11;
   const legacyQuran = {
     ...DEFAULT_QURAN_OPTIONS,
@@ -3559,31 +4823,81 @@ function migrateSettings(raw) {
     ...source,
     schemaVersion: 15,
     quranProvider: legacyProviderDefaults && source.quranProvider === "quran-unlocked" ? "alquran-cloud" : typeof source.quranProvider === "string" && source.quranProvider.trim() ? source.quranProvider : DEFAULT_SETTINGS.quranProvider,
+    hadithProvider: removedHadithProvider ? DEFAULT_SETTINGS.hadithProvider : typeof source.hadithProvider === "string" && source.hadithProvider.trim() ? source.hadithProvider : DEFAULT_SETTINGS.hadithProvider,
     hadithLinkDestination: source.hadithLinkDestination === "provider" || source.hadithLinkDestination === "sunnah" || source.hadithLinkDestination === "hadithhub" ? source.hadithLinkDestination : DEFAULT_SETTINGS.hadithLinkDestination,
     replacementRules: mergeReplacementRules(source.replacementRules, _legacyRabbConversion),
     formatting: normalizeFormatting({ ...DEFAULT_FORMATTING, ...source.formatting }),
     quranLanguage: typeof source.quranLanguage === "string" && source.quranLanguage.trim() ? source.quranLanguage : "en",
     quranTranslation: typeof source.quranTranslation === "string" && source.quranTranslation.trim() ? source.quranTranslation : "hilali-khan",
-    hadithLanguage: legacyApiHadithDefault ? "en" : typeof source.hadithLanguage === "string" && source.hadithLanguage.trim() ? source.hadithLanguage : "en",
-    hadithTranslation: legacyApiHadithDefault ? "eng" : typeof source.hadithTranslation === "string" && source.hadithTranslation.trim() ? source.hadithTranslation : "eng",
+    hadithLanguage: legacyApiHadithDefault || removedHadithProvider ? "en" : typeof source.hadithLanguage === "string" && source.hadithLanguage.trim() ? source.hadithLanguage : "en",
+    hadithTranslation: legacyApiHadithDefault || removedHadithProvider ? "eng" : typeof source.hadithTranslation === "string" && source.hadithTranslation.trim() ? source.hadithTranslation : "eng",
+    tafsirProvider: typeof source.tafsirProvider === "string" && source.tafsirProvider.trim() ? source.tafsirProvider : DEFAULT_SETTINGS.tafsirProvider,
+    tafsirId: typeof source.tafsirId === "string" && source.tafsirId.trim() ? source.tafsirId : DEFAULT_SETTINGS.tafsirId,
+    tafsirLanguage: typeof source.tafsirLanguage === "string" && source.tafsirLanguage.trim() ? source.tafsirLanguage : DEFAULT_SETTINGS.tafsirLanguage,
     romanEnglish: typeof _sourceRomanEnglish === "boolean" ? _sourceRomanEnglish : _legacyRomanEnglishAyat === true || _sourceRomanEnglish === void 0,
     raNormalization: source.raNormalization === true,
     // Legacy setting was named `disableAllTextConversions`, so its boolean had the opposite meaning.
     textConversionsEnabled: typeof source.textConversionsEnabled === "boolean" ? source.textConversionsEnabled : typeof _legacyDisableAllTextConversions === "boolean" ? !_legacyDisableAllTextConversions : DEFAULT_SETTINGS.textConversionsEnabled,
     quranFetchLimit: typeof source.quranFetchLimit === "number" && Number.isInteger(source.quranFetchLimit) && source.quranFetchLimit > 0 ? source.quranFetchLimit : DEFAULT_SETTINGS.quranFetchLimit,
     hadithFetchLimit: typeof source.hadithFetchLimit === "number" && Number.isInteger(source.hadithFetchLimit) && source.hadithFetchLimit > 0 ? source.hadithFetchLimit : DEFAULT_SETTINGS.hadithFetchLimit,
+    tafsirFetchLimit: typeof source.tafsirFetchLimit === "number" && Number.isInteger(source.tafsirFetchLimit) && source.tafsirFetchLimit > 0 ? source.tafsirFetchLimit : DEFAULT_SETTINGS.tafsirFetchLimit,
     commandVisibility: migratedCommandVisibility,
     lastQuranOptions: normalizeOptions(source.lastQuranOptions, legacyQuran),
-    lastHadithOptions: normalizeOptions(source.lastHadithOptions, legacyHadith)
+    lastHadithOptions: normalizeOptions(source.lastHadithOptions, legacyHadith),
+    lastAllInOneTab: source.lastAllInOneTab === "hadith" ? "hadith" : "quran",
+    lastAllInOneSurah: typeof source.lastAllInOneSurah === "number" && Number.isInteger(source.lastAllInOneSurah) && source.lastAllInOneSurah >= 1 && source.lastAllInOneSurah <= 114 ? source.lastAllInOneSurah : 1,
+    lastAllInOneAyah: typeof source.lastAllInOneAyah === "string" && source.lastAllInOneAyah.trim() ? source.lastAllInOneAyah : "1",
+    lastAllInOneBook: typeof source.lastAllInOneBook === "string" ? source.lastAllInOneBook : "",
+    lastAllInOneReference: typeof source.lastAllInOneReference === "string" && source.lastAllInOneReference.trim() ? source.lastAllInOneReference : "1"
   };
 }
 
 // src/obsidian/modals.ts
+var import_obsidian5 = require("obsidian");
+
+// src/obsidian/icons.ts
 var import_obsidian4 = require("obsidian");
+function setButtonIcon(button, icon, text3) {
+  const label = (text3 ?? button.textContent ?? "").trim();
+  button.empty();
+  button.addClass("qhf-icon-button");
+  (0, import_obsidian4.setIcon)(button, icon);
+  if (label) button.createSpan({ text: label });
+}
+function setSettingNameIcon(setting, icon) {
+  const iconEl = setting.nameEl.createSpan({ cls: "qhf-setting-icon" });
+  (0, import_obsidian4.setIcon)(iconEl, icon);
+  setting.nameEl.prepend(iconEl);
+}
+
+// src/obsidian/modals.ts
+function normalizeChoiceText(value) {
+  return value.normalize("NFKC").trim().toLocaleLowerCase("en-US");
+}
+var alphanumericCollator = new Intl.Collator("en-US", { numeric: true, sensitivity: "base" });
+function searchableSuggestions(items, query, getText) {
+  const tokens = normalizeChoiceText(query).split(/\s+/u).filter(Boolean);
+  const matches = [];
+  for (const item of items) {
+    const text3 = normalizeChoiceText(getText(item));
+    if (tokens.length && !tokens.every((token) => text3.includes(token))) continue;
+    const ranges = [];
+    for (const token of tokens) {
+      let index = text3.indexOf(token);
+      while (index >= 0) {
+        ranges.push([index, index + token.length]);
+        index = text3.indexOf(token, index + token.length);
+      }
+    }
+    matches.push({ item, match: { score: 0, matches: ranges } });
+  }
+  matches.sort((a, b) => alphanumericCollator.compare(getText(a.item), getText(b.item)));
+  return matches;
+}
 function decodeHtmlEntities2(value) {
   return value.replace(/&#39;|&#x27;|&apos;/gi, "'").replace(/&quot;|&#x22;/gi, '"').replace(/&amp;/gi, "&").replace(/&lt;/gi, "<").replace(/&gt;/gi, ">").replace(/&#(\d+);/g, (_, n) => String.fromCodePoint(Number(n))).replace(/&#x([0-9a-f]+);/gi, (_, n) => String.fromCodePoint(parseInt(n, 16)));
 }
-var InputModal = class extends import_obsidian4.Modal {
+var InputModal = class extends import_obsidian5.Modal {
   constructor(app, title, placeholder, initial, onSubmit, onCancel, validateInput, inputMode = "numeric", inputType = "text", options) {
     super(app);
     this.title = title;
@@ -3603,10 +4917,13 @@ var InputModal = class extends import_obsidian4.Modal {
     this.contentEl.empty();
     this.titleEl.setText(this.title);
     if (this.options?.warning) this.contentEl.createDiv({ text: this.options.warning, cls: "qhf-input-warning mod-warning", attr: { role: "alert" } });
-    if (this.options?.allowProviderReference) new import_obsidian4.Setting(this.contentEl).setName("Use in-book reference").setDesc("Use this provider's internal Sahih Muslim numbering instead of the canonical reference system.").addToggle((t) => t.setValue(false).onChange((v) => {
-      this.useProviderReference = v;
-    }));
-    const referenceSetting = new import_obsidian4.Setting(this.contentEl).setName("Reference");
+    if (this.options?.allowProviderReference) {
+      this.useProviderReference = this.options.providerReferenceDefault === true;
+      new import_obsidian5.Setting(this.contentEl).setName("Use in-book reference").setDesc(this.options.providerReferenceDescription ?? "Use this provider's internal Sahih Muslim numbering instead of the canonical reference system.").addToggle((t) => t.setValue(this.useProviderReference).onChange((v) => {
+        this.useProviderReference = v;
+      }));
+    }
+    const referenceSetting = new import_obsidian5.Setting(this.contentEl).setName("Reference");
     referenceSetting.settingEl.addClass("qhf-reference-input-setting");
     referenceSetting.addText((t) => {
       this.input = t.inputEl;
@@ -3618,11 +4935,22 @@ var InputModal = class extends import_obsidian4.Modal {
     });
     this.errorEl = this.contentEl.createDiv({ cls: "qhf-input-error" });
     const row = this.contentEl.createDiv({ cls: "qhf-modal-actions" });
-    row.createEl("button", { text: "Cancel" }).onclick = () => {
+    if (this.options?.onBack) {
+      const back = row.createEl("button", { text: "Back" });
+      setButtonIcon(back, "arrow-left");
+      back.onclick = () => {
+        this.close();
+        this.options?.onBack?.();
+      };
+    }
+    const cancel = row.createEl("button", { text: "Cancel" });
+    setButtonIcon(cancel, "x");
+    cancel.onclick = () => {
       this.close();
       this.onCancel();
     };
     const submit = row.createEl("button", { text: "Continue", cls: "mod-cta" });
+    setButtonIcon(submit, "check");
     const submitValue = () => {
       const value = this.input.value.trim();
       const error = this.validateInput?.(value, this.useProviderReference) ?? null;
@@ -3656,7 +4984,7 @@ var InputModal = class extends import_obsidian4.Modal {
     this.contentEl.empty();
   }
 };
-var ChoiceModal = class extends import_obsidian4.FuzzySuggestModal {
+var ChoiceModal = class extends import_obsidian5.FuzzySuggestModal {
   constructor(app, items, getText, onChoose, placeholder = "Choose\u2026") {
     super(app);
     this.items = items;
@@ -3675,7 +5003,7 @@ var ChoiceModal = class extends import_obsidian4.FuzzySuggestModal {
     void this.onChoose(item);
   }
 };
-var CommandVisibilityModal = class extends import_obsidian4.Modal {
+var CommandVisibilityModal = class extends import_obsidian5.Modal {
   constructor(app, items, onSave) {
     super(app);
     this.items = items;
@@ -3686,13 +5014,17 @@ var CommandVisibilityModal = class extends import_obsidian4.Modal {
     this.titleEl.setText("Command palette");
     const draft = Object.fromEntries(this.items.map((item) => [item.id, item.enabled]));
     for (const item of this.items) {
-      new import_obsidian4.Setting(this.contentEl).setName(item.name).addToggle((t) => t.setValue(item.enabled).onChange((v) => {
+      new import_obsidian5.Setting(this.contentEl).setName(item.name).addToggle((t) => t.setValue(item.enabled).onChange((v) => {
         draft[item.id] = v;
       }));
     }
     const row = this.contentEl.createDiv({ cls: "qhf-modal-actions" });
-    row.createEl("button", { text: "Cancel" }).onclick = () => this.close();
-    row.createEl("button", { text: "Save", cls: "mod-cta" }).onclick = () => {
+    const cancel = row.createEl("button", { text: "Cancel" });
+    setButtonIcon(cancel, "x");
+    cancel.onclick = () => this.close();
+    const save = row.createEl("button", { text: "Save", cls: "mod-cta" });
+    setButtonIcon(save, "save");
+    save.onclick = () => {
       this.close();
       void this.onSave(draft);
     };
@@ -3701,7 +5033,7 @@ var CommandVisibilityModal = class extends import_obsidian4.Modal {
     this.contentEl.empty();
   }
 };
-var QuranSurahModal = class extends import_obsidian4.FuzzySuggestModal {
+var QuranSurahModal = class extends import_obsidian5.FuzzySuggestModal {
   constructor(app, onChoose) {
     super(app);
     this.onChoose = onChoose;
@@ -3713,12 +5045,15 @@ var QuranSurahModal = class extends import_obsidian4.FuzzySuggestModal {
   getItemText(item) {
     return `${String(item.number).padStart(3, "0")} ${item.name}`;
   }
+  getSuggestions(query) {
+    return searchableSuggestions(this.getItems(), query, (item) => this.getItemText(item));
+  }
   onChooseItem(item) {
     this.close();
     void this.onChoose(item.number);
   }
 };
-var CollectionModal = class extends import_obsidian4.FuzzySuggestModal {
+var CollectionModal = class extends import_obsidian5.FuzzySuggestModal {
   constructor(app, collections, onChoose, offlineCollectionIds = /* @__PURE__ */ new Set()) {
     super(app);
     this.collections = collections;
@@ -3739,25 +5074,30 @@ var CollectionModal = class extends import_obsidian4.FuzzySuggestModal {
     const base = author ? `${name} \u2014 ${author}` : name;
     return this.offlineCollectionIds.has(item.id) ? `${base} \u2B07\uFE0F` : base;
   }
+  getSuggestions(query) {
+    return searchableSuggestions(this.getItems(), query, (item) => this.getItemText(item));
+  }
   onChooseItem(item) {
     this.close();
     this.onChoose(item);
   }
 };
-var OptionsModal = class extends import_obsidian4.Modal {
-  constructor(app, initial, capabilities, onSubmit, onCancel) {
+var OptionsModal = class extends import_obsidian5.Modal {
+  constructor(app, initial, capabilities, onSubmit, onCancel, onBack) {
     super(app);
     this.initial = initial;
     this.capabilities = capabilities;
     this.onSubmit = onSubmit;
     this.onCancel = onCancel;
+    this.onBack = onBack;
   }
   onOpen() {
     this.contentEl.empty();
     this.titleEl.setText("Output options");
     const opts = { ...this.initial };
-    const make = (name, label, enabled) => {
-      const setting = new import_obsidian4.Setting(this.contentEl).setName(label);
+    const make = (name, label, enabled, description) => {
+      const setting = new import_obsidian5.Setting(this.contentEl).setName(label);
+      if (description) setting.setDesc(description);
       if (!enabled) {
         setting.setDisabled(true);
         opts[name] = false;
@@ -3771,8 +5111,10 @@ var OptionsModal = class extends import_obsidian4.Modal {
     if (this.capabilities.grading && !this.capabilities.quran) make("grading", "Grading", true);
     make("link", "Insert link", true);
     if (this.capabilities.quran) {
-      make("quranFootnotes", "Footnotes", true);
-      new import_obsidian4.Setting(this.contentEl).setName("Ayah formatting").setDesc("Choose how a Quran range is arranged.").addDropdown((d) => d.addOptions({
+      if (this.capabilities.quranFootnotes) make("quranFootnotes", "Footnotes", true);
+      else opts.quranFootnotes = false;
+      if (this.capabilities.tafsir) make("tafsir", "Tafsir", true, "Include the Tafsir configured in settings.");
+      new import_obsidian5.Setting(this.contentEl).setName("Ayah formatting").setDesc("Choose how a Quran range is arranged.").addDropdown((d) => d.addOptions({
         "line-by-line": "Line by line",
         "merged": "Merge Ayahs",
         "merged-mushaf": "Merge Ayahs (Mushaf-like)",
@@ -3782,14 +5124,26 @@ var OptionsModal = class extends import_obsidian4.Modal {
         opts.quranRangeMode = v;
       }));
     }
-    if (this.capabilities.isnad) make("hadithSeparateIsnad", this.capabilities.traditionalHadithTerms === false ? "Chain of Narration" : "Isnaad", true);
+    if (this.capabilities.sanad) {
+      make("hadithSeparateIsnad", this.capabilities.traditionalHadithTerms === false ? "Chain of Narration" : "Sanad", true, "Separate the Sanad (chain of narration) from the Hadith text.");
+    }
     const row = this.contentEl.createDiv({ cls: "qhf-modal-actions" });
+    if (this.onBack) {
+      const back = row.createEl("button", { text: "Back" });
+      setButtonIcon(back, "arrow-left");
+      back.onclick = () => {
+        this.close();
+        this.onBack?.();
+      };
+    }
     const cancel = row.createEl("button", { text: "Cancel" });
+    setButtonIcon(cancel, "x");
     cancel.onclick = () => {
       this.close();
       this.onCancel();
     };
     const submit = row.createEl("button", { text: "Fetch", cls: "mod-cta" });
+    setButtonIcon(submit, "download");
     let fetching = false;
     const submitOptions = async () => {
       if (fetching) return;
@@ -3797,7 +5151,7 @@ var OptionsModal = class extends import_obsidian4.Modal {
       submit.disabled = true;
       cancel.disabled = true;
       submit.empty();
-      (0, import_obsidian4.setIcon)(submit, "loader-circle");
+      (0, import_obsidian5.setIcon)(submit, "loader-circle");
       const label = submit.createSpan({ text: " Fetching\u2026" });
       label.addClass("qhf-fetching-label");
       try {
@@ -3819,7 +5173,283 @@ var OptionsModal = class extends import_obsidian4.Modal {
     window.setTimeout(() => submit.focus(), 0);
   }
 };
-var ReplacementRuleModal = class extends import_obsidian4.Modal {
+var AllInOneModal = class extends import_obsidian5.Modal {
+  constructor(app, config) {
+    super(app);
+    this.config = config;
+    __publicField(this, "tab");
+    __publicField(this, "quranOptions");
+    __publicField(this, "hadithOptions");
+    __publicField(this, "collections");
+    __publicField(this, "hadithGradingAvailable");
+    __publicField(this, "hadithSanadAvailable");
+    __publicField(this, "providerReferenceAvailable");
+    __publicField(this, "providerReferenceDefault");
+    __publicField(this, "quranProvider");
+    __publicField(this, "hadithProvider");
+    __publicField(this, "quranFootnotesAvailable");
+    __publicField(this, "quranPane");
+    __publicField(this, "hadithPane");
+    __publicField(this, "surahSelect");
+    __publicField(this, "ayahInput");
+    __publicField(this, "collectionSelect");
+    __publicField(this, "referenceInput");
+    __publicField(this, "providerReferenceToggle", false);
+    __publicField(this, "providerReferenceSetting");
+    __publicField(this, "providerReferenceToggleComponent");
+    __publicField(this, "providerReferenceUserChanged", false);
+    __publicField(this, "errorEl");
+    this.tab = config.initialTab;
+    this.quranOptions = { ...config.quranOptions };
+    this.hadithOptions = { ...config.hadithOptions };
+    this.collections = config.collections;
+    this.hadithGradingAvailable = config.hadithGradingAvailable;
+    this.hadithSanadAvailable = config.hadithSanadAvailable;
+    this.providerReferenceAvailable = config.providerReferenceAvailable;
+    this.providerReferenceDefault = config.providerReferenceDefault;
+    this.quranProvider = config.quranProvider;
+    this.hadithProvider = config.hadithProvider;
+    this.quranFootnotesAvailable = config.quranFootnotesAvailable;
+  }
+  onOpen() {
+    this.contentEl.empty();
+    this.modalEl.addClass("qhf-all-in-one-modal");
+    this.titleEl.setText("All-in-one fetcher");
+    const tabs = this.contentEl.createDiv({ cls: "qhf-tabs" });
+    const quranTab = tabs.createEl("button", { text: "Quran", cls: "qhf-tab" });
+    const hadithTab = tabs.createEl("button", { text: "Hadith", cls: "qhf-tab" });
+    setButtonIcon(quranTab, "book-open");
+    setButtonIcon(hadithTab, "library");
+    this.quranPane = this.contentEl.createDiv({ cls: "qhf-tab-pane" });
+    this.hadithPane = this.contentEl.createDiv({ cls: "qhf-tab-pane" });
+    this.renderQuranPane();
+    this.renderHadithPane();
+    const syncTabs = () => {
+      quranTab.toggleClass("qhf-tab-active", this.tab === "quran");
+      hadithTab.toggleClass("qhf-tab-active", this.tab === "hadith");
+      this.quranPane.toggleClass("qhf-tab-pane-hidden", this.tab !== "quran");
+      this.hadithPane.toggleClass("qhf-tab-pane-hidden", this.tab !== "hadith");
+    };
+    quranTab.onclick = () => {
+      this.tab = "quran";
+      syncTabs();
+    };
+    hadithTab.onclick = () => {
+      this.tab = "hadith";
+      syncTabs();
+    };
+    syncTabs();
+    this.errorEl = this.contentEl.createDiv({ cls: "qhf-input-error" });
+    const row = this.contentEl.createDiv({ cls: "qhf-modal-actions" });
+    const cancel = row.createEl("button", { text: "Cancel" });
+    setButtonIcon(cancel, "x");
+    cancel.onclick = () => {
+      this.close();
+      this.config.onCancel();
+    };
+    const submit = row.createEl("button", { text: "Fetch", cls: "mod-cta" });
+    setButtonIcon(submit, "download");
+    submit.onclick = () => {
+      void this.submit(submit);
+    };
+    this.contentEl.addEventListener("keydown", (event) => {
+      if (event.key === "Enter") {
+        event.preventDefault();
+        event.stopPropagation();
+        void this.submit(submit);
+      }
+    }, true);
+    window.setTimeout(() => submit.focus(), 0);
+  }
+  renderQuranPane() {
+    const previousSurah = this.surahSelect?.value ?? String(this.config.initialSurah ?? 1);
+    const previousAyah = this.ayahInput?.value ?? this.config.initialAyah ?? "1";
+    this.quranPane.empty();
+    const quranProviderSetting = new import_obsidian5.Setting(this.quranPane).setName("Quran provider");
+    setSettingNameIcon(quranProviderSetting, "cloud");
+    quranProviderSetting.addDropdown((dropdown) => {
+      for (const provider of this.config.quranProviders) dropdown.addOption(provider.id, provider.name);
+      dropdown.setValue(this.quranProvider).onChange((value) => {
+        void this.changeProvider("quran", value);
+      });
+    });
+    const surahSetting = new import_obsidian5.Setting(this.quranPane).setName("Surah");
+    setSettingNameIcon(surahSetting, "book-open");
+    surahSetting.addDropdown((dropdown) => {
+      this.surahSelect = dropdown.selectEl;
+      SURAH_NAMES.forEach((name, index) => {
+        dropdown.addOption(String(index + 1), `${String(index + 1).padStart(3, "0")} ${name}`);
+      });
+      dropdown.setValue(previousSurah);
+    });
+    const ayahSetting = new import_obsidian5.Setting(this.quranPane).setName("Ayah");
+    setSettingNameIcon(ayahSetting, "hash");
+    ayahSetting.addText((input) => {
+      this.ayahInput = input.inputEl;
+      input.setPlaceholder("e.g. 1 or 1-5").setValue(previousAyah);
+      this.ayahInput.inputMode = "text";
+    });
+    this.toggle(this.quranPane, "Arabic text", () => this.quranOptions.arabic, (value) => {
+      this.quranOptions.arabic = value;
+    });
+    this.toggle(this.quranPane, "English text", () => this.quranOptions.english, (value) => {
+      this.quranOptions.english = value;
+    });
+    this.toggle(this.quranPane, "Insert link", () => this.quranOptions.link, (value) => {
+      this.quranOptions.link = value;
+    });
+    if (this.quranFootnotesAvailable) this.toggle(this.quranPane, "Footnotes", () => this.quranOptions.quranFootnotes, (value) => {
+      this.quranOptions.quranFootnotes = value;
+    });
+    else this.quranOptions.quranFootnotes = false;
+    this.toggle(this.quranPane, "Tafsir", () => this.quranOptions.tafsir, (value) => {
+      this.quranOptions.tafsir = value;
+    });
+    const formattingSetting = new import_obsidian5.Setting(this.quranPane).setName("Ayah formatting");
+    setSettingNameIcon(formattingSetting, "text");
+    formattingSetting.addDropdown((dropdown) => dropdown.addOptions({
+      "line-by-line": "Line by line",
+      "merged": "Merge Ayahs",
+      "merged-mushaf": "Merge Ayahs (Mushaf-like)",
+      "alternate": "Alternate Arabic / English",
+      "numbered": "Line by line with numbering"
+    }).setValue(this.quranOptions.quranRangeMode).onChange((value) => {
+      this.quranOptions.quranRangeMode = value;
+    }));
+  }
+  renderHadithPane() {
+    const previousBook = this.collectionSelect?.value ?? this.config.initialBook;
+    const previousReference = this.referenceInput?.value ?? this.config.initialReference ?? "1";
+    this.hadithPane.empty();
+    const hadithProviderSetting = new import_obsidian5.Setting(this.hadithPane).setName("Hadith provider");
+    setSettingNameIcon(hadithProviderSetting, "library");
+    hadithProviderSetting.addDropdown((dropdown) => {
+      for (const provider of this.config.hadithProviders) dropdown.addOption(provider.id, provider.name);
+      dropdown.setValue(this.hadithProvider).onChange((value) => {
+        void this.changeProvider("hadith", value);
+      });
+    });
+    const bookSetting = new import_obsidian5.Setting(this.hadithPane).setName("Hadith book");
+    setSettingNameIcon(bookSetting, "book");
+    bookSetting.addDropdown((dropdown) => {
+      this.collectionSelect = dropdown.selectEl;
+      const sorted = [...this.collections].sort((a, b) => hadithCollectionOrder(a.id) - hadithCollectionOrder(b.id) || a.name.localeCompare(b.name));
+      for (const collection of sorted) dropdown.addOption(collection.id, formatHadithCollectionLabel(collection));
+      const initialBook = sorted.find((collection) => collection.id === previousBook)?.id ?? sorted[0]?.id;
+      if (initialBook) dropdown.setValue(initialBook);
+    });
+    const referenceSetting = new import_obsidian5.Setting(this.hadithPane).setName("Reference");
+    setSettingNameIcon(referenceSetting, "hash");
+    referenceSetting.addText((input) => {
+      this.referenceInput = input.inputEl;
+      input.setPlaceholder("e.g. 1, 5, 10-15").setValue(previousReference);
+      this.referenceInput.inputMode = "text";
+    });
+    if (this.providerReferenceAvailable) {
+      this.providerReferenceToggle = this.providerReferenceDefault;
+      this.providerReferenceSetting = new import_obsidian5.Setting(this.hadithPane).setName("Use in-book reference").setDesc("Use the provider's internal Sahih Muslim numbering.");
+      this.providerReferenceSetting.addToggle((toggle) => {
+        this.providerReferenceToggleComponent = toggle;
+        toggle.setValue(this.providerReferenceToggle).onChange((value) => {
+          this.providerReferenceToggle = value;
+          this.providerReferenceUserChanged = true;
+        });
+      });
+      const select = this.collectionSelect;
+      if (select) select.onchange = () => this.syncProviderReferenceVisibility();
+      this.syncProviderReferenceVisibility();
+    }
+    this.toggle(this.hadithPane, "Arabic text", () => this.hadithOptions.arabic, (value) => {
+      this.hadithOptions.arabic = value;
+    });
+    this.toggle(this.hadithPane, "English text", () => this.hadithOptions.english, (value) => {
+      this.hadithOptions.english = value;
+    });
+    if (this.hadithGradingAvailable) this.toggle(this.hadithPane, "Grading", () => this.hadithOptions.grading, (value) => {
+      this.hadithOptions.grading = value;
+    });
+    this.toggle(this.hadithPane, "Insert link", () => this.hadithOptions.link, (value) => {
+      this.hadithOptions.link = value;
+    });
+    if (this.hadithSanadAvailable) this.toggle(this.hadithPane, "Sanad", () => this.hadithOptions.hadithSeparateIsnad, (value) => {
+      this.hadithOptions.hadithSeparateIsnad = value;
+    });
+  }
+  async changeProvider(kind, id) {
+    try {
+      const state = await this.config.onProviderChange?.(kind, id);
+      if (state?.collections) this.collections = state.collections;
+      if (typeof state?.hadithGradingAvailable === "boolean") this.hadithGradingAvailable = state.hadithGradingAvailable;
+      if (typeof state?.hadithSanadAvailable === "boolean") this.hadithSanadAvailable = state.hadithSanadAvailable;
+      if (typeof state?.providerReferenceAvailable === "boolean") this.providerReferenceAvailable = state.providerReferenceAvailable;
+      if (typeof state?.providerReferenceDefault === "boolean") this.providerReferenceDefault = state.providerReferenceDefault;
+      if (typeof state?.quranFootnotesAvailable === "boolean") this.quranFootnotesAvailable = state.quranFootnotesAvailable;
+      if (kind === "quran") {
+        this.quranProvider = id;
+        if (!this.quranFootnotesAvailable) this.quranOptions.quranFootnotes = false;
+        this.renderQuranPane();
+      } else {
+        this.hadithProvider = id;
+        this.renderHadithPane();
+      }
+    } catch (error) {
+      this.errorEl?.setText(error instanceof Error ? error.message : "Could not change the provider.");
+    }
+  }
+  syncProviderReferenceVisibility() {
+    const isMuslim = this.collectionSelect?.value.toLowerCase() === "muslim";
+    this.providerReferenceSetting?.settingEl.toggleClass("qhf-hidden", !isMuslim);
+    if (!isMuslim) {
+      this.providerReferenceToggle = false;
+      this.providerReferenceToggleComponent?.setValue(false);
+    } else if (!this.providerReferenceUserChanged) {
+      this.providerReferenceToggle = this.providerReferenceDefault;
+      this.providerReferenceToggleComponent?.setValue(this.providerReferenceToggle);
+    }
+  }
+  toggle(parent, name, get, set) {
+    new import_obsidian5.Setting(parent).setName(name).addToggle((toggle) => toggle.setValue(get()).onChange(set));
+  }
+  async submit(button) {
+    this.errorEl.empty();
+    button.disabled = true;
+    try {
+      if (this.tab === "quran") {
+        const reference = parseQuranReference(`${this.surahSelect.value}:${this.ayahInput.value.replace(/\s*[-–—]\s*/u, "-").trim()}`);
+        if (!reference) {
+          this.errorEl.setText("Enter a valid Ayah number or range.");
+          return;
+        }
+        await this.config.onSaveState?.({ tab: "quran", surah: Number(this.surahSelect.value), ayah: this.ayahInput.value, book: this.collectionSelect?.value ?? "", reference: this.referenceInput?.value ?? "1" });
+        await this.config.onFetchQuran(reference, this.quranOptions);
+      } else {
+        const collection = this.collections.find((item) => item.id === this.collectionSelect.value);
+        if (!collection) {
+          this.errorEl.setText("Select a Hadith book.");
+          return;
+        }
+        const normalized = this.referenceInput.value.replace(/\s*[-–—]\s*/u, "-").trim().toLowerCase();
+        const references = parseHadithReferences(`${collection.id}:${normalized}`)?.map((reference) => this.providerReferenceToggle ? { ...reference, referenceSystem: "provider" } : reference);
+        if (!references) {
+          this.errorEl.setText("Enter a valid Hadith reference or range.");
+          return;
+        }
+        await this.config.onSaveState?.({ tab: "hadith", surah: Number(this.surahSelect?.value ?? 1), ayah: this.ayahInput?.value ?? "1", book: collection.id, reference: this.referenceInput.value });
+        await this.config.onFetchHadith(collection, references, this.hadithOptions, this.providerReferenceToggle);
+      }
+      this.close();
+    } catch (error) {
+      this.errorEl.setText(error instanceof Error ? error.message : "Could not fetch the selected reference.");
+    } finally {
+      button.disabled = false;
+    }
+  }
+  onClose() {
+    this.modalEl.removeClass("qhf-all-in-one-modal");
+    this.contentEl.empty();
+  }
+};
+var ReplacementRuleModal = class extends import_obsidian5.Modal {
   constructor(app, rule, onSave, onDelete, onCancel, textConversionsEnabled = true, isNew = false) {
     super(app);
     this.rule = rule;
@@ -3839,25 +5469,25 @@ var ReplacementRuleModal = class extends import_obsidian4.Modal {
       warning.createDiv({ text: "Changes made here will still be saved, but they will not be applied to fetched text until Text Conversions is enabled in settings." });
     }
     const draft = { ...this.rule };
-    new import_obsidian4.Setting(this.contentEl).setName("Title").setDesc("Name shown in Text Conversion settings.").addText((t) => t.setValue(draft.title).onChange((v) => {
+    new import_obsidian5.Setting(this.contentEl).setName("Title").setDesc("Name shown in Text Conversion settings.").addText((t) => t.setValue(draft.title).onChange((v) => {
       draft.title = v;
     }));
-    new import_obsidian4.Setting(this.contentEl).setName("Description").setDesc("Optional description.").addTextArea((t) => {
+    new import_obsidian5.Setting(this.contentEl).setName("Description").setDesc("Optional description.").addTextArea((t) => {
       t.setValue(draft.description);
       t.inputEl.rows = 2;
       t.onChange((v) => {
         draft.description = v;
       });
     });
-    new import_obsidian4.Setting(this.contentEl).setName("Preconversion").setDesc("Whole words only; matching is case-insensitive.").addText((t) => t.setValue(draft.from).onChange((v) => {
+    new import_obsidian5.Setting(this.contentEl).setName("Preconversion").setDesc("Whole words only; matching is case-insensitive.").addText((t) => t.setValue(draft.from).onChange((v) => {
       draft.from = v;
       updateValidation();
     }));
-    new import_obsidian4.Setting(this.contentEl).setName("Postconversion").addText((t) => t.setValue(draft.to).onChange((v) => {
+    new import_obsidian5.Setting(this.contentEl).setName("Postconversion").addText((t) => t.setValue(draft.to).onChange((v) => {
       draft.to = v;
       updateValidation();
     }));
-    new import_obsidian4.Setting(this.contentEl).setName("Enabled").addToggle((t) => t.setValue(draft.enabled).onChange((v) => {
+    new import_obsidian5.Setting(this.contentEl).setName("Enabled").addToggle((t) => t.setValue(draft.enabled).onChange((v) => {
       draft.enabled = v;
     }));
     const validation = this.contentEl.createDiv({ cls: "qhf-validation-message" });
@@ -3867,15 +5497,20 @@ var ReplacementRuleModal = class extends import_obsidian4.Modal {
       saveButton.disabled = !isValid();
     };
     const actions = this.contentEl.createDiv({ cls: "qhf-modal-actions" });
-    actions.createEl("button", { text: "Cancel" }).onclick = () => {
+    const cancel = actions.createEl("button", { text: "Cancel" });
+    setButtonIcon(cancel, "x");
+    cancel.onclick = () => {
       this.close();
       this.onCancel();
     };
-    actions.createEl("button", { text: "Delete" }).onclick = () => {
+    const deleteButton = actions.createEl("button", { text: "Delete" });
+    setButtonIcon(deleteButton, "trash-2");
+    deleteButton.onclick = () => {
       this.close();
       void this.onDelete();
     };
     const saveButton = actions.createEl("button", { text: "Save", cls: "mod-cta" });
+    setButtonIcon(saveButton, "save");
     saveButton.onclick = () => {
       if (!isValid()) {
         updateValidation();
@@ -3888,43 +5523,155 @@ var ReplacementRuleModal = class extends import_obsidian4.Modal {
     updateValidation();
   }
 };
-var PreviewModal = class extends import_obsidian4.Modal {
-  constructor(app, markdown, onInsert, onBack) {
+var PreviewModal = class extends import_obsidian5.Modal {
+  constructor(app, markdown, onInsert, onBack, onPrevious, onNext, onDecreaseRange, onIncreaseRange, onGoTo) {
     super(app);
-    this.markdown = markdown;
     this.onInsert = onInsert;
-    this.onBack = onBack;
     __publicField(this, "textarea");
     __publicField(this, "insertButton");
+    __publicField(this, "previousButton");
+    __publicField(this, "nextButton");
+    __publicField(this, "decreaseRangeButton");
+    __publicField(this, "increaseRangeButton");
+    __publicField(this, "rangeActions");
+    __publicField(this, "goToRow");
+    __publicField(this, "goToInput");
+    __publicField(this, "renderedEl");
+    __publicField(this, "renderedView", true);
+    __publicField(this, "renderComponent", new import_obsidian5.Component());
+    __publicField(this, "markdown");
+    __publicField(this, "onBack");
+    __publicField(this, "onPrevious");
+    __publicField(this, "onNext");
+    __publicField(this, "onDecreaseRange");
+    __publicField(this, "onIncreaseRange");
+    __publicField(this, "onGoTo");
+    this.markdown = markdown;
+    this.onBack = onBack;
+    this.onPrevious = onPrevious;
+    this.onNext = onNext;
+    this.onDecreaseRange = onDecreaseRange;
+    this.onIncreaseRange = onIncreaseRange;
+    this.onGoTo = onGoTo;
+  }
+  setMarkdown(markdown) {
+    this.markdown = markdown;
+    if (this.textarea) this.textarea.value = markdown;
+    if (this.renderedView) void this.renderMarkdown();
+  }
+  async renderMarkdown() {
+    if (!this.renderedEl) return;
+    this.renderedEl.empty();
+    await import_obsidian5.MarkdownRenderer.render(this.app, this.markdown, this.renderedEl, "", this.renderComponent);
+  }
+  async setRenderedView(value) {
+    this.renderedView = value;
+    this.textarea?.toggleClass("qhf-hidden", value);
+    this.renderedEl?.toggleClass("qhf-hidden", !value);
+    if (value) await this.renderMarkdown();
+  }
+  setNavigation(navigation) {
+    this.onBack = navigation.onBack;
+    this.onPrevious = navigation.onPrevious;
+    this.onNext = navigation.onNext;
+    this.onDecreaseRange = navigation.onDecreaseRange;
+    this.onIncreaseRange = navigation.onIncreaseRange;
+    this.onGoTo = navigation.onGoTo;
+    this.syncNavigation();
+  }
+  syncNavigation() {
+    this.previousButton?.toggleClass("qhf-hidden", !this.onPrevious);
+    this.nextButton?.toggleClass("qhf-hidden", !this.onNext);
+    this.rangeActions?.toggleClass("qhf-hidden", !this.onDecreaseRange && !this.onIncreaseRange);
+    this.decreaseRangeButton?.toggleClass("qhf-hidden", !this.onDecreaseRange);
+    this.increaseRangeButton?.toggleClass("qhf-hidden", !this.onIncreaseRange);
+    this.goToRow?.toggleClass("qhf-hidden", !this.onGoTo);
   }
   onOpen() {
+    this.renderComponent.load();
     this.contentEl.empty();
     this.modalEl.addClass("qhf-preview-modal");
     this.titleEl.setText("Preview");
-    this.textarea = this.contentEl.createEl("textarea", { cls: "qhf-preview" });
+    const toggleRow = this.contentEl.createDiv({ cls: "qhf-preview-toggle-row" });
+    const renderedLabel = toggleRow.createEl("label", { cls: "qhf-aio-rendered-toggle" });
+    const renderedCheckbox = renderedLabel.createEl("input", { type: "checkbox" });
+    renderedCheckbox.checked = this.renderedView;
+    renderedCheckbox.onchange = () => {
+      void this.setRenderedView(renderedCheckbox.checked);
+    };
+    const renderedIcon = renderedLabel.createSpan({ cls: "qhf-inline-icon" });
+    (0, import_obsidian5.setIcon)(renderedIcon, "eye");
+    renderedLabel.createSpan({ text: "Rendered view" });
+    this.textarea = this.contentEl.createEl("textarea", { cls: "qhf-preview qhf-preview-scroll" });
     this.textarea.value = this.markdown;
     this.textarea.readOnly = false;
     this.textarea.rows = 30;
     this.textarea.spellcheck = false;
-    const row = this.contentEl.createDiv({ cls: "qhf-modal-actions" });
-    if (this.onBack) row.createEl("button", { text: "Back" }).onclick = () => {
-      this.close();
-      this.onBack?.();
+    this.renderedEl = this.contentEl.createDiv({ cls: "qhf-preview-rendered markdown-rendered qhf-preview-scroll qhf-hidden" });
+    const controls = this.contentEl.createDiv({ cls: "qhf-preview-controls" });
+    this.goToRow = controls.createDiv({ cls: "qhf-preview-goto" });
+    this.goToRow.createSpan({ text: "Go to:" });
+    this.goToInput = this.goToRow.createEl("input", { type: "text", cls: "qhf-preview-goto-input" });
+    this.goToInput.placeholder = "e.g. 2:255 or 255";
+    const go = this.goToRow.createEl("button", { text: "Go" });
+    setButtonIcon(go, "arrow-right");
+    const submitGo = () => {
+      const value = this.goToInput?.value.trim();
+      if (value) this.onGoTo?.(value);
     };
-    row.createEl("button", { text: "Cancel" }).onclick = () => this.close();
-    row.createEl("button", { text: "Copy" }).onclick = () => {
+    go.onclick = submitGo;
+    this.goToInput.addEventListener("keydown", (event) => {
+      if (event.key === "Enter") {
+        event.preventDefault();
+        submitGo();
+      }
+    });
+    this.rangeActions = controls.createDiv({ cls: "qhf-preview-range-actions" });
+    this.decreaseRangeButton = this.rangeActions.createEl("button", { cls: "qhf-preview-range-button" });
+    (0, import_obsidian5.setIcon)(this.decreaseRangeButton, "minus");
+    this.decreaseRangeButton.createSpan({ text: "Decrease Range" });
+    this.decreaseRangeButton.onclick = () => this.onDecreaseRange?.();
+    this.increaseRangeButton = this.rangeActions.createEl("button", { cls: "qhf-preview-range-button" });
+    (0, import_obsidian5.setIcon)(this.increaseRangeButton, "plus");
+    this.increaseRangeButton.createSpan({ text: "Increase Range" });
+    this.increaseRangeButton.onclick = () => this.onIncreaseRange?.();
+    this.syncNavigation();
+    if (this.renderedView) void this.setRenderedView(true);
+    const row = this.contentEl.createDiv({ cls: "qhf-modal-actions" });
+    const nav = row.createDiv({ cls: "qhf-preview-nav" });
+    this.previousButton = nav.createEl("button", { cls: "qhf-preview-nav-button" });
+    (0, import_obsidian5.setIcon)(this.previousButton, "chevron-left");
+    this.previousButton.createSpan({ text: "Previous" });
+    this.previousButton.onclick = () => this.onPrevious?.();
+    this.nextButton = nav.createEl("button", { cls: "qhf-preview-nav-button" });
+    (0, import_obsidian5.setIcon)(this.nextButton, "chevron-right");
+    this.nextButton.createSpan({ text: "Next" });
+    this.nextButton.onclick = () => this.onNext?.();
+    this.syncNavigation();
+    if (this.onBack) {
+      const back = row.createEl("button", { text: "Back" });
+      setButtonIcon(back, "arrow-left");
+      back.onclick = () => {
+        this.close();
+        this.onBack?.();
+      };
+    }
+    const copy = row.createEl("button", { text: "Copy" });
+    setButtonIcon(copy, "copy");
+    copy.onclick = () => {
       void (async () => {
         try {
           if (!navigator.clipboard?.writeText) throw new Error("Clipboard copy is unavailable.");
           await navigator.clipboard.writeText(this.textarea.value);
           this.close();
-          new import_obsidian4.Notice("Copied to clipboard.");
+          new import_obsidian5.Notice("Copied to clipboard.");
         } catch {
-          new import_obsidian4.Notice("Could not copy to clipboard.");
+          new import_obsidian5.Notice("Could not copy to clipboard.");
         }
       })();
     };
     this.insertButton = row.createEl("button", { text: "Insert", cls: "mod-cta" });
+    setButtonIcon(this.insertButton, "check");
     this.insertButton.onclick = () => {
       const value = this.textarea.value;
       this.close();
@@ -3941,11 +5688,12 @@ var PreviewModal = class extends import_obsidian4.Modal {
     window.setTimeout(focusInsertButton, 50);
   }
   onClose() {
+    this.renderComponent.unload();
     this.modalEl.removeClass("qhf-preview-modal");
     this.contentEl.empty();
   }
 };
-var OfflineDatabaseModal = class extends import_obsidian4.Modal {
+var OfflineDatabaseModal = class extends import_obsidian5.Modal {
   constructor(app, definitions, installed, providers, onInstall, onRemove) {
     super(app);
     this.onInstall = onInstall;
@@ -3961,6 +5709,7 @@ var OfflineDatabaseModal = class extends import_obsidian4.Modal {
     __publicField(this, "showQuran", true);
     __publicField(this, "showQuranTranslation", true);
     __publicField(this, "showHadith", true);
+    __publicField(this, "showTafsir", true);
     this.providers = providers;
     for (const item of installed) this.states.set(item.id, item);
     const known = new Set(definitions.map((item) => item.id));
@@ -3969,6 +5718,8 @@ var OfflineDatabaseModal = class extends import_obsidian4.Modal {
       providerId: item.providerId,
       kind: item.kind,
       label: item.label,
+      ...item.category ? { category: item.category } : {},
+      ...item.categories ? { categories: item.categories } : {},
       description: item.description || "Installed offline database.",
       parts: []
     }));
@@ -3977,7 +5728,7 @@ var OfflineDatabaseModal = class extends import_obsidian4.Modal {
   onOpen() {
     this.contentEl.empty();
     this.titleEl.setText("Offline databases");
-    new import_obsidian4.Setting(this.contentEl).setName("Search").addText((t) => {
+    new import_obsidian5.Setting(this.contentEl).setName("Search").addText((t) => {
       this.searchInput = t.inputEl;
       t.setPlaceholder("Search provider, book, language, or author\u2026");
       this.searchInput.oninput = () => this.render();
@@ -3986,26 +5737,31 @@ var OfflineDatabaseModal = class extends import_obsidian4.Modal {
     this.createFilterButton(filterRow, "Downloaded", () => {
       this.showDownloadedOnly = !this.showDownloadedOnly;
       this.render();
-    }, () => this.showDownloadedOnly);
+    }, () => this.showDownloadedOnly, "download");
     this.createFilterButton(filterRow, "Quran", () => {
       this.showQuran = !this.showQuran;
       this.render();
-    }, () => this.showQuran);
+    }, () => this.showQuran, "book-open");
     this.createFilterButton(filterRow, "Quran Translation", () => {
       this.showQuranTranslation = !this.showQuranTranslation;
       this.render();
-    }, () => this.showQuranTranslation);
+    }, () => this.showQuranTranslation, "languages");
     this.createFilterButton(filterRow, "Hadith", () => {
       this.showHadith = !this.showHadith;
       this.render();
-    }, () => this.showHadith);
+    }, () => this.showHadith, "library");
+    this.createFilterButton(filterRow, "Tafsir", () => {
+      this.showTafsir = !this.showTafsir;
+      this.render();
+    }, () => this.showTafsir, "book");
     this.statusEl = this.contentEl.createDiv({ cls: "qhf-offline-status" });
     this.listEl = this.contentEl.createDiv({ cls: "qhf-offline-list" });
     this.render();
     window.setTimeout(() => this.searchInput.focus(), 0);
   }
-  createFilterButton(parent, label, onClick, isActive) {
+  createFilterButton(parent, label, onClick, isActive, icon) {
     const button = parent.createEl("button", { text: label, cls: "qhf-filter-button" });
+    setButtonIcon(button, icon);
     button.type = "button";
     const sync = () => {
       const active = isActive();
@@ -4026,13 +5782,16 @@ var OfflineDatabaseModal = class extends import_obsidian4.Modal {
     const hasQuran = categories.includes("quran");
     const hasQuranTranslation = categories.includes("quran-translation");
     const hasHadith = categories.includes("hadith");
+    const hasTafsir = categories.includes("tafsir");
     if (hasHadith && !this.showHadith) return false;
+    if (hasTafsir && !this.showTafsir) return false;
     if ((hasQuran || hasQuranTranslation) && !(hasQuran && this.showQuran) && !(hasQuranTranslation && this.showQuranTranslation)) return false;
     return !query || `${definition.providerId} ${definition.label} ${definition.description}`.toLocaleLowerCase("en-US").includes(query);
   }
   providerMatches(provider, query) {
     if (this.showDownloadedOnly) return false;
     if (provider.kind === "hadith" && !this.showHadith) return false;
+    if (provider.kind === "tafsir" && !this.showTafsir) return false;
     if (provider.kind === "quran" && !this.showQuran && !this.showQuranTranslation) return false;
     return !query || `${provider.id} ${provider.name}`.toLocaleLowerCase("en-US").includes(query);
   }
@@ -4067,19 +5826,22 @@ var OfflineDatabaseModal = class extends import_obsidian4.Modal {
       if (this.states.has(definition.id)) {
         if (definition.parts.length) {
           const reinstall = row.createEl("button", { text: "Reinstall" });
+          setButtonIcon(reinstall, "refresh-cw");
           reinstall.onclick = () => void this.install(definition, reinstall);
         }
         const remove = row.createEl("button", { text: "Remove" });
+        setButtonIcon(remove, "trash-2");
         remove.onclick = () => void this.remove(definition, remove);
       } else {
         const install = row.createEl("button", { text: "Install" });
+        setButtonIcon(install, "download");
         install.onclick = () => void this.install(definition, install);
       }
     }
   }
   setLoadingButton(button, label) {
     button.empty();
-    (0, import_obsidian4.setIcon)(button, "loader-circle");
+    (0, import_obsidian5.setIcon)(button, "loader-circle");
     const icon = button.querySelector("svg");
     if (icon) icon.addClass("qhf-loading-icon");
     return button.createSpan({ text: label, cls: "qhf-loading-label" });
@@ -4097,9 +5859,9 @@ var OfflineDatabaseModal = class extends import_obsidian4.Modal {
         label.setText(`${percent}% (${progress.completed}/${progress.total})`);
       });
       this.states.set(installed.id, installed);
-      new import_obsidian4.Notice(`Installed ${definition.label} for offline use.`);
+      new import_obsidian5.Notice(`Installed ${definition.label} for offline use.`);
     } catch (error) {
-      new import_obsidian4.Notice(error instanceof Error ? error.message : "Offline database installation failed.");
+      new import_obsidian5.Notice(error instanceof Error ? error.message : "Offline database installation failed.");
     } finally {
       this.controllers.delete(controller);
       this.render();
@@ -4113,9 +5875,9 @@ var OfflineDatabaseModal = class extends import_obsidian4.Modal {
     try {
       await this.onRemove(definition.id);
       this.states.delete(definition.id);
-      new import_obsidian4.Notice(`Removed ${definition.label}.`);
+      new import_obsidian5.Notice(`Removed ${definition.label}.`);
     } catch (error) {
-      new import_obsidian4.Notice(error instanceof Error ? error.message : "Offline database removal failed.");
+      new import_obsidian5.Notice(error instanceof Error ? error.message : "Offline database removal failed.");
     } finally {
       button.disabled = false;
       button.removeAttribute("aria-busy");
@@ -4129,16 +5891,564 @@ var OfflineDatabaseModal = class extends import_obsidian4.Modal {
   }
 };
 
+// src/obsidian/all-in-one-view.ts
+var import_obsidian6 = require("obsidian");
+var ALL_IN_ONE_VIEW_TYPE = "quran-hadith-fetcher-all-in-one";
+var AllInOneView = class extends import_obsidian6.ItemView {
+  constructor(leaf, host) {
+    super(leaf);
+    this.host = host;
+    __publicField(this, "initialState");
+    __publicField(this, "tab");
+    __publicField(this, "quranOptions");
+    __publicField(this, "hadithOptions");
+    __publicField(this, "collections", []);
+    __publicField(this, "collectionsLoaded", false);
+    __publicField(this, "collectionsAbort");
+    __publicField(this, "quranPane");
+    __publicField(this, "hadithPane");
+    __publicField(this, "surahSelect");
+    __publicField(this, "ayahInput");
+    __publicField(this, "collectionSelect");
+    __publicField(this, "referenceInput");
+    __publicField(this, "providerReferenceToggle", false);
+    __publicField(this, "providerReferenceSetting");
+    __publicField(this, "providerReferenceToggleComponent");
+    __publicField(this, "providerReferenceUserChanged", false);
+    __publicField(this, "errorEl");
+    __publicField(this, "fetchButton");
+    __publicField(this, "previewText");
+    __publicField(this, "renderedEl");
+    __publicField(this, "renderedView", true);
+    __publicField(this, "renderComponent", new import_obsidian6.Component());
+    __publicField(this, "markdown", "");
+    __publicField(this, "previewNavigation", {});
+    __publicField(this, "goToRow");
+    __publicField(this, "goToInput");
+    __publicField(this, "rangeActions");
+    __publicField(this, "backButton");
+    __publicField(this, "previousButton");
+    __publicField(this, "nextButton");
+    __publicField(this, "decreaseRangeButton");
+    __publicField(this, "increaseRangeButton");
+    __publicField(this, "copyButton");
+    __publicField(this, "insertButton");
+    __publicField(this, "target");
+    this.initialState = host.getState();
+    this.tab = this.initialState.tab;
+    this.quranOptions = { ...host.quranOptions() };
+    this.hadithOptions = { ...host.hadithOptions() };
+    this.target = {
+      setMarkdown: (markdown) => this.applyMarkdown(markdown),
+      setNavigation: (navigation) => this.applyNavigation(navigation)
+    };
+  }
+  getViewType() {
+    return ALL_IN_ONE_VIEW_TYPE;
+  }
+  getDisplayText() {
+    return "Quran & Hadith Fetcher";
+  }
+  getIcon() {
+    return "book-open";
+  }
+  async onOpen() {
+    this.renderComponent.load();
+    this.contentEl.empty();
+    this.contentEl.addClass("qhf-aio-view");
+    this.renderShell();
+    await this.loadCollections();
+  }
+  async onClose() {
+    this.collectionsAbort?.abort();
+    this.renderComponent.unload();
+    this.contentEl.empty();
+  }
+  renderShell() {
+    const controls = this.contentEl.createDiv({ cls: "qhf-aio-controls" });
+    const tabs = controls.createDiv({ cls: "qhf-tabs" });
+    const quranTab = tabs.createEl("button", { text: "Quran", cls: "qhf-tab" });
+    const hadithTab = tabs.createEl("button", { text: "Hadith", cls: "qhf-tab" });
+    setButtonIcon(quranTab, "book-open");
+    setButtonIcon(hadithTab, "library");
+    this.quranPane = controls.createDiv({ cls: "qhf-tab-pane" });
+    this.hadithPane = controls.createDiv({ cls: "qhf-tab-pane" });
+    this.renderQuranPane();
+    this.renderHadithPane();
+    this.errorEl = controls.createDiv({ cls: "qhf-input-error" });
+    const actions = controls.createDiv({ cls: "qhf-aio-fetch-actions" });
+    this.fetchButton = actions.createEl("button", { text: "Fetch", cls: "mod-cta" });
+    setButtonIcon(this.fetchButton, "download");
+    this.fetchButton.onclick = () => {
+      void this.fetchCurrent();
+    };
+    const syncTabs = () => {
+      quranTab.toggleClass("qhf-tab-active", this.tab === "quran");
+      hadithTab.toggleClass("qhf-tab-active", this.tab === "hadith");
+      this.quranPane?.toggleClass("qhf-tab-pane-hidden", this.tab !== "quran");
+      this.hadithPane?.toggleClass("qhf-tab-pane-hidden", this.tab !== "hadith");
+    };
+    quranTab.onclick = () => {
+      if (this.tab === "quran") return;
+      this.tab = "quran";
+      syncTabs();
+      this.clearPreview();
+      void this.persistState();
+    };
+    hadithTab.onclick = () => {
+      if (this.tab === "hadith") return;
+      this.tab = "hadith";
+      syncTabs();
+      this.clearPreview();
+      void this.persistState();
+    };
+    syncTabs();
+    const preview = this.contentEl.createDiv({ cls: "qhf-aio-preview" });
+    this.renderPreview(preview);
+  }
+  renderQuranPane() {
+    if (!this.quranPane) return;
+    const previousSurah = this.surahSelect?.value ?? String(this.initialState.surah);
+    const previousAyah = this.ayahInput?.value ?? this.initialState.ayah;
+    this.quranPane.empty();
+    const providerSetting = new import_obsidian6.Setting(this.quranPane).setName("Quran provider");
+    setSettingNameIcon(providerSetting, "cloud");
+    providerSetting.addDropdown((dropdown) => {
+      for (const provider of this.host.quranProviders()) dropdown.addOption(provider.id, provider.name);
+      dropdown.setValue(this.host.quranProviderId()).onChange((value) => {
+        void this.changeProvider("quran", value);
+      });
+    });
+    const surahSetting = new import_obsidian6.Setting(this.quranPane).setName("Surah");
+    setSettingNameIcon(surahSetting, "book-open");
+    surahSetting.addDropdown((dropdown) => {
+      this.surahSelect = dropdown.selectEl;
+      SURAH_NAMES.forEach((name, index) => {
+        dropdown.addOption(String(index + 1), `${String(index + 1).padStart(3, "0")} ${name}`);
+      });
+      dropdown.setValue(previousSurah);
+    });
+    const ayahSetting = new import_obsidian6.Setting(this.quranPane).setName("Ayah");
+    setSettingNameIcon(ayahSetting, "hash");
+    ayahSetting.addText((input) => {
+      this.ayahInput = input.inputEl;
+      input.setPlaceholder("e.g. 1 or 1-5").setValue(previousAyah);
+      this.ayahInput.inputMode = "text";
+    });
+    this.toggle(this.quranPane, "Arabic text", () => this.quranOptions.arabic, (value) => {
+      this.quranOptions.arabic = value;
+    }, () => this.saveQuranOptions());
+    this.toggle(this.quranPane, "English text", () => this.quranOptions.english, (value) => {
+      this.quranOptions.english = value;
+    }, () => this.saveQuranOptions());
+    this.toggle(this.quranPane, "Insert link", () => this.quranOptions.link, (value) => {
+      this.quranOptions.link = value;
+    }, () => this.saveQuranOptions());
+    if (this.host.quranFootnotesSupported()) this.toggle(this.quranPane, "Footnotes", () => this.quranOptions.quranFootnotes, (value) => {
+      this.quranOptions.quranFootnotes = value;
+    }, () => this.saveQuranOptions());
+    else this.quranOptions.quranFootnotes = false;
+    this.toggle(this.quranPane, "Tafsir", () => this.quranOptions.tafsir, (value) => {
+      this.quranOptions.tafsir = value;
+    }, () => this.saveQuranOptions());
+    const formattingSetting = new import_obsidian6.Setting(this.quranPane).setName("Ayah formatting");
+    setSettingNameIcon(formattingSetting, "text");
+    formattingSetting.addDropdown((dropdown) => dropdown.addOptions({
+      "line-by-line": "Line by line",
+      "merged": "Merge Ayahs",
+      "merged-mushaf": "Merge Ayahs (Mushaf-like)",
+      "alternate": "Alternate Arabic / English",
+      "numbered": "Line by line with numbering"
+    }).setValue(this.quranOptions.quranRangeMode).onChange((value) => {
+      this.quranOptions.quranRangeMode = value;
+      void this.saveQuranOptions();
+    }));
+  }
+  renderHadithPane() {
+    if (!this.hadithPane) return;
+    const previousBook = this.collectionSelect?.value || this.initialState.book;
+    const previousReference = this.referenceInput?.value || this.initialState.reference;
+    this.hadithPane.empty();
+    const hadithProviderSetting = new import_obsidian6.Setting(this.hadithPane).setName("Hadith provider");
+    setSettingNameIcon(hadithProviderSetting, "library");
+    hadithProviderSetting.addDropdown((dropdown) => {
+      for (const provider of this.host.hadithProviders()) dropdown.addOption(provider.id, provider.name);
+      dropdown.setValue(this.host.hadithProviderId()).onChange((value) => {
+        void this.changeProvider("hadith", value);
+      });
+    });
+    if (!this.collections.length) {
+      this.hadithPane.createDiv({
+        cls: "qhf-aio-empty",
+        text: this.collectionsLoaded ? "No Hadith books are available for the current provider." : "Loading Hadith books\u2026"
+      });
+      return;
+    }
+    const capabilities = this.host.hadithCapabilities(this.collections);
+    const bookSetting = new import_obsidian6.Setting(this.hadithPane).setName("Hadith book");
+    setSettingNameIcon(bookSetting, "book");
+    bookSetting.addDropdown((dropdown) => {
+      this.collectionSelect = dropdown.selectEl;
+      const sorted = [...this.collections].sort((a, b) => hadithCollectionOrder(a.id) - hadithCollectionOrder(b.id) || a.name.localeCompare(b.name));
+      for (const collection of sorted) dropdown.addOption(collection.id, formatHadithCollectionLabel(collection));
+      const initialBook = sorted.find((collection) => collection.id === previousBook)?.id ?? sorted[0]?.id;
+      if (initialBook) dropdown.setValue(initialBook);
+    });
+    const referenceSetting = new import_obsidian6.Setting(this.hadithPane).setName("Reference");
+    setSettingNameIcon(referenceSetting, "hash");
+    referenceSetting.addText((input) => {
+      this.referenceInput = input.inputEl;
+      input.setPlaceholder("e.g. 1, 5, 10-15").setValue(previousReference);
+      this.referenceInput.inputMode = "text";
+    });
+    if (capabilities.providerReference) {
+      this.providerReferenceUserChanged = false;
+      this.providerReferenceToggle = capabilities.providerReferenceDefault;
+      this.providerReferenceSetting = new import_obsidian6.Setting(this.hadithPane).setName("Use in-book reference").setDesc("Use the provider's internal Sahih Muslim numbering.");
+      this.providerReferenceSetting.addToggle((toggle) => {
+        this.providerReferenceToggleComponent = toggle;
+        toggle.setValue(this.providerReferenceToggle).onChange((value) => {
+          this.providerReferenceToggle = value;
+          this.providerReferenceUserChanged = true;
+        });
+      });
+      const select = this.collectionSelect;
+      if (select) select.onchange = () => this.syncProviderReferenceVisibility();
+      this.syncProviderReferenceVisibility();
+    }
+    this.toggle(this.hadithPane, "Arabic text", () => this.hadithOptions.arabic, (value) => {
+      this.hadithOptions.arabic = value;
+    }, () => this.saveHadithOptions());
+    this.toggle(this.hadithPane, "English text", () => this.hadithOptions.english, (value) => {
+      this.hadithOptions.english = value;
+    }, () => this.saveHadithOptions());
+    if (capabilities.grading) this.toggle(this.hadithPane, "Grading", () => this.hadithOptions.grading, (value) => {
+      this.hadithOptions.grading = value;
+    }, () => this.saveHadithOptions());
+    this.toggle(this.hadithPane, "Insert link", () => this.hadithOptions.link, (value) => {
+      this.hadithOptions.link = value;
+    }, () => this.saveHadithOptions());
+    if (capabilities.sanad) this.toggle(this.hadithPane, "Sanad", () => this.hadithOptions.hadithSeparateIsnad, (value) => {
+      this.hadithOptions.hadithSeparateIsnad = value;
+    }, () => this.saveHadithOptions());
+  }
+  syncProviderReferenceVisibility() {
+    const isMuslim = this.collectionSelect?.value.toLowerCase() === "muslim";
+    this.providerReferenceSetting?.settingEl.toggleClass("qhf-hidden", !isMuslim);
+    if (!isMuslim) {
+      this.providerReferenceToggle = false;
+      this.providerReferenceToggleComponent?.setValue(false);
+    } else if (!this.providerReferenceUserChanged) {
+      const capabilities = this.host.hadithCapabilities(this.collections);
+      this.providerReferenceToggle = capabilities.providerReferenceDefault;
+      this.providerReferenceToggleComponent?.setValue(this.providerReferenceToggle);
+    }
+  }
+  async changeProvider(kind, id) {
+    this.errorEl?.empty();
+    try {
+      if (kind === "quran") {
+        await this.host.setQuranProvider(id);
+        if (!this.host.quranFootnotesSupported()) this.quranOptions.quranFootnotes = false;
+        this.clearPreview();
+        this.renderQuranPane();
+      } else {
+        await this.host.setHadithProvider(id);
+        this.clearPreview();
+        await this.loadCollections();
+      }
+    } catch (error) {
+      this.errorEl?.setText(error instanceof Error ? error.message : "Could not change the provider.");
+    }
+  }
+  toggle(parent, name, get, set, persist) {
+    new import_obsidian6.Setting(parent).setName(name).addToggle((toggle) => toggle.setValue(get()).onChange((value) => {
+      set(value);
+      persist();
+    }));
+  }
+  renderPreview(parent) {
+    const header = parent.createDiv({ cls: "qhf-aio-preview-header" });
+    header.createEl("strong", { text: "Preview" });
+    const renderedLabel = header.createEl("label", { cls: "qhf-aio-rendered-toggle" });
+    const renderedCheckbox = renderedLabel.createEl("input", { type: "checkbox" });
+    renderedCheckbox.checked = this.renderedView;
+    renderedCheckbox.onchange = () => {
+      void this.setRenderedView(renderedCheckbox.checked);
+    };
+    const renderedIcon = renderedLabel.createSpan({ cls: "qhf-inline-icon" });
+    (0, import_obsidian6.setIcon)(renderedIcon, "eye");
+    renderedLabel.createSpan({ text: "Rendered view" });
+    this.previewText = parent.createEl("textarea", { cls: "qhf-preview qhf-preview-scroll" });
+    this.previewText.value = this.markdown;
+    this.previewText.placeholder = "Fetch a reference to see the preview.";
+    this.previewText.readOnly = false;
+    this.previewText.rows = 24;
+    this.previewText.spellcheck = false;
+    this.renderedEl = parent.createDiv({ cls: "qhf-preview-rendered markdown-rendered qhf-preview-scroll qhf-hidden" });
+    const controlsRow = parent.createDiv({ cls: "qhf-preview-controls" });
+    this.goToRow = controlsRow.createDiv({ cls: "qhf-preview-goto" });
+    this.goToRow.createSpan({ text: "Go to:" });
+    this.goToInput = this.goToRow.createEl("input", { type: "text", cls: "qhf-preview-goto-input" });
+    this.goToInput.placeholder = "e.g. 2:255";
+    const go = this.goToRow.createEl("button", { text: "Go" });
+    setButtonIcon(go, "arrow-right");
+    const submitGo = () => {
+      const value = this.goToInput?.value.trim();
+      if (value) this.previewNavigation.onGoTo?.(value);
+    };
+    go.onclick = submitGo;
+    this.goToInput.addEventListener("keydown", (event) => {
+      if (event.key === "Enter") {
+        event.preventDefault();
+        submitGo();
+      }
+    });
+    this.rangeActions = controlsRow.createDiv({ cls: "qhf-preview-range-actions" });
+    this.decreaseRangeButton = this.rangeActions.createEl("button", { cls: "qhf-preview-range-button" });
+    (0, import_obsidian6.setIcon)(this.decreaseRangeButton, "minus");
+    this.decreaseRangeButton.createSpan({ text: "Decrease Range" });
+    this.decreaseRangeButton.onclick = () => this.previewNavigation.onDecreaseRange?.();
+    this.increaseRangeButton = this.rangeActions.createEl("button", { cls: "qhf-preview-range-button" });
+    (0, import_obsidian6.setIcon)(this.increaseRangeButton, "plus");
+    this.increaseRangeButton.createSpan({ text: "Increase Range" });
+    this.increaseRangeButton.onclick = () => this.previewNavigation.onIncreaseRange?.();
+    const row = parent.createDiv({ cls: "qhf-modal-actions qhf-aio-preview-actions" });
+    const nav = row.createDiv({ cls: "qhf-preview-nav" });
+    this.previousButton = nav.createEl("button", { cls: "qhf-preview-nav-button" });
+    (0, import_obsidian6.setIcon)(this.previousButton, "chevron-left");
+    this.previousButton.createSpan({ text: "Previous" });
+    this.previousButton.onclick = () => this.previewNavigation.onPrevious?.();
+    this.nextButton = nav.createEl("button", { cls: "qhf-preview-nav-button" });
+    (0, import_obsidian6.setIcon)(this.nextButton, "chevron-right");
+    this.nextButton.createSpan({ text: "Next" });
+    this.nextButton.onclick = () => this.previewNavigation.onNext?.();
+    this.backButton = row.createEl("button", { text: "Back" });
+    setButtonIcon(this.backButton, "arrow-left");
+    this.backButton.onclick = () => this.previewNavigation.onBack?.();
+    this.copyButton = row.createEl("button", { text: "Copy" });
+    setButtonIcon(this.copyButton, "copy");
+    this.copyButton.onclick = () => {
+      void this.copyMarkdown();
+    };
+    this.insertButton = row.createEl("button", { text: "Insert", cls: "mod-cta" });
+    setButtonIcon(this.insertButton, "check");
+    this.insertButton.onclick = () => {
+      if (this.markdown) this.host.insertMarkdown(this.markdown);
+    };
+    this.syncNavigation();
+    this.updatePreviewActions();
+    if (this.renderedView) void this.setRenderedView(true);
+  }
+  applyMarkdown(markdown) {
+    this.markdown = markdown;
+    if (this.previewText) {
+      this.previewText.value = markdown;
+      this.previewText.scrollTop = 0;
+    }
+    if (this.renderedView) void this.renderRendered();
+    this.updatePreviewActions();
+  }
+  applyNavigation(navigation) {
+    this.previewNavigation = navigation;
+    this.syncNavigation();
+  }
+  syncNavigation() {
+    this.backButton?.toggleClass("qhf-hidden", !this.previewNavigation.onBack);
+    this.previousButton?.toggleClass("qhf-hidden", !this.previewNavigation.onPrevious);
+    this.nextButton?.toggleClass("qhf-hidden", !this.previewNavigation.onNext);
+    this.rangeActions?.toggleClass("qhf-hidden", !this.previewNavigation.onDecreaseRange && !this.previewNavigation.onIncreaseRange);
+    this.decreaseRangeButton?.toggleClass("qhf-hidden", !this.previewNavigation.onDecreaseRange);
+    this.increaseRangeButton?.toggleClass("qhf-hidden", !this.previewNavigation.onIncreaseRange);
+    this.goToRow?.toggleClass("qhf-hidden", !this.previewNavigation.onGoTo);
+  }
+  updatePreviewActions() {
+    const enabled = this.markdown.length > 0;
+    if (this.insertButton) this.insertButton.disabled = !enabled;
+    if (this.copyButton) this.copyButton.disabled = !enabled;
+  }
+  clearPreview() {
+    this.markdown = "";
+    if (this.previewText) this.previewText.value = "";
+    this.renderedEl?.empty();
+    this.previewNavigation = {};
+    this.syncNavigation();
+    this.updatePreviewActions();
+    if (this.tab === "quran") this.ayahInput?.focus();
+    else this.referenceInput?.focus();
+  }
+  async setRenderedView(value) {
+    this.renderedView = value;
+    this.previewText?.toggleClass("qhf-hidden", value);
+    this.renderedEl?.toggleClass("qhf-hidden", !value);
+    if (value) await this.renderRendered();
+  }
+  async renderRendered() {
+    if (!this.renderedEl) return;
+    this.renderedEl.empty();
+    await import_obsidian6.MarkdownRenderer.render(this.app, this.markdown, this.renderedEl, "", this.renderComponent);
+  }
+  async copyMarkdown() {
+    try {
+      if (!navigator.clipboard?.writeText) throw new Error("Clipboard copy is unavailable.");
+      await navigator.clipboard.writeText(this.markdown);
+      new import_obsidian6.Notice("Copied to clipboard.");
+    } catch {
+      new import_obsidian6.Notice("Could not copy to clipboard.");
+    }
+  }
+  async fetchCurrent() {
+    if (!this.errorEl) return;
+    this.errorEl.empty();
+    if (this.tab === "quran") {
+      if (!this.surahSelect || !this.ayahInput) return;
+      const reference = parseQuranReference(`${this.surahSelect.value}:${normalizeRange(this.ayahInput.value)}`);
+      if (!reference) {
+        this.errorEl.setText("Enter a valid Ayah number or range.");
+        return;
+      }
+      this.setBusy(true);
+      try {
+        await this.persistState();
+        await this.host.fetchQuran(reference, { ...this.quranOptions }, this.target, () => this.clearPreview());
+      } finally {
+        this.setBusy(false);
+      }
+      return;
+    }
+    if (!this.collectionSelect || !this.referenceInput) return;
+    const collection = this.collections.find((item) => item.id === this.collectionSelect?.value);
+    if (!collection) {
+      this.errorEl.setText("Select a Hadith book.");
+      return;
+    }
+    const normalized = normalizeRange(this.referenceInput.value).toLowerCase();
+    const references = parseHadithReferences(`${collection.id}:${normalized}`)?.map((reference) => this.providerReferenceToggle ? { ...reference, referenceSystem: "provider" } : reference);
+    if (!references) {
+      this.errorEl.setText("Enter a valid Hadith reference or range.");
+      return;
+    }
+    this.setBusy(true);
+    try {
+      await this.persistState();
+      await this.host.fetchHadith(collection, references, this.collections, { ...this.hadithOptions }, this.target, () => this.clearPreview());
+    } finally {
+      this.setBusy(false);
+    }
+  }
+  setBusy(busy) {
+    if (!this.fetchButton) return;
+    this.fetchButton.disabled = busy;
+    setButtonIcon(this.fetchButton, busy ? "loader-circle" : "download", busy ? "Fetching\u2026" : "Fetch");
+    if (busy) this.fetchButton.querySelector("svg")?.addClass("qhf-loading-icon");
+  }
+  currentState() {
+    return {
+      tab: this.tab,
+      surah: Number(this.surahSelect?.value ?? this.initialState.surah),
+      ayah: this.ayahInput?.value ?? this.initialState.ayah,
+      book: this.collectionSelect?.value ?? this.initialState.book,
+      reference: this.referenceInput?.value ?? this.initialState.reference
+    };
+  }
+  async persistState() {
+    await this.host.saveState(this.currentState());
+  }
+  saveQuranOptions() {
+    void this.host.saveQuranOptions({ ...this.quranOptions });
+  }
+  saveHadithOptions() {
+    void this.host.saveHadithOptions({ ...this.hadithOptions });
+  }
+  async loadCollections() {
+    this.collectionsAbort?.abort();
+    const controller = new AbortController();
+    this.collectionsAbort = controller;
+    try {
+      const collections = await this.host.listCollections(controller.signal);
+      if (controller.signal.aborted) return;
+      this.collections = collections;
+      this.collectionsLoaded = true;
+      this.renderHadithPane();
+    } catch (error) {
+      if (controller.signal.aborted) return;
+      this.collectionsLoaded = true;
+      this.collections = [];
+      this.renderHadithPane();
+      this.errorEl?.setText(error instanceof Error ? error.message : "Could not load Hadith books.");
+    }
+  }
+};
+function normalizeRange(value) {
+  return value.replace(/\s*[-–—]\s*/u, "-").trim();
+}
+
 // src/obsidian/settings-tab.ts
-var import_obsidian5 = require("obsidian");
-var QURAN_PROVIDERS = { "alquran-cloud": "Al Quran Cloud", "quran-unlocked": "Quran Unlocked", "quran-api": "Quran API", "quran-project": "Quran Project API" };
-var HADITH_PROVIDERS = { "hadith-api": "hadith-api", "hadith-unlocked": "Hadith Unlocked", "hadith-json": "Hadith JSON" };
-var FetcherSettingTab = class extends import_obsidian5.PluginSettingTab {
+var import_obsidian7 = require("obsidian");
+var QURAN_PROVIDERS = { "alquran-cloud": "Al Quran Cloud", "quran-unlocked": "Quran Unlocked", "quran-api": "Quran API", "quran-project": "Quran Project API", "ummahapi": "UmmahAPI", "quranpedia": "Quranpedia", "quranenc": "QuranEnc" };
+var HADITH_PROVIDERS = { "hadith-api": "hadith-api", "hadith-unlocked": "Hadith Unlocked", "hadith-json": "HadithJSON (not recommended)", "hadith-datasets": "Hadith Datasets (Hugging Face)", "hadith-pages": "Hadith API (pages.dev)" };
+var SETTINGS_TABS = [
+  { id: "providers", label: "Providers", icon: "cloud" },
+  { id: "formatting", label: "Formatting", icon: "sliders-horizontal" },
+  { id: "text", label: "Text Conversions", icon: "languages" },
+  { id: "general", label: "General", icon: "settings" }
+];
+function createSettingLink(url, label = url) {
+  return createEl("a", { text: label, href: url, cls: "qhf-setting-link", attr: { target: "_blank", rel: "noopener noreferrer" } });
+}
+function linkifySettingText(text3) {
+  const fragment = createFragment();
+  const pattern = /\[([^\]]+)\]\((https?:\/\/[^)\s]+)\)|(https?:\/\/[^\s<]+)/gu;
+  let cursor = 0;
+  for (const match of text3.matchAll(pattern)) {
+    const index = match.index ?? 0;
+    fragment.append(text3.slice(cursor, index));
+    const markdownLabel = match[1];
+    const markdownUrl = match[2];
+    if (markdownUrl) {
+      fragment.append(createSettingLink(markdownUrl, markdownLabel));
+    } else {
+      const raw = match[3] ?? "";
+      const trailing = raw.match(/[.,;:!?]+$/u)?.[0] ?? "";
+      const url = trailing ? raw.slice(0, -trailing.length) : raw;
+      if (url) fragment.append(createSettingLink(url));
+      if (trailing) fragment.append(trailing);
+    }
+    cursor = index + match[0].length;
+  }
+  fragment.append(text3.slice(cursor));
+  return fragment;
+}
+function linkifySettingDescriptions(root) {
+  for (const description of Array.from(root.querySelectorAll(".setting-item-description, .qhf-settings-section-description"))) {
+    for (const link of Array.from(description.querySelectorAll("a"))) {
+      link.classList.add("qhf-setting-link");
+      link.target = "_blank";
+      link.rel = "noopener noreferrer";
+    }
+    const walker = activeDocument.createTreeWalker(description, NodeFilter.SHOW_TEXT);
+    const nodes = [];
+    while (walker.nextNode()) {
+      const node = walker.currentNode;
+      if (node.parentElement?.closest("a")) continue;
+      const value = node.nodeValue ?? "";
+      if (value.includes("http://") || value.includes("https://")) nodes.push(node);
+    }
+    for (const node of nodes) node.replaceWith(linkifySettingText(node.nodeValue ?? ""));
+  }
+}
+function setDescriptionWithLink(setting, text3, linkText, url, suffix = "") {
+  const fragment = createFragment();
+  fragment.append(text3, createSettingLink(url, linkText), suffix);
+  setting.setDesc(fragment);
+}
+var FetcherSettingTab = class extends import_obsidian7.PluginSettingTab {
   constructor(app, plugin, healthChecks) {
     super(app, plugin);
     this.plugin = plugin;
     this.healthChecks = healthChecks;
     __publicField(this, "displayToken", 0);
+    __publicField(this, "activeTab", "providers");
     __publicField(this, "pendingScrollPosition");
     __publicField(this, "translationCache", /* @__PURE__ */ new Map());
   }
@@ -4165,13 +6475,13 @@ var FetcherSettingTab = class extends import_obsidian5.PluginSettingTab {
     const token = ++this.displayToken;
     const { containerEl } = this;
     containerEl.empty();
-    new import_obsidian5.Setting(containerEl).setName("Quran & Hadith Fetcher").setHeading();
-    this.renderSectionHeading(containerEl, "Provider Settings for Quran & Hadith", "");
-    this.renderProvidersSection(containerEl, token);
-    this.renderSectionHeading(containerEl, "Auto-Formatting Settings", "Control exactly how fetched Quran and Hadith content is displayed and inserted, including links, numbering, callouts, and punctuation handling.");
-    this.renderFormattingSection(containerEl);
-    this.renderSectionHeading(containerEl, "Text Conversion Settings", "Optionally standardize common Islamic text variants after fetching, including salutations, Sahaba honorifics, transliteration, and your custom replacement rules.");
-    this.renderTextConversionSection(containerEl);
+    containerEl.addClass("qhf-settings-root");
+    const title = new import_obsidian7.Setting(containerEl).setName("Quran & Hadith Fetcher").setHeading();
+    setSettingNameIcon(title, "book-open");
+    this.renderSettingsTabs(containerEl);
+    const content = containerEl.createDiv({ cls: "qhf-settings-tab-content", attr: { role: "tabpanel" } });
+    this.renderActiveTab(content, token);
+    linkifySettingDescriptions(containerEl);
     const pending = this.pendingScrollPosition;
     if (pending) {
       const restore = () => {
@@ -4189,38 +6499,93 @@ var FetcherSettingTab = class extends import_obsidian5.PluginSettingTab {
       }, 500);
     }
   }
-  renderSectionHeading(containerEl, text2, description) {
+  renderSettingsTabs(containerEl) {
+    const tabs = containerEl.createDiv({ cls: "qhf-settings-tabs", attr: { role: "tablist", "aria-label": "Settings sections" } });
+    for (const tab of SETTINGS_TABS) {
+      const active = tab.id === this.activeTab;
+      const button = tabs.createEl("button", {
+        text: tab.label,
+        cls: "qhf-settings-tab",
+        attr: { type: "button", role: "tab", "aria-selected": String(active), tabindex: active ? "0" : "-1" }
+      });
+      button.toggleClass("qhf-settings-tab-active", active);
+      setButtonIcon(button, tab.icon);
+      button.onclick = () => this.switchSettingsTab(tab.id);
+    }
+  }
+  renderActiveTab(containerEl, token) {
+    switch (this.activeTab) {
+      case "providers":
+        this.renderSectionHeading(containerEl, "Provider Settings for Quran & Hadith", "Choose Quran, Hadith, and Tafsir sources, translations, and link destinations.", "cloud");
+        this.renderProviderSettings(containerEl, token);
+        break;
+      case "formatting":
+        this.renderSectionHeading(containerEl, "Auto-Formatting Settings", "Control exactly how fetched Quran and Hadith content is displayed and inserted, including links, numbering, callouts, and punctuation handling.", "sliders-horizontal");
+        this.renderFormattingSection(containerEl);
+        break;
+      case "text":
+        this.renderSectionHeading(containerEl, "Text Conversion Settings", "Optionally standardize common Islamic text variants after fetching, including salutations, Sahaba honorifics, transliteration, and your custom replacement rules.", "languages");
+        this.renderTextConversionSection(containerEl);
+        break;
+      case "general":
+        this.renderSectionHeading(containerEl, "General Settings", "Cache, fetch limits, offline databases, provider health, and command visibility.", "settings");
+        this.renderGeneralSettings(containerEl);
+        break;
+    }
+  }
+  switchSettingsTab(tab) {
+    if (tab === this.activeTab) return;
+    this.activeTab = tab;
+    this.pendingScrollPosition = void 0;
+    this.renderAll();
+    const host = this.getSettingsScrollHost();
+    const resetScroll = () => {
+      host.scrollTop = 0;
+      host.scrollLeft = 0;
+    };
+    window.requestAnimationFrame(() => {
+      resetScroll();
+      window.requestAnimationFrame(resetScroll);
+    });
+  }
+  renderSectionHeading(containerEl, text3, description, icon) {
     const heading = containerEl.createDiv({ cls: "qhf-settings-section-heading" });
-    new import_obsidian5.Setting(heading).setName(text2).setHeading();
+    const setting = new import_obsidian7.Setting(heading).setName(text3).setHeading();
+    setSettingNameIcon(setting, icon);
     if (description) heading.createDiv({ text: description, cls: "qhf-settings-section-description" });
   }
-  renderProvidersSection(containerEl, token) {
-    new import_obsidian5.Setting(containerEl).setName("Quran content provider").setDesc("Choose the online project used to retrieve Quran Arabic text and translations. The provider project URL is shown for reference. URL: " + (this.plugin.getQuranProviderSummaries().find((p) => p.id === this.plugin.pluginSettings.quranProvider)?.url ?? "Unknown")).addDropdown((d) => d.addOptions(QURAN_PROVIDERS).setValue(this.plugin.pluginSettings.quranProvider).onChange(async (v) => {
-      this.plugin.pluginSettings.quranProvider = v;
-      if (v === "alquran-cloud") {
-        this.plugin.pluginSettings.quranLanguage = "en";
-        this.plugin.pluginSettings.quranTranslation = "en.hilali";
-      } else if (v === "quran-unlocked") {
-        this.plugin.pluginSettings.quranLanguage = "en";
-        this.plugin.pluginSettings.quranTranslation = "hilali-khan";
-      } else if (v === "quran-api") {
-        this.plugin.pluginSettings.quranLanguage = "en";
-        this.plugin.pluginSettings.quranTranslation = "eng-muhammadtaqiudd";
-      } else if (v === "quran-project") {
-        this.plugin.pluginSettings.quranLanguage = "en";
-        this.plugin.pluginSettings.quranTranslation = "en";
-      }
-      await this.plugin.saveSettings();
-      this.renderAll();
+  renderProviderSettings(containerEl, token) {
+    new import_obsidian7.Setting(containerEl).setName("Quran content provider").setDesc("Choose the online project used to retrieve Quran Arabic text and translations. The provider project URL is shown for reference. URL: " + (this.plugin.getQuranProviderSummaries().find((p) => p.id === this.plugin.pluginSettings.quranProvider)?.url ?? "Unknown")).addDropdown((d) => d.addOptions(QURAN_PROVIDERS).setValue(this.plugin.pluginSettings.quranProvider).onChange(async (v) => {
+      await this.plugin.setQuranProvider(v);
+      this.refreshAfterSettingsChange();
     }));
     void this.renderQuranTranslationSelectors(containerEl, this.plugin.pluginSettings.quranProvider, token);
-    new import_obsidian5.Setting(containerEl).setName("Quran link website").addDropdown((d) => d.addOptions({ ...QURAN_WEBSITES, custom: "Custom" }).setValue(this.plugin.pluginSettings.quranWebsite).onChange(async (v) => {
+    const tafsirProviders = this.plugin.getTafsirProviderSummaries();
+    new import_obsidian7.Setting(containerEl).setName("Tafsir provider").setDesc("Choose the source used for Tafsir explanations.").addDropdown((d) => {
+      for (const provider of tafsirProviders) d.addOption(provider.id, provider.name);
+      d.setValue(this.plugin.pluginSettings.tafsirProvider).onChange(async (value) => {
+        this.plugin.pluginSettings.tafsirProvider = value;
+        try {
+          const tafsirs = await this.plugin.listTafsirs(value);
+          const preferred = preferredTafsirDefinition(tafsirs);
+          this.plugin.pluginSettings.tafsirId = preferred?.id ?? "";
+          this.plugin.pluginSettings.tafsirLanguage = preferred?.language ?? "en";
+        } catch {
+          this.plugin.pluginSettings.tafsirId = "";
+          this.plugin.pluginSettings.tafsirLanguage = "en";
+        }
+        await this.plugin.saveSettings();
+        this.refreshAfterSettingsChange();
+      });
+    });
+    void this.renderTafsirSelectors(containerEl, this.plugin.pluginSettings.tafsirProvider, token);
+    new import_obsidian7.Setting(containerEl).setName("Quran link website").setDesc("Choose the website used in the generated Quran link. In custom templates, $surah inserts the Surah number, $ayah inserts the first Ayah, and $ayahlast inserts the last Ayah of a range.").addDropdown((d) => d.addOptions({ ...QURAN_WEBSITES, custom: "Custom" }).setValue(this.plugin.pluginSettings.quranWebsite).onChange(async (v) => {
       this.plugin.pluginSettings.quranWebsite = v;
       await this.plugin.saveSettings();
-      this.renderAll();
+      this.refreshAfterSettingsChange();
     }));
     if (this.plugin.pluginSettings.quranWebsite === "custom") {
-      new import_obsidian5.Setting(containerEl).setName("Custom Quran link template").setDesc("Use $surah, $ayah, and $ayahlast in the URL template.").addTextArea((t) => {
+      new import_obsidian7.Setting(containerEl).setName("Custom Quran link template").setDesc("Use $surah, $ayah, and $ayahlast in the URL template.").addTextArea((t) => {
         t.setValue(this.plugin.pluginSettings.customQuranUrl);
         t.inputEl.rows = 4;
         t.inputEl.addClass("qhf-url-template");
@@ -4232,75 +6597,80 @@ var FetcherSettingTab = class extends import_obsidian5.PluginSettingTab {
         });
       });
     }
-    new import_obsidian5.Setting(containerEl).setName("Hadith content provider").setDesc("Choose the online project used to retrieve Hadith text, translations, and grading where supported. The provider project URL is shown for reference. URL: " + (this.plugin.getHadithProviderSummaries().find((p) => p.id === this.plugin.pluginSettings.hadithProvider)?.url ?? "Unknown")).addDropdown((d) => d.addOptions(HADITH_PROVIDERS).setValue(this.plugin.pluginSettings.hadithProvider).onChange(async (v) => {
-      this.plugin.pluginSettings.hadithProvider = v;
-      if (v === "hadith-api") {
-        this.plugin.pluginSettings.hadithLanguage = "en";
-        this.plugin.pluginSettings.hadithTranslation = "eng";
-      } else if (v === "hadith-unlocked") {
-        this.plugin.pluginSettings.hadithLanguage = "en";
-        this.plugin.pluginSettings.hadithTranslation = "en";
-      } else if (v === "hadith-json") {
-        this.plugin.pluginSettings.hadithLanguage = "en";
-        this.plugin.pluginSettings.hadithTranslation = "en";
-      }
-      await this.plugin.saveSettings();
-      this.renderAll();
+    new import_obsidian7.Setting(containerEl).setName("Hadith content provider").setDesc("Choose the online project used to retrieve Hadith text, translations, and grading where supported. The provider project URL is shown for reference. URL: " + (this.plugin.getHadithProviderSummaries().find((p) => p.id === this.plugin.pluginSettings.hadithProvider)?.url ?? "Unknown")).addDropdown((d) => d.addOptions(HADITH_PROVIDERS).setValue(this.plugin.pluginSettings.hadithProvider).onChange(async (v) => {
+      await this.plugin.setHadithProvider(v);
+      this.refreshAfterSettingsChange();
     }));
     void this.renderHadithTranslationSelector(containerEl, this.plugin.pluginSettings.hadithProvider, token);
-    new import_obsidian5.Setting(containerEl).setName("Hadith link website").setDesc("Keep the original source URL, or use Sunnah.com / Hadith Hub for hadith-api and Hadith JSON. Verify that generated destination links open the intended Hadith. Hadith Unlocked keeps its native links.").addDropdown((dropdown) => dropdown.addOptions({ provider: "Original provider URL", sunnah: "Sunnah.com", hadithhub: "Hadith Hub" }).setValue(this.plugin.pluginSettings.hadithLinkDestination).onChange(async (value) => {
+    new import_obsidian7.Setting(containerEl).setName("Hadith link website").setDesc("Keep the original source URL, or use Sunnah.com / Hadith Hub for hadith-api and Hadith JSON. Verify that generated destination links open the intended Hadith. Hadith Unlocked keeps its native links.").addDropdown((dropdown) => dropdown.addOptions({ provider: "Original provider URL", sunnah: "Sunnah.com", hadithhub: "Hadith Hub" }).setValue(this.plugin.pluginSettings.hadithLinkDestination).onChange(async (value) => {
       this.plugin.pluginSettings.hadithLinkDestination = value;
       await this.plugin.saveSettings();
     }));
-    new import_obsidian5.Setting(containerEl).setName("Cache fetched content").setDesc("Reuse previously fetched content before making a network request.").addToggle((t) => t.setValue(this.plugin.pluginSettings.cacheEnabled).onChange(async (v) => {
+  }
+  renderGeneralSettings(containerEl) {
+    new import_obsidian7.Setting(containerEl).setName("Cache fetched content").setDesc("Reuse previously fetched content before making a network request.").addToggle((t) => t.setValue(this.plugin.pluginSettings.cacheEnabled).onChange(async (v) => {
       this.plugin.pluginSettings.cacheEnabled = v;
       await this.plugin.saveSettings();
     }));
     this.renderFetchLimitSetting(containerEl, "Maximum Quran ayahs per fetch", "Maximum ayahs requested by one Fetch Quran operation.", "quranFetchLimit");
     this.renderFetchLimitSetting(containerEl, "Maximum Hadith per fetch", "Maximum Hadith requested by one Fetch Hadith operation.", "hadithFetchLimit");
-    new import_obsidian5.Setting(containerEl).setName("Offline databases").setDesc("Install Quran or Hadith datasets for offline fetching.").addButton((b) => b.setButtonText("Manage").onClick(async () => {
-      b.setDisabled(true);
-      try {
-        const [definitions, installed] = await Promise.all([this.plugin.listOfflineDatabases(), this.plugin.listInstalledOfflineDatabases()]);
-        const providers = [
-          ...this.plugin.getQuranProviderSummaries(),
-          ...this.plugin.getHadithProviderSummaries()
-        ];
-        new OfflineDatabaseModal(
-          this.app,
-          definitions,
-          installed,
-          providers,
-          async (definition, signal, progress) => this.plugin.installOfflineDatabase(definition, signal, progress),
-          async (databaseId) => this.plugin.removeOfflineDatabase(databaseId)
-        ).open();
-      } catch (error) {
-        new import_obsidian5.Notice(error instanceof Error ? error.message : "Could not load offline databases.");
-      } finally {
-        b.setDisabled(false);
-      }
-    }));
-    new import_obsidian5.Setting(containerEl).setName("Check provider health").setDesc("Test whether the configured providers are reachable.").addButton((b) => b.setButtonText("Check now").onClick(async () => {
-      b.setDisabled(true);
-      new import_obsidian5.Notice("Checking provider health\u2026");
-      try {
-        for (const result of await this.healthChecks()) {
-          new import_obsidian5.Notice(result.ok ? `SUCCESS: ${result.providerId} is reachable!` : `ERROR: ${result.message ?? `HTTP Code ${result.status ?? "unknown"}`}`);
+    this.renderFetchLimitSetting(containerEl, "Maximum Tafsir ayahs per fetch", "Maximum ayahs requested for one Tafsir fetch.", "tafsirFetchLimit");
+    new import_obsidian7.Setting(containerEl).setName("Offline databases").setDesc("Download Databases for offline-only use.").addButton((b) => {
+      b.setButtonText("Manage");
+      setButtonIcon(b.buttonEl, "database");
+      b.onClick(async () => {
+        b.setDisabled(true);
+        try {
+          const [definitions, installed] = await Promise.all([this.plugin.listOfflineDatabases(), this.plugin.listInstalledOfflineDatabases()]);
+          const providers = [
+            ...this.plugin.getQuranProviderSummaries(),
+            ...this.plugin.getHadithProviderSummaries(),
+            ...this.plugin.getTafsirProviderSummaries()
+          ];
+          new OfflineDatabaseModal(
+            this.app,
+            definitions,
+            installed,
+            providers,
+            async (definition, signal, progress) => this.plugin.installOfflineDatabase(definition, signal, progress),
+            async (databaseId) => this.plugin.removeOfflineDatabase(databaseId)
+          ).open();
+        } catch (error) {
+          new import_obsidian7.Notice(error instanceof Error ? error.message : "Could not load offline databases.");
+        } finally {
+          b.setDisabled(false);
         }
-      } finally {
-        b.setDisabled(false);
-      }
-    }));
-    new import_obsidian5.Setting(containerEl).setName("Command palette commands").setDesc("Choose which plugin commands appear in Obsidian\u2019s command palette.").addButton((b) => b.setButtonText("Configure").onClick(() => {
-      const items = COMMAND_DEFINITIONS.map((command) => ({ id: command.id, name: command.name, enabled: this.plugin.pluginSettings.commandVisibility[command.id] !== false }));
-      new CommandVisibilityModal(this.app, items, async (enabled) => {
-        this.plugin.pluginSettings.commandVisibility = { ...this.plugin.pluginSettings.commandVisibility, ...enabled };
-        await this.plugin.saveSettings();
-      }).open();
-    }));
+      });
+    });
+    new import_obsidian7.Setting(containerEl).setName("Check provider health").setDesc("Test whether the configured providers are reachable.").addButton((b) => {
+      b.setButtonText("Check now");
+      setButtonIcon(b.buttonEl, "activity");
+      b.onClick(async () => {
+        b.setDisabled(true);
+        new import_obsidian7.Notice("Checking provider health\u2026");
+        try {
+          for (const result of await this.healthChecks()) {
+            new import_obsidian7.Notice(result.ok ? `SUCCESS: ${result.providerId} is reachable!` : `ERROR: ${result.message ?? `HTTP Code ${result.status ?? "unknown"}`}`);
+          }
+        } finally {
+          b.setDisabled(false);
+        }
+      });
+    });
+    new import_obsidian7.Setting(containerEl).setName("Command palette commands").setDesc("Choose which plugin commands appear in Obsidian\u2019s command palette.").addButton((b) => {
+      b.setButtonText("Configure");
+      setButtonIcon(b.buttonEl, "command");
+      b.onClick(() => {
+        const items = COMMAND_DEFINITIONS.map((command) => ({ id: command.id, name: command.name, enabled: this.plugin.pluginSettings.commandVisibility[command.id] !== false }));
+        new CommandVisibilityModal(this.app, items, async (enabled) => {
+          this.plugin.pluginSettings.commandVisibility = { ...this.plugin.pluginSettings.commandVisibility, ...enabled };
+          await this.plugin.saveSettings();
+        }).open();
+      });
+    });
   }
   renderFetchLimitSetting(containerEl, name, description, key) {
-    new import_obsidian5.Setting(containerEl).setName(name).setDesc(description).addText((t) => {
+    new import_obsidian7.Setting(containerEl).setName(name).setDesc(description).addText((t) => {
       t.setValue(String(this.plugin.pluginSettings[key]));
       t.inputEl.type = "number";
       t.inputEl.min = "1";
@@ -4323,8 +6693,8 @@ var FetcherSettingTab = class extends import_obsidian5.PluginSettingTab {
    * could overwrite controls after the user has already selected another provider.
    */
   async renderQuranTranslationSelectors(containerEl, providerId, token) {
-    const languageSetting = new import_obsidian5.Setting(containerEl).setName("Quran translation language");
-    const translationSetting = new import_obsidian5.Setting(containerEl).setName("Quran translation").setDesc("Choose the specific translation inserted alongside Arabic Quran text. Available translations depend on the selected provider and language. Recommended: Hilali-Khan for English.");
+    const languageSetting = new import_obsidian7.Setting(containerEl).setName("Quran translation language");
+    const translationSetting = new import_obsidian7.Setting(containerEl).setName("Quran translation").setDesc("Choose the specific translation inserted alongside Arabic Quran text. Available translations depend on the selected provider and language. Recommended: Hilali-Khan for English.");
     let languageSelect;
     let translationSelect;
     languageSetting.addDropdown((d) => {
@@ -4348,13 +6718,19 @@ var FetcherSettingTab = class extends import_obsidian5.PluginSettingTab {
       const renderTranslations = (lang, preferred) => {
         let matches = translations.filter((t) => t.language.toLowerCase() === lang.toLowerCase());
         if (lang.toLowerCase() === "ur") matches = [...matches].sort((a, b) => {
-          const aJun = /junagar/iu.test(`${a.id} ${a.name} ${a.author ?? ""}`);
-          const bJun = /junagar/iu.test(`${b.id} ${b.name} ${b.author ?? ""}`);
+          const aJun = /junag[aei]r|جوناگڑھی/iu.test(`${a.id} ${a.name} ${a.author ?? ""}`);
+          const bJun = /junag[aei]r|جوناگڑھی/iu.test(`${b.id} ${b.name} ${b.author ?? ""}`);
           if (aJun !== bJun) return aJun ? -1 : 1;
           return (a.author ?? a.name).localeCompare(b.author ?? b.name);
         });
-        translationSelect.replaceChildren(...matches.map((t) => new Option(formatScholarName(t.author ?? t.name), t.id)));
-        const chosen = matches.find((t) => t.id === preferred) ?? (lang.toLowerCase() === "ur" ? matches.find((t) => /junagar/iu.test(`${t.id} ${t.name} ${t.author ?? ""}`)) : void 0) ?? (lang.toLowerCase() === "en" ? matches.find((t) => t.id === "hilali-khan" || t.id === "en.hilali") : void 0) ?? matches[0];
+        translationSelect.replaceChildren(...matches.map((t) => {
+          const languageLabel = languageName(t.language);
+          const author = t.author?.trim();
+          const name = t.name?.trim();
+          const label = author && author.toLocaleLowerCase("en-US") !== languageLabel.toLocaleLowerCase("en-US") ? author : name && name.toLocaleLowerCase("en-US") !== languageLabel.toLocaleLowerCase("en-US") ? name : t.id;
+          return new Option(formatScholarName(label), t.id);
+        }));
+        const chosen = matches.find((t) => t.id === preferred) ?? (lang.toLowerCase() === "ur" ? matches.find((t) => /junag[aei]r|جوناگڑھی/iu.test(`${t.id} ${t.name} ${t.author ?? ""}`)) : void 0) ?? (lang.toLowerCase() === "en" ? matches.find((t) => t.id === "hilali-khan" || t.id === "en.hilali") : void 0) ?? matches[0];
         if (!chosen) return;
         translationSelect.value = chosen.id;
         this.plugin.pluginSettings.quranLanguage = chosen.language;
@@ -4378,8 +6754,62 @@ var FetcherSettingTab = class extends import_obsidian5.PluginSettingTab {
       translationSelect.replaceChildren(new Option("Unavailable", ""));
     }
   }
+  async renderTafsirSelectors(containerEl, providerId, token) {
+    const tafsirSetting = new import_obsidian7.Setting(containerEl).setName("Tafsir").setDesc("Choose a Tafsir work. Languages available for the selected work are shown in the next setting.");
+    const languageSetting = new import_obsidian7.Setting(containerEl).setName("Tafsir language");
+    let tafsirSelect;
+    let languageSelect;
+    tafsirSetting.addDropdown((d) => {
+      tafsirSelect = d.selectEl;
+      d.addOption("", "Loading\u2026").setValue("");
+    });
+    languageSetting.addDropdown((d) => {
+      languageSelect = d.selectEl;
+      d.addOption("", "Loading\u2026").setValue("");
+    });
+    try {
+      const tafsirs = await this.plugin.listTafsirs(providerId);
+      if (token !== this.displayToken) return;
+      const groups = groupTafsirDefinitions(tafsirs);
+      tafsirSelect.replaceChildren(...groups.map((group) => new Option(group.name, group.id)));
+      const preferred = preferredTafsirDefinition(tafsirs);
+      const stored = tafsirs.find((item) => item.id === this.plugin.pluginSettings.tafsirId);
+      const initialGroup = groups.find((group) => group.id === stored?.groupId) ?? groups.find((group) => group.definitions.some((item) => item.id === this.plugin.pluginSettings.tafsirId)) ?? groups.find((group) => group.id === preferred?.groupId) ?? groups.find((group) => group.definitions.some((item) => item.language.toLowerCase() === "en")) ?? groups[0];
+      if (!initialGroup) {
+        languageSelect.replaceChildren(new Option("Unavailable", ""));
+        return;
+      }
+      tafsirSelect.value = initialGroup.id;
+      const renderLanguages = (group, preferredId, preferredLanguage) => {
+        const definitions = group ?? [];
+        languageSelect.replaceChildren(...definitions.map((item) => new Option(languageName(item.language), item.id)));
+        const chosen = definitions.find((item) => item.id === preferredId) ?? definitions.find((item) => item.language.toLowerCase() === preferredLanguage.toLowerCase()) ?? definitions.find((item) => item.language.toLowerCase() === "en") ?? definitions[0];
+        if (!chosen) return;
+        languageSelect.value = chosen.id;
+        this.plugin.pluginSettings.tafsirId = chosen.id;
+        this.plugin.pluginSettings.tafsirLanguage = chosen.language;
+      };
+      renderLanguages(initialGroup.definitions, stored?.id ?? "", stored?.language ?? this.plugin.pluginSettings.tafsirLanguage);
+      tafsirSelect.onchange = async () => {
+        const group = groups.find((item) => item.id === tafsirSelect.value);
+        renderLanguages(group?.definitions, "", this.plugin.pluginSettings.tafsirLanguage);
+        await this.plugin.saveSettings();
+      };
+      languageSelect.onchange = async () => {
+        const chosen = groups.flatMap((item) => item.definitions).find((item) => item.id === languageSelect.value);
+        if (!chosen) return;
+        this.plugin.pluginSettings.tafsirId = chosen.id;
+        this.plugin.pluginSettings.tafsirLanguage = chosen.language;
+        await this.plugin.saveSettings();
+      };
+    } catch {
+      if (token !== this.displayToken) return;
+      tafsirSelect.replaceChildren(new Option("Unavailable", ""));
+      languageSelect.replaceChildren(new Option("Unavailable", ""));
+    }
+  }
   async renderHadithTranslationSelector(containerEl, providerId, token) {
-    const setting = new import_obsidian5.Setting(containerEl).setName("Hadith translation");
+    const setting = new import_obsidian7.Setting(containerEl).setName("Hadith translation");
     let select;
     setting.addDropdown((d) => {
       select = d.selectEl;
@@ -4424,11 +6854,11 @@ var FetcherSettingTab = class extends import_obsidian5.PluginSettingTab {
     return translations.map((x) => ({ ...x }));
   }
   renderFormattingSection(containerEl) {
-    new import_obsidian5.Setting(containerEl).setName("Use traditional Hadith terminology").setDesc("Display Sahih, Hasan, and Isnaad instead of Sound, Good, and Chain. Enabled by default.").addToggle((t) => t.setValue(this.plugin.pluginSettings.formatting.traditionalHadithTerms).onChange(async (v) => {
+    new import_obsidian7.Setting(containerEl).setName("Use traditional Hadith terminology").setDesc("Display Sahih, Hasan, and Sanad instead of Sound, Good, and Chain. Enabled by default.").addToggle((t) => t.setValue(this.plugin.pluginSettings.formatting.traditionalHadithTerms).onChange(async (v) => {
       this.plugin.pluginSettings.formatting.traditionalHadithTerms = v;
       await this.plugin.saveSettings();
     }));
-    new import_obsidian5.Setting(containerEl).setName("Use Arabic-Indic ayah numbers").setDesc("Show Quran ayah numbers with Arabic-Indic digits (\u0661\u060C \u0662\u060C \u0663) instead of Western digits (1, 2, 3) in inserted output.").addToggle((t) => t.setValue(this.plugin.pluginSettings.formatting.arabicAyahNumbers).onChange(async (v) => {
+    new import_obsidian7.Setting(containerEl).setName("Use Arabic-Indic ayah numbers").setDesc("Show Quran ayah numbers with Arabic-Indic digits (\u0661\u060C \u0662\u060C \u0663) instead of Western digits (1, 2, 3) in inserted output.").addToggle((t) => t.setValue(this.plugin.pluginSettings.formatting.arabicAyahNumbers).onChange(async (v) => {
       this.plugin.pluginSettings.formatting.arabicAyahNumbers = v;
       await this.plugin.saveSettings();
     }));
@@ -4454,7 +6884,7 @@ var FetcherSettingTab = class extends import_obsidian5.PluginSettingTab {
       heavyAngleAlt: ["\u276E", "\u276F"],
       lenticular: ["\u3016", "\u3017"]
     }, "quranAyahOpen", "quranAyahClose", "quranAyahStyle");
-    new import_obsidian5.Setting(containerEl).setName("Handle code-like apostrophes").setDesc("Choose how backticks in inserted Quran and Hadith text are handled, so transliteration marks do not look like Markdown code syntax.").addDropdown((d) => d.addOptions({
+    new import_obsidian7.Setting(containerEl).setName("Handle code-like apostrophes").setDesc("Choose how backticks in inserted Quran and Hadith text are handled, so transliteration marks do not look like Markdown code syntax.").addDropdown((d) => d.addOptions({
       replace: "Replace ` with \u02BF",
       remove: "Remove `",
       none: "Do not modify"
@@ -4462,7 +6892,12 @@ var FetcherSettingTab = class extends import_obsidian5.PluginSettingTab {
       this.plugin.pluginSettings.formatting.codeSyntaxMode = v;
       await this.plugin.saveSettings();
     }));
-    new import_obsidian5.Setting(containerEl).setName("Callout style").setDesc("Choose the Obsidian callout used to wrap fetched Quran or Hadith content. Select None for plain Markdown without a callout.").addDropdown((d) => d.addOptions({
+    this.renderCalloutSetting(containerEl, "Callout style", "Choose the Obsidian callout used to wrap fetched Quran or Hadith content. Select None for plain Markdown without a callout.", "callout", "customCalloutType");
+    this.renderCalloutSetting(containerEl, "Footnotes callout style", "Choose the callout used for the Footnotes block.", "footnoteCallout", "footnoteCustomCalloutType");
+    this.renderCalloutSetting(containerEl, "Tafsir callout style", "Choose the callout used for Tafsir explanations.", "tafsirCallout", "tafsirCustomCalloutType");
+  }
+  renderCalloutSetting(containerEl, name, description, styleKey, customKey) {
+    new import_obsidian7.Setting(containerEl).setName(name).setDesc(description).addDropdown((d) => d.addOptions({
       none: "None",
       quote: "Quote",
       note: "Note",
@@ -4479,20 +6914,20 @@ var FetcherSettingTab = class extends import_obsidian5.PluginSettingTab {
       example: "Example",
       cite: "Cite",
       custom: "Custom"
-    }).setValue(this.plugin.pluginSettings.formatting.callout).onChange(async (v) => {
-      this.plugin.pluginSettings.formatting.callout = v;
+    }).setValue(this.plugin.pluginSettings.formatting[styleKey]).onChange(async (v) => {
+      this.plugin.pluginSettings.formatting[styleKey] = v;
       await this.plugin.saveSettings();
-      this.renderAll();
+      this.refreshAfterSettingsChange();
     }));
-    if (this.plugin.pluginSettings.formatting.callout === "custom") {
-      new import_obsidian5.Setting(containerEl).setName("Custom callout type").setDesc("Enter the Obsidian callout type used when Callout style is Custom. Enter the type only, without the [!] marker; for example, my-callout.").addText((t) => t.setValue(this.plugin.pluginSettings.formatting.customCalloutType).onChange(async (v) => {
-        this.plugin.pluginSettings.formatting.customCalloutType = v.trim();
+    if (this.plugin.pluginSettings.formatting[styleKey] === "custom") {
+      new import_obsidian7.Setting(containerEl).setName(`Custom ${name.toLocaleLowerCase("en-US")} type`).setDesc("Enter the Obsidian callout type without the [!] marker; for example, my-callout.").addText((t) => t.setValue(this.plugin.pluginSettings.formatting[customKey]).onChange(async (v) => {
+        this.plugin.pluginSettings.formatting[customKey] = v.trim();
         await this.plugin.saveSettings();
       }));
     }
   }
   renderBracketSetting(containerEl, name, current, _styleKey, description, presets, openKey, closeKey, styleKey) {
-    new import_obsidian5.Setting(containerEl).setName(name).setDesc(description).addDropdown((d) => d.addOptions({ ...Object.fromEntries(Object.entries(presets).map(([k, [open, close]]) => [k, `${open}${close}`])), custom: "Custom" }).setValue(current).onChange(async (v) => {
+    new import_obsidian7.Setting(containerEl).setName(name).setDesc(description).addDropdown((d) => d.addOptions({ ...Object.fromEntries(Object.entries(presets).map(([k, [open, close]]) => [k, `${open}${close}`])), custom: "Custom" }).setValue(current).onChange(async (v) => {
       this.plugin.pluginSettings.formatting[styleKey] = v;
       if (v !== "custom") {
         const [open, close] = presets[v];
@@ -4500,14 +6935,14 @@ var FetcherSettingTab = class extends import_obsidian5.PluginSettingTab {
         this.plugin.pluginSettings.formatting[closeKey] = close;
       }
       await this.plugin.saveSettings();
-      this.renderAll();
+      this.refreshAfterSettingsChange();
     }));
     if (current === "custom") {
-      new import_obsidian5.Setting(containerEl).setName(`${name} opening`).setDesc("Character placed before the formatted value.").addText((t) => t.setValue(this.plugin.pluginSettings.formatting[openKey]).onChange(async (v) => {
+      new import_obsidian7.Setting(containerEl).setName(`${name} opening`).setDesc("Character placed before the formatted value.").addText((t) => t.setValue(this.plugin.pluginSettings.formatting[openKey]).onChange(async (v) => {
         this.plugin.pluginSettings.formatting[openKey] = v;
         await this.plugin.saveSettings();
       }));
-      new import_obsidian5.Setting(containerEl).setName(`${name} closing`).setDesc("Character placed after the formatted value.").addText((t) => t.setValue(this.plugin.pluginSettings.formatting[closeKey]).onChange(async (v) => {
+      new import_obsidian7.Setting(containerEl).setName(`${name} closing`).setDesc("Character placed after the formatted value.").addText((t) => t.setValue(this.plugin.pluginSettings.formatting[closeKey]).onChange(async (v) => {
         this.plugin.pluginSettings.formatting[closeKey] = v;
         await this.plugin.saveSettings();
       }));
@@ -4589,16 +7024,19 @@ var FetcherSettingTab = class extends import_obsidian5.PluginSettingTab {
   // Rule-list changes require a redraw because rows are created/removed. The master
   // Text Conversions toggle is different: it updates existing DOM state in place and
   // must not call this redraw path, otherwise Obsidian can reset the settings scroll.
-  refreshAfterRuleChange() {
+  refreshAfterSettingsChange() {
     const positions = this.captureSettingsScroll();
     const first = positions[0];
     this.pendingScrollPosition = first ? { top: first.top, left: first.left } : void 0;
     this.renderAll();
   }
+  refreshAfterRuleChange() {
+    this.refreshAfterSettingsChange();
+  }
   renderTextConversionSection(containerEl) {
     const conversionsEnabled = this.plugin.pluginSettings.textConversionsEnabled === true;
     let controls;
-    new import_obsidian5.Setting(containerEl).setName("Toggle Text Conversions").setDesc("Enable or disable every automatic text conversion applied after fetching. Rule settings remain editable while this master switch is off, but their conversions are not applied.").addToggle((t) => t.setValue(conversionsEnabled).onChange(async (v) => {
+    new import_obsidian7.Setting(containerEl).setName("Toggle Text Conversions").setDesc("Enable or disable every automatic text conversion applied after fetching. Rule settings remain editable while this master switch is off, but their conversions are not applied.").addToggle((t) => t.setValue(conversionsEnabled).onChange(async (v) => {
       const enabled = v === true;
       await this.preserveSettingsScroll(async () => {
         this.plugin.pluginSettings.textConversionsEnabled = enabled;
@@ -4608,49 +7046,130 @@ var FetcherSettingTab = class extends import_obsidian5.PluginSettingTab {
       });
     }));
     controls = containerEl.createDiv({ cls: `qhf-text-conversion-controls${conversionsEnabled ? "" : " qhf-text-conversions-disabled"}`, attr: { "aria-disabled": String(!conversionsEnabled) } });
-    const blessingSetting = new import_obsidian5.Setting(controls).setName("Normalize salutations to \uFDFA").setDesc("Convert common salutation variants to \uFDFA. Examples: SAW, S.A.W., S.A.W.S., and P.B.U.H. \u2192 \uFDFA; (O Muhammad SAW) \u2192 (O Muhammad \uFDFA); may peace and blessings be upon him \u2192 \uFDFA; Prophet, may Allah bless him and grant him peace \u2192 Prophet \uFDFA; \u0635\u0644\u0649 \u0627\u0644\u0644\u0647 \u0639\u0644\u064A\u0647 \u0648\u0633\u0644\u0645 \u2192 \uFDFA. Only the salutation words are replaced, so source parentheses and other enclosures are preserved and no new parentheses are added.").addToggle((t) => t.setValue(this.plugin.pluginSettings.blessingNormalization).onChange(async (v) => {
+    const blessingSetting = new import_obsidian7.Setting(controls).setName("Normalize salutations to \uFDFA");
+    setDescriptionWithLink(
+      blessingSetting,
+      "Convert common salutation variants to \uFDFA. Examples: SAW, S.A.W., S.A.W.S., and P.B.U.H. Becomes \uFDFA. See more ",
+      "here",
+      "https://github.com/AfzGit/Obsidian-Quran-Hadith-Fetcher/blob/main/salutation-conversions.md",
+      "."
+    );
+    blessingSetting.addToggle((t) => t.setValue(this.plugin.pluginSettings.blessingNormalization).onChange(async (v) => {
       this.plugin.pluginSettings.blessingNormalization = v;
       await this.plugin.saveSettings();
     }));
     blessingSetting.settingEl.addClass("qhf-setting-ltr");
-    new import_obsidian5.Setting(controls).setName("Convert Variants of RA used for the Sahaba to \u0631\u064E\u0636\u0650\u064A\u064E \u0627\u0644\u0644\u0647\u064F \u0639\u064E\u0646\u0652\u0647\u064F").setDesc("Convert English and abbreviated variants of the Sahaba honorific to Arabic. Examples: RA, R.A., R.A. \u2192 \u0631\u064E\u0636\u0650\u064A\u064E \u0671\u0644\u0644\u064E\u0651\u0670\u0647\u064F \u0639\u064E\u0646\u0652\u0647\u064F; (May Allah be pleased with Him) \u2192 (\u0631\u0636\u064A \u0627\u0644\u0644\u0651\u0647 \u0639\u0646\u0647); (May Allah be pleased with Her) \u2192 (\u0631\u0636\u064A \u0627\u0644\u0644\u0651\u0647 \u0639\u0646\u0647\u0627); (May Allah be pleased with them) \u2192 (\u0631\u0636\u064A \u0627\u0644\u0644\u0651\u0647 \u0639\u0646\u0647\u0645); may Allah be pleased with them \u2192 \u0631\u0636\u064A \u0627\u0644\u0644\u0651\u0647 \u0639\u0646\u0647\u0645; and comma forms such as \u201CJabir, may Allah be pleased with them,\u201D \u2192 \u201CJabir \u0631\u0636\u064A \u0627\u0644\u0644\u0651\u0647 \u0639\u0646\u0647\u0645\u201D. Only the RA words are replaced, so source parentheses and other enclosures are preserved and no new parentheses are added.").addToggle((t) => t.setValue(this.plugin.pluginSettings.raNormalization).onChange(async (v) => {
+    const raSetting = new import_obsidian7.Setting(controls).setName("Convert Variants of RA used for the Sahaba to \u0631\u064E\u0636\u0650\u064A\u064E \u0627\u0644\u0644\u0647\u064F \u0639\u064E\u0646\u0652\u0647\u064F");
+    setDescriptionWithLink(
+      raSetting,
+      "Convert English and abbreviated variants of the Sahaba honorific to Arabic. Examples: RA, R.A., R.A. \u2192 \u0631\u064E\u0636\u0650\u064A\u064E \u0671\u0644\u0644\u064E\u0651\u0670\u0647\u064F \u0639\u064E\u0646\u0652\u0647\u064F; (May Allah be pleased with Him) \u2192 (\u0631\u0636\u064A \u0627\u0644\u0644\u0651\u0647 \u0639\u0646\u0647). See more ",
+      "here",
+      "https://github.com/AfzGit/Obsidian-Quran-Hadith-Fetcher/blob/main/ra-conversions.md",
+      "."
+    );
+    raSetting.addToggle((t) => t.setValue(this.plugin.pluginSettings.raNormalization).onChange(async (v) => {
       this.plugin.pluginSettings.raNormalization = v;
       await this.plugin.saveSettings();
     }));
-    new import_obsidian5.Setting(controls).setName("Use standard English transliteration").setDesc("Replace selected transliteration marks with simpler English spellings in fetched text, including Hadith gradings. Example: Ay\xE2t \u2192 Ayat.").addToggle((t) => t.setValue(this.plugin.pluginSettings.romanEnglish).onChange(async (v) => {
+    new import_obsidian7.Setting(controls).setName("Use standard English transliteration").setDesc("Replace selected transliteration marks with simpler English spellings in fetched text, including Hadith gradings. Example: Ay\xE2t \u2192 Ayat.").addToggle((t) => t.setValue(this.plugin.pluginSettings.romanEnglish).onChange(async (v) => {
       this.plugin.pluginSettings.romanEnglish = v;
       await this.plugin.saveSettings();
     }));
+    new import_obsidian7.Setting(controls).setName("Custom conversion backup").setDesc("Export your custom conversions as JSON, or import a previously exported JSON file.").addButton((b) => {
+      b.setButtonText("Export JSON");
+      setButtonIcon(b.buttonEl, "download");
+      b.onClick(() => this.exportCustomConversions());
+    }).addButton((b) => {
+      b.setButtonText("Import JSON");
+      setButtonIcon(b.buttonEl, "upload");
+      b.onClick(() => this.importCustomConversions());
+    });
+    new import_obsidian7.Setting(controls).addButton((b) => {
+      b.setButtonText("Add conversion");
+      b.setCta();
+      setButtonIcon(b.buttonEl, "plus");
+      b.onClick(() => {
+        const rule = {
+          id: `custom-${Date.now()}-${Math.random().toString(36).slice(2, 8)}`,
+          language: "en",
+          title: "Custom conversion",
+          description: "",
+          from: "",
+          to: "",
+          enabled: true,
+          caseSensitive: false
+        };
+        void new ReplacementRuleModal(
+          this.app,
+          rule,
+          async (draft) => {
+            this.plugin.pluginSettings.replacementRules.push({ ...draft });
+            await this.plugin.saveSettings();
+            this.refreshAfterRuleChange();
+          },
+          async () => {
+          },
+          () => {
+          },
+          // Read the master toggle at modal-open time so the warning never lags behind settings.
+          () => this.plugin.pluginSettings.textConversionsEnabled === true,
+          true
+        ).open();
+      });
+    });
     const list = controls.createDiv({ cls: "qhf-replacement-list" });
     for (const rule of this.plugin.pluginSettings.replacementRules) this.renderReplacementRule(list, rule, conversionsEnabled);
-    new import_obsidian5.Setting(controls).addButton((b) => b.setButtonText("Add conversion").setCta().onClick(() => {
-      const rule = {
-        id: `custom-${Date.now()}-${Math.random().toString(36).slice(2, 8)}`,
-        language: "en",
-        title: "Custom conversion",
-        description: "",
-        from: "",
-        to: "",
-        enabled: true,
-        caseSensitive: false
-      };
-      void new ReplacementRuleModal(
-        this.app,
-        rule,
-        async (draft) => {
-          this.plugin.pluginSettings.replacementRules.push({ ...draft });
-          await this.plugin.saveSettings();
-          this.refreshAfterRuleChange();
-        },
-        async () => {
-        },
-        () => {
-        },
-        // Read the master toggle at modal-open time so the warning never lags behind settings.
-        () => this.plugin.pluginSettings.textConversionsEnabled === true,
-        true
-      ).open();
-    }));
+  }
+  exportCustomConversions() {
+    const custom = this.plugin.pluginSettings.replacementRules.filter((rule) => rule.id.startsWith("custom-"));
+    if (!custom.length) {
+      new import_obsidian7.Notice("There are no custom conversions to export.");
+      return;
+    }
+    try {
+      const blob = new Blob([serializeCustomReplacementRules(custom)], { type: "application/json" });
+      const url = URL.createObjectURL(blob);
+      const anchor = createEl("a", { href: url, attr: { download: "quran-hadith-fetcher-custom-conversions.json" } });
+      activeDocument.body.appendChild(anchor);
+      anchor.click();
+      anchor.remove();
+      window.setTimeout(() => URL.revokeObjectURL(url), 0);
+      new import_obsidian7.Notice(`Exported ${custom.length} custom conversion${custom.length === 1 ? "" : "s"}.`);
+    } catch (error) {
+      new import_obsidian7.Notice(error instanceof Error ? error.message : "Could not export custom conversions.");
+    }
+  }
+  importCustomConversions() {
+    const input = createEl("input", { type: "file", attr: { accept: "application/json,.json" } });
+    input.addEventListener("change", () => {
+      void this.applyImportedConversions(input);
+    });
+    input.click();
+  }
+  async applyImportedConversions(input) {
+    const file = input.files?.[0];
+    if (!file) return;
+    try {
+      const imported = parseCustomReplacementRulesJson(await file.text());
+      const seen = new Set(this.plugin.pluginSettings.replacementRules.map((rule) => `${rule.from.trim().toLocaleLowerCase("en-US")}\0${rule.to.trim().toLocaleLowerCase("en-US")}`));
+      const additions = [];
+      for (const rule of imported) {
+        const key = `${rule.from.toLocaleLowerCase("en-US")}\0${rule.to.toLocaleLowerCase("en-US")}`;
+        if (seen.has(key)) continue;
+        seen.add(key);
+        additions.push({ ...rule, id: `custom-${Date.now()}-${Math.random().toString(36).slice(2, 8)}` });
+      }
+      if (!additions.length) {
+        new import_obsidian7.Notice("No new custom conversions were imported.");
+        return;
+      }
+      this.plugin.pluginSettings.replacementRules.push(...additions);
+      await this.plugin.saveSettings();
+      this.refreshAfterRuleChange();
+      new import_obsidian7.Notice(`Imported ${additions.length} custom conversion${additions.length === 1 ? "" : "s"}.`);
+    } catch (error) {
+      new import_obsidian7.Notice(error instanceof Error ? error.message : "Could not import custom conversions.");
+    }
   }
   renderReplacementRule(containerEl, rule, conversionsEnabled = true) {
     const card = containerEl.createDiv({ cls: "qhf-replacement-rule" });
@@ -4666,6 +7185,7 @@ var FetcherSettingTab = class extends import_obsidian5.PluginSettingTab {
       "aria-label": "Edit conversion",
       title: "Edit conversion"
     } });
+    setButtonIcon(edit, "pencil");
     edit.addEventListener("click", () => {
       void new ReplacementRuleModal(
         this.app,
@@ -4736,6 +7256,93 @@ var FetcherSettingTab = class extends import_obsidian5.PluginSettingTab {
 };
 
 // src/main.ts
+function clampQuranReference(reference) {
+  const max = AYAH_COUNTS[reference.surah - 1] ?? 1;
+  let start = Math.min(Math.max(1, reference.startAyah), max);
+  let end = Math.min(Math.max(1, reference.endAyah), max);
+  if (start > end) {
+    if (reference.startAyah > max) {
+      start = max;
+      end = max;
+    } else {
+      start = 1;
+      end = 1;
+    }
+  }
+  return { ...reference, startAyah: start, endAyah: end };
+}
+function clampHadithReferences(references) {
+  return references.map((reference) => {
+    const clamp = (value) => {
+      if (typeof value === "number") return Math.max(1, value);
+      const numeric = Number(value);
+      return Number.isInteger(numeric) ? Math.max(1, numeric) : value;
+    };
+    const hadithNumber = clamp(reference.hadithNumber);
+    if (reference.endHadithNumber === void 0) return { ...reference, hadithNumber };
+    let endHadithNumber = clamp(reference.endHadithNumber);
+    if (typeof hadithNumber === "number" && typeof endHadithNumber === "number" && endHadithNumber < hadithNumber) endHadithNumber = hadithNumber;
+    return { ...reference, hadithNumber, ...endHadithNumber === hadithNumber ? {} : { endHadithNumber } };
+  });
+}
+function quranRangeLength(reference) {
+  return Math.max(1, reference.endAyah - reference.startAyah + 1);
+}
+function shiftQuranReference(reference, direction, distance = 1) {
+  const length = quranRangeLength(reference);
+  const start = Math.max(1, reference.startAyah + direction * distance);
+  return { ...reference, startAyah: start, endAyah: start + length - 1 };
+}
+function resizeQuranReference(reference, direction) {
+  if (reference.startAyah === reference.endAyah) {
+    return direction > 0 ? { ...reference, endAyah: reference.startAyah + 1 } : reference;
+  }
+  return { ...reference, endAyah: Math.max(reference.startAyah, reference.endAyah + direction) };
+}
+function shiftHadithNumber(value, direction, distance = 1) {
+  if (typeof value === "number") return Math.max(1, value + direction * distance);
+  const numeric = Number(value);
+  return Number.isInteger(numeric) ? Math.max(1, numeric + direction * distance) : value;
+}
+function hadithRangeLength(references) {
+  if (references.length !== 1) return Math.max(1, references.length);
+  const reference = references[0];
+  if (typeof reference.hadithNumber === "number" && typeof reference.endHadithNumber === "number" && reference.endHadithNumber >= reference.hadithNumber) {
+    return reference.endHadithNumber - reference.hadithNumber + 1;
+  }
+  return 1;
+}
+function shiftHadithReferences(references, direction, distance = 1) {
+  const shifted = references.map((reference) => ({ ...reference }));
+  if (!shifted.length) return shifted;
+  const index = direction > 0 ? shifted.length - 1 : 0;
+  const target = shifted[index];
+  const isRange = target.endHadithNumber !== void 0 && target.endHadithNumber !== target.hadithNumber;
+  if (isRange && typeof target.hadithNumber === "number" && typeof target.endHadithNumber === "number") {
+    const length = target.endHadithNumber - target.hadithNumber + 1;
+    const start = Math.max(1, target.hadithNumber + direction * distance);
+    target.hadithNumber = start;
+    target.endHadithNumber = start + length - 1;
+    return shifted;
+  }
+  target.hadithNumber = shiftHadithNumber(target.hadithNumber, direction, distance);
+  delete target.endHadithNumber;
+  return shifted;
+}
+function resizeHadithReferences(references, direction) {
+  if (references.length !== 1) return references.map((reference) => ({ ...reference }));
+  const target = { ...references[0] };
+  if (typeof target.hadithNumber === "number") {
+    if (typeof target.endHadithNumber !== "number") {
+      if (direction > 0) target.endHadithNumber = target.hadithNumber + 1;
+    } else {
+      const end = target.endHadithNumber + direction;
+      if (end <= target.hadithNumber) delete target.endHadithNumber;
+      else target.endHadithNumber = end;
+    }
+  }
+  return [target];
+}
 function applyDefaultHadithGrading(result) {
   if (result.grades.length === 0 && (result.reference.collectionId.toLocaleLowerCase("en-US") === "bukhari" || result.reference.collectionId.toLocaleLowerCase("en-US") === "muslim")) {
     return { ...result, grades: [{ id: "default-sahih", text: "Sahih" }] };
@@ -4751,12 +7358,12 @@ function createNormalizers(pluginSettings) {
     codeSyntaxMode: pluginSettings.formatting.codeSyntaxMode,
     replacementRules: pluginSettings.replacementRules
   };
-  const normalizeEnglish = (text2) => transformFetchedEnglishText(text2, options);
-  const normalizeArabic = (text2) => transformFetchedArabicText(text2, options);
+  const normalizeEnglish = (text3) => transformFetchedEnglishText(text3, options);
+  const normalizeArabic = (text3) => transformFetchedArabicText(text3, options);
   const normalizeGrades2 = (grades) => transformFetchedHadithGrades(grades, options);
   return { normalizeEnglish, normalizeArabic, normalizeGrades: normalizeGrades2 };
 }
-var QuranHadithFetcherPlugin = class extends import_obsidian6.Plugin {
+var QuranHadithFetcherPlugin = class extends import_obsidian8.Plugin {
   constructor() {
     super(...arguments);
     __publicField(this, "registry", new ProviderRegistry());
@@ -4764,6 +7371,9 @@ var QuranHadithFetcherPlugin = class extends import_obsidian6.Plugin {
     __publicField(this, "http", new ObsidianHttpClient());
     __publicField(this, "offlineStore");
     __publicField(this, "hadithJsonBookCache");
+    __publicField(this, "hadithDatasetBookCache");
+    /** The last Markdown editor keeps insert-from-tab working while the fetcher tab is focused. */
+    __publicField(this, "lastActiveEditor", null);
     /** Serialize settings writes so rapid UI changes cannot race saveData(). */
     __publicField(this, "settingsSaveQueue", Promise.resolve());
   }
@@ -4771,13 +7381,31 @@ var QuranHadithFetcherPlugin = class extends import_obsidian6.Plugin {
     this.pluginSettings = migrateSettings(await this.loadData());
     this.offlineStore = new ObsidianOfflineDatabaseStore(this.app, this.manifest.id);
     this.hadithJsonBookCache = new ObsidianPersistentJsonStore(this.app, this.manifest.id, "cache/hadith-json");
+    this.hadithDatasetBookCache = new ObsidianPersistentJsonStore(this.app, this.manifest.id, "cache/hadith-datasets");
     this.registry.registerQuran(new QuranUnlockedProvider(this.http, () => this.pluginSettings.cacheEnabled));
     this.registry.registerQuran(new AlQuranCloudProvider(this.http, () => this.pluginSettings.cacheEnabled));
     this.registry.registerQuran(new QuranApiProvider(this.http, () => this.pluginSettings.cacheEnabled, this.offlineStore));
     this.registry.registerQuran(new QuranProjectProvider(this.http, () => this.pluginSettings.cacheEnabled, this.offlineStore));
+    this.registry.registerQuran(new UmmahApiQuranProvider(this.http, () => this.pluginSettings.cacheEnabled));
+    this.registry.registerQuran(new QuranpediaProvider(this.http, () => this.pluginSettings.cacheEnabled));
+    this.registry.registerQuran(new QuranEncProvider(this.http, () => this.pluginSettings.cacheEnabled));
     this.registry.registerHadith(new HadithUnlockedProvider(this.http, () => this.pluginSettings.cacheEnabled, this.offlineStore));
     this.registry.registerHadith(new HadithApiProvider(this.http, () => this.pluginSettings.cacheEnabled, this.offlineStore));
     this.registry.registerHadith(new HadithJsonProvider(this.http, () => this.pluginSettings.cacheEnabled, this.offlineStore, this.hadithJsonBookCache));
+    this.registry.registerHadith(new HadithDatasetsProvider(this.http, () => this.pluginSettings.cacheEnabled, this.offlineStore, this.hadithDatasetBookCache));
+    this.registry.registerHadith(new HadithPagesProvider(this.http, () => this.pluginSettings.cacheEnabled));
+    this.registry.registerTafsir(new Spa5kTafsirProvider(this.http, () => this.pluginSettings.cacheEnabled, this.offlineStore));
+    this.registry.registerTafsir(new UmmahApiTafsirProvider(this.http, () => this.pluginSettings.cacheEnabled));
+    this.registry.registerTafsir(new QuranpediaTafsirProvider(this.http, () => this.pluginSettings.cacheEnabled));
+    this.registerView(ALL_IN_ONE_VIEW_TYPE, (leaf) => new AllInOneView(leaf, this.createAllInOneHost()));
+    this.registerEvent(this.app.workspace.on("active-leaf-change", () => {
+      const editor = this.getActiveEditor();
+      if (editor) this.lastActiveEditor = editor;
+    }));
+    this.app.workspace.onLayoutReady(() => {
+      const editor = this.getActiveEditor();
+      if (editor) this.lastActiveEditor = editor;
+    });
     this.registerCommands();
     this.addSettingTab(new FetcherSettingTab(this.app, this, () => this.runHealthChecks()));
   }
@@ -4794,11 +7422,62 @@ var QuranHadithFetcherPlugin = class extends import_obsidian6.Plugin {
   async listHadithTranslations(providerId, signal) {
     return this.registry.getHadith(providerId).listTranslations({ signal: signal ?? new AbortController().signal });
   }
+  async listTafsirs(providerId, signal) {
+    return this.registry.getTafsir(providerId).listTafsirs({ signal: signal ?? new AbortController().signal });
+  }
   getQuranProviderSummaries() {
     return this.registry.listQuran().map((p) => ({ id: p.metadata.id, name: p.metadata.name, url: p.metadata.projectUrl, kind: "quran" }));
   }
   getHadithProviderSummaries() {
     return this.registry.listHadith().map((p) => ({ id: p.metadata.id, name: p.metadata.name, url: p.metadata.projectUrl, kind: "hadith" }));
+  }
+  getTafsirProviderSummaries() {
+    return this.registry.listTafsir().map((p) => ({ id: p.metadata.id, name: p.metadata.name, url: p.metadata.projectUrl, kind: "tafsir" }));
+  }
+  async setQuranProvider(id) {
+    this.pluginSettings.quranProvider = id;
+    if (id === "alquran-cloud") {
+      this.pluginSettings.quranLanguage = "en";
+      this.pluginSettings.quranTranslation = "en.hilali";
+    } else if (id === "quran-unlocked") {
+      this.pluginSettings.quranLanguage = "en";
+      this.pluginSettings.quranTranslation = "hilali-khan";
+    } else if (id === "quran-api") {
+      this.pluginSettings.quranLanguage = "en";
+      this.pluginSettings.quranTranslation = "eng-muhammadtaqiudd";
+    } else if (id === "quran-project") {
+      this.pluginSettings.quranLanguage = "en";
+      this.pluginSettings.quranTranslation = "en";
+    } else if (id === "ummahapi") {
+      this.pluginSettings.quranLanguage = "en";
+      this.pluginSettings.quranTranslation = "sahih_international";
+    } else if (id === "quranpedia") {
+      this.pluginSettings.quranLanguage = "en";
+      this.pluginSettings.quranTranslation = "1948";
+    } else if (id === "quranenc") {
+      this.pluginSettings.quranLanguage = "en";
+      this.pluginSettings.quranTranslation = "english_hilali_khan";
+    }
+    if (this.registry.getQuran(id).capabilities.quranFootnotes !== true) this.pluginSettings.lastQuranOptions.quranFootnotes = false;
+    await this.saveSettings();
+  }
+  async setHadithProvider(id) {
+    this.pluginSettings.hadithProvider = id;
+    this.pluginSettings.hadithLanguage = "en";
+    this.pluginSettings.hadithTranslation = id === "hadith-api" ? "eng" : "en";
+    await this.saveSettings();
+  }
+  quranFootnotesSupported() {
+    return this.registry.getQuran(this.pluginSettings.quranProvider).capabilities.quranFootnotes === true;
+  }
+  hadithUiCapabilities(collections, providerId = this.pluginSettings.hadithProvider) {
+    const provider = this.registry.getHadith(providerId);
+    return {
+      grading: provider.capabilities.grading || collections.some((collection) => ["bukhari", "muslim"].includes(collection.id.toLowerCase())),
+      sanad: provider.metadata.id === "hadith-unlocked",
+      providerReference: provider.metadata.id === "hadith-json" || provider.metadata.id === "hadith-api",
+      providerReferenceDefault: provider.metadata.id === "hadith-json"
+    };
   }
   openCommandPaletteSettings() {
     const items = COMMAND_DEFINITIONS.map((command) => ({ id: command.id, name: command.name, enabled: this.pluginSettings.commandVisibility[command.id] !== false }));
@@ -4809,7 +7488,7 @@ var QuranHadithFetcherPlugin = class extends import_obsidian6.Plugin {
   }
   async listOfflineDatabases(signal) {
     const ctx = { signal: signal ?? new AbortController().signal };
-    const providers = [...this.registry.listQuran(), ...this.registry.listHadith()];
+    const providers = [...this.registry.listQuran(), ...this.registry.listHadith(), ...this.registry.listTafsir()];
     const results = await Promise.all(providers.map((provider) => provider.listOfflineDatabases(ctx)));
     return results.flat().sort((a, b) => `${a.providerId}:${a.label}`.localeCompare(`${b.providerId}:${b.label}`));
   }
@@ -4828,12 +7507,20 @@ var QuranHadithFetcherPlugin = class extends import_obsidian6.Plugin {
     await this.saveSettings();
   }
   async runHealthChecks() {
-    const providers = [...this.registry.listQuran(), ...this.registry.listHadith()];
+    const providers = [...this.registry.listQuran(), ...this.registry.listHadith(), ...this.registry.listTafsir()];
     const ctx = { signal: new AbortController().signal };
     return Promise.all(providers.map((provider) => provider.healthCheck(ctx)));
   }
   getActiveEditor() {
-    return this.app.workspace.getActiveViewOfType(import_obsidian6.MarkdownView)?.editor ?? null;
+    return this.app.workspace.getActiveViewOfType(import_obsidian8.MarkdownView)?.editor ?? null;
+  }
+  insertMarkdownBelowCursor(editor, markdown) {
+    const cursor = editor.getCursor();
+    const inserted = markdown.endsWith("\n") ? markdown : `${markdown}
+`;
+    editor.replaceRange(inserted, cursor);
+    const lineOffset = (inserted.match(/\n/gu) ?? []).length;
+    editor.setCursor({ line: cursor.line + lineOffset, ch: 0 });
   }
   isCommandVisible(id) {
     return this.pluginSettings.commandVisibility[id] !== false;
@@ -4848,7 +7535,7 @@ var QuranHadithFetcherPlugin = class extends import_obsidian6.Plugin {
         name: command.name,
         checkCallback: (checking) => {
           if (!this.isCommandVisible(command.id)) return false;
-          const editorCommands = /* @__PURE__ */ new Set(["fetch-quran", "fetch-hadith", "normalize-salutations", "convert-ra"]);
+          const editorCommands = /* @__PURE__ */ new Set(["fetch-quran", "fetch-hadith", "all-in-one", "normalize-salutations", "convert-ra"]);
           if (editorCommands.has(command.id) && !this.getActiveEditor()) return false;
           if (checking) return true;
           void this.executeCommand(command.id);
@@ -4873,6 +7560,13 @@ var QuranHadithFetcherPlugin = class extends import_obsidian6.Plugin {
         if (editor) await this.insertHadith(editor);
         return;
       }
+      case "all-in-one": {
+        const editor = this.getActiveEditor();
+        if (editor) await this.openAllInOne(editor);
+        return;
+      }
+      case "all-in-one-tab":
+        return this.openAllInOneTab();
       case "set-quran-provider":
         return this.pickQuranProvider();
       case "set-quran-language":
@@ -4887,6 +7581,12 @@ var QuranHadithFetcherPlugin = class extends import_obsidian6.Plugin {
         return this.pickHadithTranslation();
       case "set-hadith-website":
         return this.pickHadithWebsite();
+      case "set-tafsir-provider":
+        return this.pickTafsirProvider();
+      case "set-tafsir-book":
+        return this.pickTafsirBook();
+      case "set-tafsir-language":
+        return this.pickTafsirLanguage();
       case "manage-offline-databases":
         return this.openOfflineDatabaseManager();
       case "check-provider-health": {
@@ -4900,7 +7600,7 @@ var QuranHadithFetcherPlugin = class extends import_obsidian6.Plugin {
       case "toggle-text-conversions": {
         this.pluginSettings.textConversionsEnabled = !this.pluginSettings.textConversionsEnabled;
         await this.saveSettings();
-        new import_obsidian6.Notice(this.pluginSettings.textConversionsEnabled ? "Text conversions enabled." : "Text conversions disabled.");
+        new import_obsidian8.Notice(this.pluginSettings.textConversionsEnabled ? "Text conversions enabled." : "Text conversions disabled.");
         return;
       }
     }
@@ -4908,21 +7608,7 @@ var QuranHadithFetcherPlugin = class extends import_obsidian6.Plugin {
   async pickQuranProvider() {
     const providers = this.getQuranProviderSummaries();
     new ChoiceModal(this.app, providers, (p) => `${p.id === this.pluginSettings.quranProvider ? "\u{1F6A9} " : ""}${p.name} \u2014 URL: ${p.url}`, async (p) => {
-      this.pluginSettings.quranProvider = p.id;
-      if (p.id === "alquran-cloud") {
-        this.pluginSettings.quranLanguage = "en";
-        this.pluginSettings.quranTranslation = "en.hilali";
-      } else if (p.id === "quran-unlocked") {
-        this.pluginSettings.quranLanguage = "en";
-        this.pluginSettings.quranTranslation = "hilali-khan";
-      } else if (p.id === "quran-api") {
-        this.pluginSettings.quranLanguage = "en";
-        this.pluginSettings.quranTranslation = "eng-muhammadtaqiudd";
-      } else if (p.id === "quran-project") {
-        this.pluginSettings.quranLanguage = "en";
-        this.pluginSettings.quranTranslation = "en";
-      }
-      await this.saveSettings();
+      await this.setQuranProvider(p.id);
     }, "Select Quran content provider").open();
   }
   async pickQuranLanguage() {
@@ -4937,7 +7623,7 @@ var QuranHadithFetcherPlugin = class extends import_obsidian6.Plugin {
         await this.saveSettings();
       }, "Select Quran translation language").open();
     } catch (error) {
-      new import_obsidian6.Notice(errorToNotice(error));
+      new import_obsidian8.Notice(errorToNotice(error));
     }
   }
   async pickQuranTranslation() {
@@ -4952,7 +7638,7 @@ var QuranHadithFetcherPlugin = class extends import_obsidian6.Plugin {
         await this.saveSettings();
       }, "Select Quran translation").open();
     } catch (error) {
-      new import_obsidian6.Notice(errorToNotice(error));
+      new import_obsidian8.Notice(errorToNotice(error));
     }
   }
   async pickQuranWebsite() {
@@ -4978,10 +7664,7 @@ var QuranHadithFetcherPlugin = class extends import_obsidian6.Plugin {
   async pickHadithProvider() {
     const providers = this.getHadithProviderSummaries();
     new ChoiceModal(this.app, providers, (p) => `${p.id === this.pluginSettings.hadithProvider ? "\u{1F6A9} " : ""}${p.name} \u2014 URL: ${p.url}`, async (p) => {
-      this.pluginSettings.hadithProvider = p.id;
-      this.pluginSettings.hadithLanguage = "en";
-      this.pluginSettings.hadithTranslation = p.id === "hadith-api" ? "eng" : "en";
-      await this.saveSettings();
+      await this.setHadithProvider(p.id);
     }, "Select Hadith content provider").open();
   }
   async pickHadithTranslation() {
@@ -4994,7 +7677,7 @@ var QuranHadithFetcherPlugin = class extends import_obsidian6.Plugin {
         await this.saveSettings();
       }, "Select Hadith translation").open();
     } catch (error) {
-      new import_obsidian6.Notice(errorToNotice(error));
+      new import_obsidian8.Notice(errorToNotice(error));
     }
   }
   async pickHadithWebsite() {
@@ -5003,10 +7686,57 @@ var QuranHadithFetcherPlugin = class extends import_obsidian6.Plugin {
       await this.saveSettings();
     }, "Select Hadith link website").open();
   }
+  async pickTafsirProvider() {
+    const providers = this.getTafsirProviderSummaries();
+    new ChoiceModal(this.app, providers, (p) => `${p.id === this.pluginSettings.tafsirProvider ? "\u{1F6A9} " : ""}${p.name} \u2014 URL: ${p.url}`, async (p) => {
+      this.pluginSettings.tafsirProvider = p.id;
+      try {
+        const tafsirs = await this.listTafsirs(p.id);
+        const preferred = preferredTafsirDefinition(tafsirs);
+        this.pluginSettings.tafsirId = preferred?.id ?? "";
+        this.pluginSettings.tafsirLanguage = preferred?.language ?? "en";
+      } catch {
+        this.pluginSettings.tafsirId = "";
+        this.pluginSettings.tafsirLanguage = "en";
+      }
+      await this.saveSettings();
+    }, "Select Tafsir provider").open();
+  }
+  async pickTafsirBook() {
+    try {
+      const tafsirs = await this.listTafsirs(this.pluginSettings.tafsirProvider);
+      const groups = groupTafsirDefinitions(tafsirs);
+      const current = tafsirs.find((item) => item.id === this.pluginSettings.tafsirId);
+      new ChoiceModal(this.app, groups, (group) => `${group.id === current?.groupId ? "\u{1F6A9} " : ""}${group.name}`, async (group) => {
+        const chosen = group.definitions.find((item) => item.language === this.pluginSettings.tafsirLanguage) ?? preferredTafsirDefinition(group.definitions) ?? group.definitions[0];
+        if (!chosen) return;
+        this.pluginSettings.tafsirId = chosen.id;
+        this.pluginSettings.tafsirLanguage = chosen.language;
+        await this.saveSettings();
+      }, "Select Tafsir book").open();
+    } catch (error) {
+      new import_obsidian8.Notice(errorToNotice(error));
+    }
+  }
+  async pickTafsirLanguage() {
+    try {
+      const tafsirs = await this.listTafsirs(this.pluginSettings.tafsirProvider);
+      const current = tafsirs.find((item) => item.id === this.pluginSettings.tafsirId);
+      const group = current ? tafsirs.filter((item) => item.groupId === current.groupId) : tafsirs;
+      const items = group.map((item) => ({ tafsir: item, label: `${languageName(item.language)} \u2014 ${item.name}` }));
+      new ChoiceModal(this.app, items, (item) => `${item.tafsir.id === this.pluginSettings.tafsirId ? "\u{1F6A9} " : ""}${item.label}`, async (item) => {
+        this.pluginSettings.tafsirId = item.tafsir.id;
+        this.pluginSettings.tafsirLanguage = item.tafsir.language;
+        await this.saveSettings();
+      }, "Select Tafsir language").open();
+    } catch (error) {
+      new import_obsidian8.Notice(errorToNotice(error));
+    }
+  }
   async openOfflineDatabaseManager() {
     try {
       const [definitions, installed] = await Promise.all([this.listOfflineDatabases(), this.listInstalledOfflineDatabases()]);
-      const providers = [...this.getQuranProviderSummaries(), ...this.getHadithProviderSummaries()];
+      const providers = [...this.getQuranProviderSummaries(), ...this.getHadithProviderSummaries(), ...this.getTafsirProviderSummaries()];
       new OfflineDatabaseModal(
         this.app,
         definitions,
@@ -5016,21 +7746,21 @@ var QuranHadithFetcherPlugin = class extends import_obsidian6.Plugin {
         async (databaseId) => this.removeOfflineDatabase(databaseId)
       ).open();
     } catch (error) {
-      new import_obsidian6.Notice(errorToNotice(error));
+      new import_obsidian8.Notice(errorToNotice(error));
     }
   }
   async showProviderHealth() {
-    new import_obsidian6.Notice("Checking provider health\u2026");
+    new import_obsidian8.Notice("Checking provider health\u2026");
     try {
-      for (const result of await this.runHealthChecks()) new import_obsidian6.Notice(result.ok ? `SUCCESS: ${result.providerId} is reachable!` : `ERROR: ${result.message ?? `HTTP Code ${result.status ?? "unknown"}`}`);
+      for (const result of await this.runHealthChecks()) new import_obsidian8.Notice(result.ok ? `SUCCESS: ${result.providerId} is reachable!` : `ERROR: ${result.message ?? `HTTP Code ${result.status ?? "unknown"}`}`);
     } catch (error) {
-      new import_obsidian6.Notice(errorToNotice(error));
+      new import_obsidian8.Notice(errorToNotice(error));
     }
   }
   normalizeSelectedText(mode) {
     const editor = this.getActiveEditor();
     if (!editor) {
-      new import_obsidian6.Notice("No active editor.");
+      new import_obsidian8.Notice("No active editor.");
       return Promise.resolve();
     }
     const selected = editor.getSelection();
@@ -5044,6 +7774,172 @@ var QuranHadithFetcherPlugin = class extends import_obsidian6.Plugin {
     const normalized = mode === "salutation" ? normalizeBlessing(line) : normalizeStandaloneRa(line);
     editor.replaceRange(normalized, { line: cursor.line, ch: 0 }, { line: cursor.line, ch: line.length });
     return Promise.resolve();
+  }
+  async openAllInOneTab() {
+    const existing = this.app.workspace.getLeavesOfType(ALL_IN_ONE_VIEW_TYPE)[0];
+    let leaf = existing;
+    if (!leaf) {
+      leaf = this.app.workspace.getLeaf("tab");
+      await leaf.setViewState({ type: ALL_IN_ONE_VIEW_TYPE, active: true });
+    }
+    await this.app.workspace.revealLeaf(leaf);
+  }
+  createAllInOneHost() {
+    return {
+      getState: () => ({
+        tab: this.pluginSettings.lastAllInOneTab,
+        surah: this.pluginSettings.lastAllInOneSurah,
+        ayah: this.pluginSettings.lastAllInOneAyah,
+        book: this.pluginSettings.lastAllInOneBook,
+        reference: this.pluginSettings.lastAllInOneReference
+      }),
+      saveState: async (state) => {
+        this.pluginSettings.lastAllInOneTab = state.tab;
+        this.pluginSettings.lastAllInOneSurah = state.surah;
+        this.pluginSettings.lastAllInOneAyah = state.ayah;
+        this.pluginSettings.lastAllInOneBook = state.book;
+        this.pluginSettings.lastAllInOneReference = state.reference;
+        await this.saveSettings();
+      },
+      quranOptions: () => this.pluginSettings.lastQuranOptions,
+      hadithOptions: () => this.pluginSettings.lastHadithOptions,
+      saveQuranOptions: async (options) => {
+        await this.saveLastOptions("quran", options);
+      },
+      saveHadithOptions: async (options) => {
+        await this.saveLastOptions("hadith", options);
+      },
+      listCollections: (signal) => this.registry.getHadith(this.pluginSettings.hadithProvider).listCollections({ signal }),
+      quranProviders: () => this.getQuranProviderSummaries().map((provider) => ({ id: provider.id, name: provider.name })),
+      hadithProviders: () => this.getHadithProviderSummaries().map((provider) => ({ id: provider.id, name: provider.name })),
+      quranProviderId: () => this.pluginSettings.quranProvider,
+      hadithProviderId: () => this.pluginSettings.hadithProvider,
+      quranFootnotesSupported: () => this.quranFootnotesSupported(),
+      setQuranProvider: (id) => this.setQuranProvider(id),
+      setHadithProvider: (id) => this.setHadithProvider(id),
+      hadithCapabilities: (collections) => this.hadithUiCapabilities(collections),
+      fetchQuran: async (reference, options, target, back) => {
+        const operation = this.operations.begin();
+        await this.fetchAndInsertQuran(null, reference, operation.id, operation.signal, options, target, back);
+      },
+      fetchHadith: async (collection, references, collections, options, target, back) => {
+        const operation = this.operations.begin();
+        await this.fetchAndInsertHadith(null, references, operation.id, operation.signal, options, collections, target, back);
+      },
+      insertMarkdown: (markdown) => this.insertMarkdownFromView(markdown)
+    };
+  }
+  insertMarkdownFromView(markdown) {
+    const editor = this.getInsertionEditor();
+    if (!editor) {
+      new import_obsidian8.Notice("Open a note to insert the fetched text.");
+      return;
+    }
+    try {
+      this.insertMarkdownBelowCursor(editor, markdown);
+      new import_obsidian8.Notice("Inserted into the active note.");
+    } catch {
+      new import_obsidian8.Notice("Could not insert into the active note. Open a note and try again.");
+    }
+  }
+  getInsertionEditor() {
+    const active = this.getActiveEditor();
+    if (active) return active;
+    if (this.lastActiveEditor) return this.lastActiveEditor;
+    let fallback = null;
+    this.app.workspace.iterateAllLeaves((leaf) => {
+      if (fallback) return;
+      const view = leaf.view;
+      if (view instanceof import_obsidian8.MarkdownView) fallback = view.editor;
+    });
+    return fallback;
+  }
+  async openAllInOne(editor, state) {
+    const operation = this.operations.begin();
+    const provider = this.registry.getHadith(this.pluginSettings.hadithProvider);
+    let collections;
+    try {
+      collections = await provider.listCollections({ signal: operation.signal });
+    } catch (error) {
+      new import_obsidian8.Notice(errorToNotice(error));
+      return;
+    }
+    const hadithCaps = this.hadithUiCapabilities(collections);
+    new AllInOneModal(this.app, {
+      quranOptions: this.pluginSettings.lastQuranOptions,
+      hadithOptions: this.pluginSettings.lastHadithOptions,
+      collections,
+      hadithGradingAvailable: hadithCaps.grading,
+      hadithSanadAvailable: hadithCaps.sanad,
+      providerReferenceAvailable: hadithCaps.providerReference,
+      providerReferenceDefault: hadithCaps.providerReferenceDefault,
+      quranProviders: this.getQuranProviderSummaries().map((provider2) => ({ id: provider2.id, name: provider2.name })),
+      hadithProviders: this.getHadithProviderSummaries().map((provider2) => ({ id: provider2.id, name: provider2.name })),
+      quranProvider: this.pluginSettings.quranProvider,
+      hadithProvider: this.pluginSettings.hadithProvider,
+      quranFootnotesAvailable: this.quranFootnotesSupported(),
+      initialTab: state?.tab ?? this.pluginSettings.lastAllInOneTab,
+      initialSurah: state?.surah ?? this.pluginSettings.lastAllInOneSurah,
+      initialAyah: state?.ayah ?? this.pluginSettings.lastAllInOneAyah,
+      initialBook: state?.book ?? this.pluginSettings.lastAllInOneBook,
+      initialReference: state?.reference ?? this.pluginSettings.lastAllInOneReference,
+      onProviderChange: async (kind, id) => {
+        if (kind === "quran") {
+          await this.setQuranProvider(id);
+          return { quranFootnotesAvailable: this.quranFootnotesSupported() };
+        }
+        await this.setHadithProvider(id);
+        const nextProvider = this.registry.getHadith(this.pluginSettings.hadithProvider);
+        let nextCollections = [];
+        try {
+          nextCollections = await nextProvider.listCollections({ signal: operation.signal });
+        } catch (error) {
+          new import_obsidian8.Notice(errorToNotice(error));
+        }
+        collections = nextCollections;
+        const caps = this.hadithUiCapabilities(nextCollections);
+        return {
+          collections: nextCollections,
+          hadithGradingAvailable: caps.grading,
+          hadithSanadAvailable: caps.sanad,
+          providerReferenceAvailable: caps.providerReference,
+          providerReferenceDefault: caps.providerReferenceDefault
+        };
+      },
+      onSaveState: async (state2) => {
+        this.pluginSettings.lastAllInOneTab = state2.tab;
+        this.pluginSettings.lastAllInOneSurah = state2.surah;
+        this.pluginSettings.lastAllInOneAyah = state2.ayah;
+        this.pluginSettings.lastAllInOneBook = state2.book;
+        this.pluginSettings.lastAllInOneReference = state2.reference;
+        await this.saveSettings();
+      },
+      onFetchQuran: async (reference, options) => {
+        const error = validateQuranReference(reference, this.pluginSettings.quranFetchLimit);
+        if (error) {
+          new import_obsidian8.Notice(`ERROR: ${error}`);
+          return;
+        }
+        await this.saveLastOptions("quran", options);
+        const ayah = reference.startAyah === reference.endAyah ? String(reference.startAyah) : `${reference.startAyah}-${reference.endAyah}`;
+        await this.fetchAndInsertQuran(editor, reference, operation.id, operation.signal, options, void 0, () => {
+          void this.openAllInOne(editor, { tab: "quran", surah: reference.surah, ayah, book: this.pluginSettings.lastAllInOneBook, reference: this.pluginSettings.lastAllInOneReference });
+        });
+      },
+      onFetchHadith: async (collection, references, options, useProviderReference) => {
+        const error = references.map((reference) => validateHadithReference(reference, collections)).find((value) => value !== null);
+        if (error) {
+          new import_obsidian8.Notice(`ERROR: ${error}`);
+          return;
+        }
+        await this.saveLastOptions("hadith", options);
+        const referenceValue = references.map((reference) => reference.endHadithNumber !== void 0 && reference.endHadithNumber !== reference.hadithNumber ? `${reference.hadithNumber}-${reference.endHadithNumber}` : String(reference.hadithNumber)).join(",");
+        await this.fetchAndInsertHadith(editor, references, operation.id, operation.signal, options, collections, void 0, () => {
+          void this.openAllInOne(editor, { tab: "hadith", surah: this.pluginSettings.lastAllInOneSurah, ayah: this.pluginSettings.lastAllInOneAyah, book: collection.id, reference: referenceValue });
+        });
+      },
+      onCancel: () => this.operations.cancel()
+    }).open();
   }
   /**
    * Orchestrate the complete Quran insertion flow: collect UI input, validate it,
@@ -5060,12 +7956,12 @@ var QuranHadithFetcherPlugin = class extends import_obsidian6.Plugin {
     }
     new QuranSurahModal(this.app, async (surah) => this.chooseQuranAyahs(editor, surah, operation.id, operation.signal)).open();
   }
-  chooseQuranAyahs(editor, surah, id, signal) {
+  chooseQuranAyahs(editor, surah, id, signal, initialValue = "") {
     new InputModal(
       this.app,
       `Ayah \u2014 ${String(surah).padStart(3, "0")} ${SURAH_NAMES[surah - 1]}`,
       "e.g. 13 or 13-15",
-      "",
+      initialValue,
       async (value) => {
         const normalized = value.replace(/\s*[-–—]\s*/u, "-");
         const ref = parseQuranReference(`${surah}:${normalized}`);
@@ -5081,24 +7977,31 @@ var QuranHadithFetcherPlugin = class extends import_obsidian6.Plugin {
         const ref = parseQuranReference(`${surah}:${normalized}`);
         return ref ? validateQuranReference(ref, this.pluginSettings.quranFetchLimit) : "Invalid Ayah/range.";
       },
-      "text"
+      "text",
+      "text",
+      { onBack: () => void this.insertQuran(editor) }
     ).open();
   }
   async chooseQuranOptions(editor, ref, id, signal, initialOptions = this.pluginSettings.lastQuranOptions) {
+    const ayahValue = ref.startAyah === ref.endAyah ? String(ref.startAyah) : `${ref.startAyah}-${ref.endAyah}`;
+    const provider = this.registry.getQuran(this.pluginSettings.quranProvider);
     new OptionsModal(
       this.app,
       initialOptions,
-      { arabic: true, english: true, grading: false, quran: true },
+      { arabic: true, english: true, grading: false, quran: true, quranFootnotes: provider.capabilities.quranFootnotes === true, tafsir: true },
       async (options) => {
         await this.saveLastOptions("quran", options);
         await this.fetchAndInsertQuran(editor, ref, id, signal, options);
       },
-      () => this.operations.cancel()
+      () => this.operations.cancel(),
+      () => this.chooseQuranAyahs(editor, ref.surah, id, signal, ayahValue)
     ).open();
   }
-  async fetchAndInsertQuran(editor, ref, id, signal, opts = this.pluginSettings.lastQuranOptions) {
+  async fetchAndInsertQuran(editor, ref, id, signal, opts = this.pluginSettings.lastQuranOptions, preview, back) {
     try {
+      ref = clampQuranReference(ref);
       const provider = this.registry.getQuran(this.pluginSettings.quranProvider);
+      if (opts.quranFootnotes && provider.capabilities.quranFootnotes !== true) opts = { ...opts, quranFootnotes: false };
       const rangeError = validateQuranReference(ref, this.pluginSettings.quranFetchLimit);
       if (rangeError) throw new AppError(rangeError, "validation");
       const translations = await provider.listTranslations({ signal });
@@ -5108,28 +8011,65 @@ var QuranHadithFetcherPlugin = class extends import_obsidian6.Plugin {
       const result = await provider.fetchQuran(ref, translation, { signal });
       if (!this.operations.isCurrent(id)) return;
       const transformed = structuredClone(result);
-      const { normalizeEnglish } = createNormalizers(this.pluginSettings);
+      const { normalizeEnglish, normalizeArabic } = createNormalizers(this.pluginSettings);
       if (this.pluginSettings.romanEnglish) transformed.surahName = normalizeEnglish(transformed.surahName);
       for (const ayah of transformed.ayahs) {
         if (ayah.translation) ayah.translation.text = normalizeEnglish(ayah.translation.text);
         if (ayah.footnotes) for (const footnote of ayah.footnotes) footnote.text = normalizeEnglish(footnote.text);
       }
+      if (opts.tafsir) {
+        const tafsirRange = ref.endAyah - ref.startAyah + 1;
+        if (tafsirRange > this.pluginSettings.tafsirFetchLimit) throw new AppError(`Tafsir fetch limit is ${this.pluginSettings.tafsirFetchLimit} ayahs.`, "validation");
+        const tafsirProvider = this.registry.getTafsir(this.pluginSettings.tafsirProvider);
+        const tafsirs = await tafsirProvider.listTafsirs({ signal });
+        const chosen = tafsirs.find((item) => item.id === this.pluginSettings.tafsirId && item.language.toLowerCase() === this.pluginSettings.tafsirLanguage.toLowerCase()) ?? tafsirs.find((item) => item.id === this.pluginSettings.tafsirId) ?? tafsirs.find((item) => item.groupId === this.pluginSettings.tafsirId) ?? preferredTafsirDefinition(tafsirs);
+        if (!chosen) throw new AppError("No Tafsir is configured for this provider.", "validation");
+        const tafsir = await tafsirProvider.fetchTafsir(ref, chosen, { signal });
+        const normalizeTafsir = chosen.language.toLowerCase() === "ar" ? normalizeArabic : normalizeEnglish;
+        tafsir.ayahs = tafsir.ayahs.map((ayah) => ({ ...ayah, ...ayah.text ? { text: normalizeTafsir(ayah.text) } : {} }));
+        transformed.tafsir = tafsir;
+      }
       transformed.source.sourceUrl = makeQuranUrl(this.pluginSettings.quranWebsite, this.pluginSettings.customQuranUrl, ref.surah, ref.startAyah, ref.endAyah, translation.id);
       transformed.source.providerId = provider.metadata.id;
       const markdown = formatQuran(transformed, { ...this.pluginSettings.formatting, showLink: opts.link }, opts);
-      new PreviewModal(
+      const modal = preview ?? new PreviewModal(
         this.app,
         markdown,
         (edited) => {
-          if (this.operations.isCurrent(id)) editor.replaceRange(edited, editor.getCursor());
-        },
-        () => {
-          if (this.operations.isCurrent(id)) void this.chooseQuranOptions(editor, ref, id, signal, opts);
+          if (editor && this.operations.isCurrent(id)) this.insertMarkdownBelowCursor(editor, edited);
         }
-      ).open();
+      );
+      modal.setMarkdown(markdown);
+      const rangeLength = quranRangeLength(ref);
+      modal.setNavigation({
+        onBack: back ?? (editor ? () => {
+          if (this.operations.isCurrent(id)) void this.chooseQuranOptions(editor, ref, id, signal, opts);
+        } : void 0),
+        onPrevious: () => {
+          if (this.operations.isCurrent(id)) void this.fetchAndInsertQuran(editor, shiftQuranReference(ref, -1, rangeLength), id, signal, opts, modal, back);
+        },
+        onNext: () => {
+          if (this.operations.isCurrent(id)) void this.fetchAndInsertQuran(editor, shiftQuranReference(ref, 1, rangeLength), id, signal, opts, modal, back);
+        },
+        onDecreaseRange: () => {
+          if (this.operations.isCurrent(id)) void this.fetchAndInsertQuran(editor, resizeQuranReference(ref, -1), id, signal, opts, modal, back);
+        },
+        onIncreaseRange: () => {
+          if (this.operations.isCurrent(id)) void this.fetchAndInsertQuran(editor, resizeQuranReference(ref, 1), id, signal, opts, modal, back);
+        },
+        onGoTo: (value) => {
+          const parsed = value.includes(":") ? parseQuranReference(value) : parseQuranReference(`${ref.surah}:${value}`);
+          if (!parsed) {
+            new import_obsidian8.Notice("Invalid Quran reference.");
+            return;
+          }
+          if (this.operations.isCurrent(id)) void this.fetchAndInsertQuran(editor, clampQuranReference(parsed), id, signal, opts, modal, back);
+        }
+      });
+      if (!preview) modal.open?.();
     } catch (error) {
       if (!this.operations.isCurrent(id)) return;
-      new import_obsidian6.Notice(errorToNotice(error));
+      new import_obsidian8.Notice(errorToNotice(error));
     }
   }
   /**
@@ -5146,11 +8086,11 @@ var QuranHadithFetcherPlugin = class extends import_obsidian6.Plugin {
         const collections2 = await provider2.listCollections({ signal: operation.signal });
         const error = selectedRefs.map((ref) => validateHadithReference(ref, collections2)).find((value) => value !== null);
         if (error) {
-          new import_obsidian6.Notice(`ERROR: ${error}`);
+          new import_obsidian8.Notice(`ERROR: ${error}`);
           return;
         }
       } catch (error) {
-        new import_obsidian6.Notice(errorToNotice(error));
+        new import_obsidian8.Notice(errorToNotice(error));
         return;
       }
       await this.chooseHadithOptions(editor, selectedRefs, operation.id, operation.signal);
@@ -5161,7 +8101,7 @@ var QuranHadithFetcherPlugin = class extends import_obsidian6.Plugin {
     try {
       collections = await provider.listCollections({ signal: operation.signal });
     } catch (error) {
-      new import_obsidian6.Notice(errorToNotice(error));
+      new import_obsidian8.Notice(errorToNotice(error));
       return;
     }
     let offlineCollectionIds = /* @__PURE__ */ new Set();
@@ -5171,22 +8111,35 @@ var QuranHadithFetcherPlugin = class extends import_obsidian6.Plugin {
     } catch {
     }
     new CollectionModal(this.app, collections, (collection) => {
-      const isMuslim = collection.id.toLowerCase() === "muslim";
-      const supportsProviderReferences = isMuslim && ["hadith-api", "hadith-json"].includes(provider.metadata.id);
-      const warning = provider.metadata.id === "hadith-json" && collection.id.toLowerCase() === "ibnmajah" ? "Hadith JSON has corrupted Ibn Majah numbering. Use hadith-api or Hadith Unlocked for Ibn Majah references." : void 0;
-      const placeholder = isMuslim ? "e.g. 202, 204a or 202-205,204" : "e.g. 1, 5, 10-15";
-      new InputModal(this.app, `${collection.name} \u2014 Hadith`, placeholder, "", async (value, useProviderReference) => {
-        const normalized = value.replace(/\s*[-–—]\s*/u, "-").trim().toLowerCase();
-        const refs = parseHadithReferences(`${collection.id}:${normalized}`)?.map((ref) => useProviderReference ? { ...ref, referenceSystem: "provider" } : ref);
-        if (!refs) return;
-        await this.chooseHadithOptions(editor, refs, operation.id, operation.signal, collections);
-      }, () => this.operations.cancel(), (value, useProviderReference) => {
-        const normalized = value.replace(/\s*[-–—]\s*/u, "-").trim().toLowerCase();
-        const refs = parseHadithReferences(`${collection.id}:${normalized}`)?.map((ref) => useProviderReference ? { ...ref, referenceSystem: "provider" } : ref);
-        if (!refs) return "Enter numbers, ranges, or comma-separated references (e.g. 1-5,10).";
-        return refs.map((ref) => validateHadithReference(ref, collections)).find((value2) => value2 !== null) ?? null;
-      }, "text", "text", { allowProviderReference: supportsProviderReferences, warning }).open();
+      void this.chooseHadithReference(editor, collection, collections, operation.id, operation.signal);
     }, offlineCollectionIds).open();
+  }
+  chooseHadithReference(editor, collection, collections, id, signal, initialValue = "", initialProviderReference = false) {
+    const provider = this.registry.getHadith(this.pluginSettings.hadithProvider);
+    const isMuslim = collection.id.toLowerCase() === "muslim";
+    const isHadithJson = provider.metadata.id === "hadith-json";
+    const supportsProviderReferences = isMuslim && ["hadith-api", "hadith-json"].includes(provider.metadata.id);
+    const warning = isHadithJson ? collection.id.toLowerCase() === "ibnmajah" ? "HadithJSON collection is incomplete, and its Ibn Majah numbering is corrupted. Use hadith-api or Hadith Unlocked for reliable references." : "HadithJSON collection is incomplete. Some Hadith may be missing or use incorrect numbering; use hadith-api or Hadith Unlocked for reliable references." : void 0;
+    const placeholder = isMuslim ? "e.g. 202, 204a or 202-205,204" : "e.g. 1, 5, 10-15";
+    new InputModal(this.app, `${collection.name} \u2014 Hadith`, placeholder, initialValue, async (value, useProviderReference) => {
+      const normalized = value.replace(/\s*[-–—]\s*/u, "-").trim().toLowerCase();
+      const refs = parseHadithReferences(`${collection.id}:${normalized}`)?.map((ref) => useProviderReference ? { ...ref, referenceSystem: "provider" } : ref);
+      if (!refs) return;
+      await this.chooseHadithOptions(editor, refs, id, signal, collections);
+    }, () => this.operations.cancel(), (value, useProviderReference) => {
+      const normalized = value.replace(/\s*[-–—]\s*/u, "-").trim().toLowerCase();
+      const refs = parseHadithReferences(`${collection.id}:${normalized}`)?.map((ref) => useProviderReference ? { ...ref, referenceSystem: "provider" } : ref);
+      if (!refs) return "Enter numbers, ranges, or comma-separated references (e.g. 1-5,10).";
+      return refs.map((ref) => validateHadithReference(ref, collections)).find((value2) => value2 !== null) ?? null;
+    }, "text", "text", {
+      allowProviderReference: supportsProviderReferences,
+      providerReferenceDefault: initialProviderReference || provider.metadata.id === "hadith-json",
+      providerReferenceDescription: provider.metadata.id === "hadith-json" ? "Use HadithJSON's internal Sahih Muslim numbering. Canonical Sahih Muslim numbering is not properly supported by HadithJSON." : void 0,
+      warning,
+      onBack: () => {
+        void this.insertHadith(editor);
+      }
+    }).open();
   }
   getOfflineHadithCollectionIds(providerId, installed) {
     const ids = /* @__PURE__ */ new Set();
@@ -5207,15 +8160,19 @@ var QuranHadithFetcherPlugin = class extends import_obsidian6.Plugin {
       try {
         collections = await provider.listCollections({ signal });
       } catch (error2) {
-        new import_obsidian6.Notice(errorToNotice(error2));
+        new import_obsidian8.Notice(errorToNotice(error2));
         return;
       }
     }
     const error = refs.map((ref) => validateHadithReference(ref, collections)).find((value) => value !== null);
     if (error) {
-      new import_obsidian6.Notice(`ERROR: ${error}`);
+      new import_obsidian8.Notice(`ERROR: ${error}`);
       return;
     }
+    const firstRef = refs[0];
+    const collection = firstRef ? collections.find((item) => item.id === firstRef.collectionId) : void 0;
+    const initialValue = refs.map((ref) => ref.endHadithNumber !== void 0 && ref.endHadithNumber !== ref.hadithNumber ? `${ref.hadithNumber}-${ref.endHadithNumber}` : String(ref.hadithNumber)).join(",");
+    const initialProviderReference = refs.some((ref) => ref.referenceSystem === "provider");
     new OptionsModal(
       this.app,
       initialOptions,
@@ -5225,18 +8182,20 @@ var QuranHadithFetcherPlugin = class extends import_obsidian6.Plugin {
         // Bukhari and Muslim receive a default Sahih grade when the provider omits one.
         // Keep that fallback user-controlled even for providers without grade metadata.
         grading: provider.capabilities.grading || refs.some((ref) => ["bukhari", "muslim"].includes(ref.collectionId.toLowerCase())),
-        isnad: provider.metadata.id === "hadith-unlocked" || provider.metadata.id === "hadith-api",
+        sanad: provider.metadata.id === "hadith-unlocked",
         traditionalHadithTerms: this.pluginSettings.formatting.traditionalHadithTerms
       },
       async (options) => {
         await this.saveLastOptions("hadith", options);
         await this.fetchAndInsertHadith(editor, refs, id, signal, options, collections);
       },
-      () => this.operations.cancel()
+      () => this.operations.cancel(),
+      collection ? () => this.chooseHadithReference(editor, collection, collections, id, signal, initialValue, initialProviderReference) : void 0
     ).open();
   }
-  async fetchAndInsertHadith(editor, refs, id, signal, opts = this.pluginSettings.lastHadithOptions, collections) {
+  async fetchAndInsertHadith(editor, refs, id, signal, opts = this.pluginSettings.lastHadithOptions, collections, preview, back) {
     try {
+      refs = clampHadithReferences(refs);
       const provider = this.registry.getHadith(this.pluginSettings.hadithProvider);
       const translations = await provider.listTranslations({ signal });
       const translation = translations.find((t) => t.id === this.pluginSettings.hadithTranslation && t.language.toLowerCase() === this.pluginSettings.hadithLanguage.toLowerCase()) ?? translations.find((t) => t.id === this.pluginSettings.hadithTranslation) ?? translations.find((t) => t.language.toLowerCase() === this.pluginSettings.hadithLanguage.toLowerCase()) ?? translations.find((t) => t.id === "eng") ?? translations[0];
@@ -5260,19 +8219,46 @@ var QuranHadithFetcherPlugin = class extends import_obsidian6.Plugin {
         return item;
       });
       const markdown = transformed.length === 1 ? formatHadith(transformed[0], { ...this.pluginSettings.formatting, showLink: opts.link }, opts) : formatHadithRange(transformed, { ...this.pluginSettings.formatting, showLink: opts.link }, opts);
-      new PreviewModal(
+      const modal = preview ?? new PreviewModal(
         this.app,
         markdown,
         (edited) => {
-          if (this.operations.isCurrent(id)) editor.replaceRange(edited, editor.getCursor());
-        },
-        () => {
-          if (this.operations.isCurrent(id)) void this.chooseHadithOptions(editor, refs, id, signal, collections, opts);
+          if (editor && this.operations.isCurrent(id)) this.insertMarkdownBelowCursor(editor, edited);
         }
-      ).open();
+      );
+      modal.setMarkdown(markdown);
+      const rangeLength = hadithRangeLength(refs);
+      modal.setNavigation({
+        onBack: back ?? (editor ? () => {
+          if (this.operations.isCurrent(id)) void this.chooseHadithOptions(editor, refs, id, signal, collections, opts);
+        } : void 0),
+        onPrevious: () => {
+          if (this.operations.isCurrent(id)) void this.fetchAndInsertHadith(editor, shiftHadithReferences(refs, -1, rangeLength), id, signal, opts, collections, modal, back);
+        },
+        onNext: () => {
+          if (this.operations.isCurrent(id)) void this.fetchAndInsertHadith(editor, shiftHadithReferences(refs, 1, rangeLength), id, signal, opts, collections, modal, back);
+        },
+        onDecreaseRange: () => {
+          if (this.operations.isCurrent(id)) void this.fetchAndInsertHadith(editor, resizeHadithReferences(refs, -1), id, signal, opts, collections, modal, back);
+        },
+        onIncreaseRange: () => {
+          if (this.operations.isCurrent(id)) void this.fetchAndInsertHadith(editor, resizeHadithReferences(refs, 1), id, signal, opts, collections, modal, back);
+        },
+        onGoTo: (value) => {
+          const collectionId = refs[0]?.collectionId;
+          if (!collectionId) return;
+          const parsed = parseHadithReferences(value.includes(":") ? value : `${collectionId}:${value}`);
+          if (!parsed) {
+            new import_obsidian8.Notice("Invalid Hadith reference.");
+            return;
+          }
+          if (this.operations.isCurrent(id)) void this.fetchAndInsertHadith(editor, clampHadithReferences(parsed), id, signal, opts, collections, modal, back);
+        }
+      });
+      if (!preview) modal.open?.();
     } catch (error) {
       if (!this.operations.isCurrent(id)) return;
-      new import_obsidian6.Notice(errorToNotice(error));
+      new import_obsidian8.Notice(errorToNotice(error));
     }
   }
 };

@@ -1,0 +1,28 @@
+---
+aliases:
+  - 48:26
+  - Surah Al-Fath, verse 26
+  - Qur'an 48:26
+  - Remember when the disbelievers had filled their hearts with pride
+  - the pride of pre-Islamic ignorance
+  - then Allah sent down His serenity upon His Messenger and the believers
+  - inspiring them to uphold the declaration of faith
+  - for they were better entitled and more worthy of it
+  - And Allah has perfect knowledge of all things
+tags:
+  - noteType/reference
+  - subjectType/ayah
+surahName: "[[Marājiʿ/Qur’ān/الفتح · Al-Fath/الفتح · Al-Fath|Al-Fath]]"
+surahArabicName: "[الفتح](https://quran.com/48)"
+surahNumber: 48
+ayahNumber: 26
+arabicContent: إِذْ جَعَلَ ٱلَّذِينَ كَفَرُوا۟ فِى قُلُوبِهِمُ ٱلْحَمِيَّةَ حَمِيَّةَ ٱلْجَـٰهِلِيَّةِ فَأَنزَلَ ٱللَّهُ سَكِينَتَهُۥ عَلَىٰ رَسُولِهِۦ وَعَلَى ٱلْمُؤْمِنِينَ وَأَلْزَمَهُمْ كَلِمَةَ ٱلتَّقْوَىٰ وَكَانُوٓا۟ أَحَقَّ بِهَا وَأَهْلَهَا ۚ وَكَانَ ٱللَّهُ بِكُلِّ شَىْءٍ عَلِيمًا
+---
+> [!quote] <span class="quran-bismillah">[بِسْمِ ٱللَّهِ ٱلرَّحْمَـٰنِ ٱلرَّحِيمِ](https://quran.com/48/26)</span>
+> <span class="quran-arabic">إِذْ جَعَلَ ٱلَّذِينَ كَفَرُوا۟ فِى قُلُوبِهِمُ ٱلْحَمِيَّةَ حَمِيَّةَ ٱلْجَـٰهِلِيَّةِ فَأَنزَلَ ٱللَّهُ سَكِينَتَهُۥ عَلَىٰ رَسُولِهِۦ وَعَلَى ٱلْمُؤْمِنِينَ وَأَلْزَمَهُمْ كَلِمَةَ ٱلتَّقْوَىٰ وَكَانُوٓا۟ أَحَقَّ بِهَا وَأَهْلَهَا ۚ وَكَانَ ٱللَّهُ بِكُلِّ شَىْءٍ عَلِيمًا</span>
+>
+> ˹Remember˺ when the disbelievers had filled their hearts with pride—the pride of ˹pre-Islamic˺ ignorance[^1]—then Allah sent down His serenity upon His Messenger and the believers, inspiring them to uphold the declaration of faith,[^2] for they were better entitled and more worthy of it. And Allah has ˹perfect˺ knowledge of all things.
+
+[^1]: This is when the pagans prevented the Prophet (ﷺ) and the believers from entering the Sacred House for ’umrah and the arrogance they showed when drafting the peace agreement.
+
+[^2]: The declaration of faith that there is only one God to be worshipped and that Muḥammad (ﷺ) is His Messenger.

@@ -27,12 +27,12 @@
             "state": {
               "type": "markdown",
               "state": {
-                "file": "Masūdāt/how exhortation came about.md",
-                "mode": "preview",
+                "file": "Marājiʿ/Qur’ān/آل عمران · Ali 'Imran/آل عمران · Ali 'Imran · 95.md",
+                "mode": "source",
                 "source": false
               },
               "icon": "lucide-file",
-              "title": "how exhortation came about"
+              "title": "آل عمران · Ali 'Imran · 95"
             }
           },
           {
@@ -41,12 +41,12 @@
             "state": {
               "type": "markdown",
               "state": {
-                "file": "The Calamity Of Aberrated Cogitation.md",
+                "file": "README.md",
                 "mode": "source",
                 "source": false
               },
               "icon": "lucide-file",
-              "title": "The Calamity Of Aberrated Cogitation"
+              "title": "README"
             }
           }
         ],
@@ -113,7 +113,7 @@
       }
     ],
     "direction": "horizontal",
-    "width": 273.5
+    "width": 200
   },
   "right": {
     "id": "09875ecb8b646b8f",
@@ -122,7 +122,7 @@
       {
         "id": "178049e861d7b8db",
         "type": "tabs",
-        "dimension": 76.74418604651163,
+        "dimension": 68.59060402684564,
         "children": [
           {
             "id": "82bccbe36756be44",
@@ -176,7 +176,7 @@
       {
         "id": "5378b58930c2e75c",
         "type": "tabs",
-        "dimension": 23.255813953488367,
+        "dimension": 31.409395973154364,
         "children": [
           {
             "id": "96b644ed2e9f29e2",
@@ -233,7 +233,7 @@
             "state": {
               "type": "localgraph",
               "state": {
-                "file": "The Calamity Of Aberrated Cogitation.md",
+                "file": "README.md",
                 "options": {
                   "collapse-filter": true,
                   "search": "",
@@ -262,7 +262,7 @@
                   "repelStrength": 10,
                   "linkStrength": 1,
                   "linkDistance": 250,
-                  "scale": 1.2884187516294774,
+                  "scale": 0.3751702731077394,
                   "close": true
                 }
               },
@@ -295,50 +295,50 @@
       "zotlit:Open Zotero library": false
     }
   },
-  "active": "88eff596f56a57bc",
+  "active": "2212fc8c5041d39a",
   "lastOpenFiles": [
-    "Masūdāt/how exhortation came about.md",
     "The Calamity Of Aberrated Cogitation.md",
-    "Masūdāt/chapter 11.md",
-    "Untitled.md",
-    "ILM                                      ONIC.md",
-    "Masūdāt/Qur’ān/آل عمران · Ali 'Imran/آل عمران · Ali 'Imran · 11.md",
-    "Masūdāt/Qur’ān/آل عمران · Ali 'Imran/آل عمران · Ali 'Imran · 10.md",
-    "Masūdāt/quran_querer/test/golden/v3/ayah-4-11.md",
-    "Masūdāt/quran_querer/test/golden/v3/ayah-1-1.md",
-    "Masūdāt/quran_querer/test/golden/v3/ayah-73-1.md",
-    "Masūdāt/quran_querer/test/golden/v3/ayah-9-1.md",
-    "Masūdāt/Qur’ān/الفاتحة · Al-Fatihah/الفاتحة · Al-Fatihah · 7.md",
-    "Masūdāt/quran_querer/status/PROGRESS.md.tmp.6000.1795888506945",
-    "Masūdāt/quran_querer/test/golden/v3/ayah-1-7.md",
+    "Marājiʿ/Qur’ān/الأنبياء · Al-Anbya/الأنبياء · Al-Anbya.md",
+    "Arkhīf/Sijillāt/Qur’ān.base",
+    "Marājiʿ/Qur’ān/ص · Sad/ص · Sad.md",
+    "Marājiʿ/Qur’ān/البقرة · Al-Baqarah/البقرة · Al-Baqarah.md",
+    "Marājiʿ/Qur’ān/الزمر · Az-Zumar/الزمر · Az-Zumar.md",
+    "Marājiʿ/Qur’ān/آل عمران · Ali 'Imran/آل عمران · Ali 'Imran · 95.md",
+    "Marājiʿ/Qur’ān/آل عمران · Ali 'Imran/آل عمران · Ali 'Imran.md",
+    "Marājiʿ/Qur’ān/آل عمران · Ali 'Imran/آل عمران · Ali 'Imran · 3.md",
+    "Marājiʿ/Qur’ān/آل عمران · Ali 'Imran/آل عمران · Ali 'Imran · 4.md",
+    "Arkhīf/Sijillāt/Qawālib.base",
+    "Arkhīf/Sijillāt/Marājiʿ.base",
+    "Arkhīf/Sijillāt/Mudawwanāt.base",
+    "Marājiʿ/Qur’ān/آل عمران · Ali 'Imran/آل عمران · Ali 'Imran · 99.md",
+    "README.md",
+    "Marājiʿ/Qur’ān/آل عمران · Ali 'Imran/آل عمران · Ali 'Imran · 97.md",
+    "Masūdāt/Qur'anQuerer/test/lib/validate.mjs",
+    "Masūdāt/Qur'anQuerer/test/lib/fixtures.mjs",
+    "Masūdāt/Qur'anQuerer/test/golden/v3",
+    "Masūdāt/Qur'anQuerer/test/fixtures/footnotes",
+    "Masūdāt/Qur'anQuerer/scripts/lib/footnoteLayout.js",
+    "Masūdāt/Qur'anQuerer/scripts/lib/fontTables.js",
+    "Masūdāt/Qur'anQuerer/node_modules/yaml/README.md",
+    "Masūdāt/Qur'anQuerer/node_modules/universalify/README.md",
+    "Masūdāt/Qur'anQuerer/node_modules/web-streams-polyfill/README.md",
+    "Masūdāt/Qur'anQuerer/node_modules/nth-check/README.md",
+    "Masūdāt/Qur'anQuerer/node_modules/node-html-parser/README.md",
+    "Masūdāt/Qur'anQuerer/node_modules/node-html-parser/CHANGELOG.md",
+    "Masūdāt/Qur'anQuerer/node_modules/node-html-markdown/README.md",
+    "Masūdāt/Qur'anQuerer/node_modules/node-html-markdown/CHANGELOG.md",
+    "Masūdāt/Qur'anQuerer/node_modules/node-fetch/README.md",
+    "Masūdāt/Qur'anQuerer/node_modules/node-fetch/LICENSE.md",
+    "Masūdāt/Qur'anQuerer/node_modules/node-domexception/README.md",
+    "Masūdāt/Qur'anQuerer/node_modules/he/README.md",
+    "Masūdāt/Qur'anQuerer/node_modules/jsonfile/README.md",
+    "Masūdāt/Qur'anQuerer/node_modules/jsonfile/CHANGELOG.md",
     "Arkhīf/Murfaqāt/20261127 - branding, maybe, idk.png",
-    "Masūdāt/quran_querer/status/finish-real-font-fix-preview.log",
-    "Masūdāt/quran_querer/status/finish-real-font-fix-tests.log",
-    "Masūdāt/Qur’ān/الفاتحة · Al-Fatihah/الفاتحة · Al-Fatihah.md",
-    "Masūdāt/quran_querer/status/finish-deploy-dry-run.log",
-    "Masūdāt/quran_querer/status/finish-deploy-tests.log",
-    "Masūdāt/quran_querer/test/golden/v3/ayah-2-104.md",
-    "Masūdāt/quran_querer/CONSTITUTION.md.tmp.6000.1795880850194",
-    "Masūdāt/quran_querer/status/finish-restage-check.log",
-    "Masūdāt/quran_querer/status/finish-restage-verify-output.log",
-    "Masūdāt/quran_querer/status/finish-restage.log",
-    "Masūdāt/quran_querer/status/finish-template-preview.log",
-    "Masūdāt/quran_querer/status/PROGRESS.md",
     "Arkhīf/Murfaqāt/20261127 - oneDayEventually.jpg",
     "Arkhīf/Murfaqāt/20261107 - perfectedtheliteratureflow.png",
     "Arkhīf/Murfaqāt/20261101 - examtomorrowbutthisishype.png",
     "Arkhīf/Murfaqāt/Tagging_with_Templates.png",
     "Arkhīf/Murfaqāt/notes.png",
-    "Masūdāt/Journals/261127 - Sovereignty, my deepest desire.md",
-    "Masūdāt/Journals/261029 - Initial Architecture Idea.md",
-    "Masūdāt/Journals/261116 - Mid November Transitions.md",
-    "Masūdāt/Ilmonic/The Work I've Done So Far.md",
-    "Masūdāt/Ilmonic/Reasons Behinds Ilmonic.md",
-    "Masūdāt/Ilmonic/amazingly it's really that interseting.md",
-    "Masūdāt/Ilmonic/What does this note do even.md",
-    "Masūdāt/Ilmonic/Ilmonic.md",
-    "Masūdāt/quran_querer/LINK_CHANGES.md",
-    "Masūdāt/quran_querer/TEMPLATES.md",
     "Masūdāt/Journals/WIN_20261023_16_19_19_Pro.jpg",
     "Arkhīf/Murfaqāt/Pasted image 20261020104214.png",
     "Arkhīf/Murfaqāt/Pasted image 20261116085324.png",
