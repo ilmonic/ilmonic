@@ -48,6 +48,16 @@
               "icon": "lucide-file",
               "title": "README"
             }
+          },
+          {
+            "id": "5f4acf4226e13671",
+            "type": "leaf",
+            "state": {
+              "type": "empty",
+              "state": {},
+              "icon": "lucide-file",
+              "title": "New tab"
+            }
           }
         ],
         "currentTab": 2
@@ -113,7 +123,7 @@
       }
     ],
     "direction": "horizontal",
-    "width": 200
+    "width": 248.71684646606445
   },
   "right": {
     "id": "09875ecb8b646b8f",
@@ -297,7 +307,18 @@
   },
   "active": "2212fc8c5041d39a",
   "lastOpenFiles": [
+    "The Human Non-Compliance Propensity.md",
+    "Marājiʿ/Imām Ibn al-Jawzī.md",
+    "Marājiʿ/Captured Thoughts.md",
+    "README.md",
+    "Religious Exhortations' Eventual Futility.md",
+    "Preparation Is The Perpetual Pursuit.md",
+    "The Boundless Divine Grace.md",
     "The Calamity Of Aberrated Cogitation.md",
+    "Arkhīf/Qawālib/Permanent.md",
+    "Arkhīf/Qawālib/Author Reference.md",
+    "Arkhīf/Qawālib/Ayah Reference.md",
+    "Arkhīf/Qawālib/Book Literature.md",
     "Marājiʿ/Qur’ān/الأنبياء · Al-Anbya/الأنبياء · Al-Anbya.md",
     "Arkhīf/Sijillāt/Qur’ān.base",
     "Marājiʿ/Qur’ān/ص · Sad/ص · Sad.md",
@@ -311,7 +332,6 @@
     "Arkhīf/Sijillāt/Marājiʿ.base",
     "Arkhīf/Sijillāt/Mudawwanāt.base",
     "Marājiʿ/Qur’ān/آل عمران · Ali 'Imran/آل عمران · Ali 'Imran · 99.md",
-    "README.md",
     "Marājiʿ/Qur’ān/آل عمران · Ali 'Imran/آل عمران · Ali 'Imran · 97.md",
     "Masūdāt/Qur'anQuerer/test/lib/validate.mjs",
     "Masūdāt/Qur'anQuerer/test/lib/fixtures.mjs",
@@ -323,16 +343,6 @@
     "Masūdāt/Qur'anQuerer/node_modules/universalify/README.md",
     "Masūdāt/Qur'anQuerer/node_modules/web-streams-polyfill/README.md",
     "Masūdāt/Qur'anQuerer/node_modules/nth-check/README.md",
-    "Masūdāt/Qur'anQuerer/node_modules/node-html-parser/README.md",
-    "Masūdāt/Qur'anQuerer/node_modules/node-html-parser/CHANGELOG.md",
-    "Masūdāt/Qur'anQuerer/node_modules/node-html-markdown/README.md",
-    "Masūdāt/Qur'anQuerer/node_modules/node-html-markdown/CHANGELOG.md",
-    "Masūdāt/Qur'anQuerer/node_modules/node-fetch/README.md",
-    "Masūdāt/Qur'anQuerer/node_modules/node-fetch/LICENSE.md",
-    "Masūdāt/Qur'anQuerer/node_modules/node-domexception/README.md",
-    "Masūdāt/Qur'anQuerer/node_modules/he/README.md",
-    "Masūdāt/Qur'anQuerer/node_modules/jsonfile/README.md",
-    "Masūdāt/Qur'anQuerer/node_modules/jsonfile/CHANGELOG.md",
     "Arkhīf/Murfaqāt/20261127 - branding, maybe, idk.png",
     "Arkhīf/Murfaqāt/20261127 - oneDayEventually.jpg",
     "Arkhīf/Murfaqāt/20261107 - perfectedtheliteratureflow.png",

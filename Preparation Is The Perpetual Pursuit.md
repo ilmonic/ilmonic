@@ -7,8 +7,6 @@ chapterNumber: "9"
 chapterName: Prepare for what Comes After Death
 ---
 A great way [[Marājiʿ/Imām Ibn al-Jawzī|Imām Ibn al-Jawzī]] started his section by a claim.
-																																																								A claim so simple you want to jump of the tenth floor:
-> Every intellegent person must prepare for an eventual + unexpected day.
 
 So simple.
 Provides a simple example:

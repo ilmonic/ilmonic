@@ -1,3 +1,7 @@
+---
+tags:
+  - noteType/permanent
+---
 Recent reflections on light steerage from a friend made me dawn on the solemnity of pursuit of knowledge, with its transmissions being far more precarious.
 
 And I started to ease off a little on my now-called infringements. A dunning-Kruger effect at play.

@@ -45,7 +45,7 @@ As in the remembrance of the past you establish that:
 > «صيد الخاطر» (ص25):  
 > «فبقيت مرارة الأسى بلا مقاوم»
 
-And yet perpetual establishment of such fact never ceases the human to keep testing it and "making sure", thus establishing **another** **fact**, [[Mudawwanāt/The Human Non-Compliance Propensity|The Human Non-Compliance Propensity]].
+And yet perpetual establishment of such fact never ceases the human to keep testing it and "making sure", thus establishing **another** **fact**, [[The Human Non-Compliance Propensity|The Human Non-Compliance Propensity]].
 
 > [!Quote] [[Marājiʿ/Captured Thoughts|Captured Thoughts]] Page [72](zotero://open/library/items/FYSA9UFZ?annotation=UTMHWADE&page=72)
 >

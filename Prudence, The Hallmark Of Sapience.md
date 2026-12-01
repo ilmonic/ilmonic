@@ -6,7 +6,7 @@ book: "[[Marājiʿ/Captured Thoughts|Captured Thoughts]]"
 chapterNumber: "5"
 chapterName: Cautiousness is the Path to Safety
 ---
-It is a symptom of great sapience to be skeptical of oneself, expanded on in [[Mudawwanāt/The Indispensability Of Self-Scrutiny|The Indispensability Of Self-Scrutiny]] where I've argued the validity or rather the entailment of such prudence in carrying off this life and the after.
+It is a symptom of great sapience to be skeptical of oneself, expanded on in [[The Indispensability Of Self-Scrutiny|The Indispensability Of Self-Scrutiny]] where I've argued the validity or rather the entailment of such prudence in carrying off this life and the after.
 
 > [!Quote] [[Marājiʿ/Captured Thoughts|Captured Thoughts]] Page [76](zotero://open/library/items/FYSA9UFZ?annotation=B53SGFNZ&page=76)
 >
