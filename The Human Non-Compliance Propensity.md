@@ -5,6 +5,7 @@ tags:
 book: "[[Marājiʿ/Captured Thoughts|Captured Thoughts]]"
 chapterNumber: "2"
 chapterName: Worldly Pleasures versus Pleasures of the Hereafter
+post:
 ---
 We are more often inclined to the worldly pleasure more than it is to the Hereafter despite the persistent warnings and promises of the Qur'an.
 It's indeed in our nature. Beautifully depicted by this metaphor by [[Marājiʿ/Imām Ibn al-Jawzī|Imām Ibn al-Jawzī]]:
