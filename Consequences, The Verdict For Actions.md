@@ -16,9 +16,7 @@ Which implies the literal **vitality** of those decisions, for they perpetually 
 > «صيد الخاطر» (ص25):  
 > «من عاين بعين بصيرته تناهي الأمور في بداياتها نال خيرها، ونجا من شرها، ومن لم ير العواقب، غلب عليه الحس، فعاد عليه بالأسلم ما طلب منه السلامة، وبالنصب1 ما رجا منه الراحة.»
 
-Precisely what "**Delayed-Gratification**" was all about, and those discipline extremist gurus centered their career around.
-
-[[Marājiʿ/Imām Ibn al-Jawzī|Imām Ibn al-Jawzī]] will then point to the contemplate of the past as the foundation to decision making process:
+[[Marājiʿ/Imām Ibn al-Jawzī|Imām Ibn al-Jawzī]] will then point to the contemplate of the past as the foundation to decision making process and a testament to the Delayed-Gratification principle:
 
 > [!Quote] [[Marājiʿ/Captured Thoughts|Captured Thoughts]] Page [71](zotero://open/library/items/FYSA9UFZ?annotation=LXUE7QTX&page=71)
 >
