@@ -1,54 +1,52 @@
 # 1. Overview
-The vault's entire existence serves an ecosystem for efficient and effective knowledge synthesis.
-If at any point it failed to provide such, the vault's architecture demands urgent refactoring.
-In this documentation, I present a snapshot the Ilmonic's architecture *(throughout its many needful evolutions)*. 
+The vault's entire existence is the sustenance of an efficient and effective ecosystem for  **knowledge synthesis**. *(with the definition of synthesis painstakingly updated over time)*
+
+If at any point it failed to serves such purpose, the vault's architecture demands urgent axiomatic refactoring.
+
+In this documentation, I present a synopsis the Ilmonic's architecture. 
 # 2. Objectives
-The **synthesis** and **publish** of well established and insightful Islamic knowledge.
+The **synthesis** and **publish** of authenticated and insightful Islamic knowledge.
 # 3. Principles
 
 One principle that rules all else on Ilmon's Vault:
-1. [**Notes Over App**](https://stephango.com/file-over-app), I also call it "Identity Within" *(file's definition lives in the file itself)*. Diligently advocated for by the owner of Obsidian, Kepano.
+1. [**Notes Over App**](https://stephango.com/file-over-app): Also known as Identity Within. Diligently advocated for by the owner of Obsidian, Kepano.
 
 In working towards both objectives mentioned above, the notes will have to be:
-2. **Low Entropy**: Streamlined, Unintimidating and Compelling*(synthesis objective)*
-3. **Refined Candor**: Polished, Unvarnished and Visually-appealing *(publishing objective, this is purely for my own enjoyment)*
-
-In the pursuit of the much anticipated *(yet somehow sudden)* epiphanies there must be a reliable system to follow. I will of course outsource the thinking on that to:
-4. **Luhmann's Zettelkasten System**: Implying three types of notes *(literature `Mudawwanāt` and permanent)*, a system that proves itself over and over again. *(for the fleeting that's a separate irrelevant flow)*
-
-And to fulfill the publishing criteria, as well as the credibility for my own most often lacking speech:
-5. **Traceability**: All claims are referenced and instantly clearly verifiable. With "**References**" having their own established ecosystems *(`Marājiʿ`)*.
-
-And most definitely:
-6. NO ARTIFICIAL INTELLIGENCE. ALL BY THE HANDS AND THROUGH THE CONTEMPLATION OF A RAW HUMAN :D
-Although I might ironically feed it.
+2. **Low Entropy**: Minimal yet Scalable, Modular yet Cohesive, Systematic yet fully Pragmatic.
+3. **Polished Sophistication**: Elegant, Eloquent and Tasteful. *(purely enjoyment purposes)*
+4. **Luhmann's Zettlekasten System**: Implementing literature and permanent notes. A system proving itself over and over again.
+5. **Rigorous Provenance**: All claims are Scrupulously cited and instantly verifiable. With "**References**" having their own established ecosystems *(`Marājiʿ`)*.
+6. No AI: The most definitive and crucial of rules. Everything in this vault is by the hand and through the contemplation of raw *(and pretty)* human.
 # 4. Structure
 
-The first Principle above underlines the dispensability of folder structure.
-That is ONLY serving as a navigational anchor *(as well as cool factor, very important)*
+All non-reference notes are in the root.
+All reference notes are in `Marājiʿ/`.
+All non-notes are in `Arkhīf/`.
 
-> **ALL NOTES ARE IN THE ROOT.**
+| Folder     | Arabic | Meaning    | Holds                                                                                                              |
+| ---------- | ------ | ---------- | ------------------------------------------------------------------------------------------------------------------ |
+| `Arkhīf/`  | أرشيف  | archive    | Everything that is embedded in a note.<br>Contains `Iṣdārāt/`, `Lawḥāt/`, `Murfaqāt/`, `Qawālib/` and `Sijillāt/`. |
+| `Marājiʿ/` | مراجع  | references | Markdown notes about one specific work, person, concept, domain or scripture                                       |
 
-| Folder     | Arabic | Meaning    | Holds                                                                                      |
-| ---------- | ------ | ---------- | ------------------------------------------------------------------------------------------ |
-| `Arkhīf/`  | أرشيف  | archive    | Everything that is not a note. Contains `Murfaqāt/`, `Qawālib/`, `Sijillāt/` and `Lawḥāt/` |
-| `Marājiʿ/` | مراجع  | references | Markdown notes about one specific work, person, concept, domain or scripture               |
+> `Arkhīf` contains all that's excluded from search. But serves in the publication `Iṣdārāt`, organization `Lawḥāt`, embedding `Murfaqāt`, creation `Qawālib` and querying `Sijillāt` of the notes and their references.
 
-*`Arkhīf`* contains all that's excluded from search. But serves in the creation *(`Qawālib`)*, querying *(`Sijillāt`)* and organizations *(`Lawḥāt`)* of the notes and their references.
+Principle #1 only governs notes, meaning `Arkhīf` alone has subfolders:
 
-| Subfolder          | Arabic | Meaning     | Holds                                                                         |
-| ------------------ | ------ | ----------- | ----------------------------------------------------------------------------- |
-| `Arkhīf/Murfaqāt/` | مرفقات | attachments | Anything embedded in a note that is not a note: images, voice notes, drawings |
-| `Arkhīf/Qawālib/`  | قوالب  | templates   | The Templates plugin's source folder. Holds no vault content                  |
-| `Arkhīf/Sijillāt/` | سجلات  | records     | The Obsidian bases  *(`.base` files)*                                         |
-| `Arkhīf/Lawḥāt/`   | لوحات  | boards      | The Obsidian canvases  *(`.canvas` files)*                                    |
-`Marājiʿ` previously had `Aʿmāl`, `ʿUlamāʾ` and `ʿUlūm` *("for the better management of referencing types as well as their re-occurrence possibility")*, but that quickly appears to be a flawed excuse whilst contradicting The Identity Within principle. 
+| Subfolder          | Arabic  | Meaning     | Holds                                                                         |
+| ------------------ | ------- | ----------- | ----------------------------------------------------------------------------- |
+| `Arkhīf/Iṣdārāt/`  | إصدارات | releases    | One folder per posted carousel with its slides.                               |
+| `Arkhīf/Murfaqāt/` | مرفقات  | attachments | Anything embedded in a note that is not a note: images, voice notes, drawings |
+| `Arkhīf/Qawālib/`  | قوالب   | templates   | The Templates plugin's source folder. Holds no vault content                  |
+| `Arkhīf/Sijillāt/` | سجلات   | records     | The Obsidian bases  *(`.base` files)*                                         |
+| `Arkhīf/Lawḥāt/`   | لوحات   | boards      | The Obsidian canvases  *(`.canvas` files)*                                    |
+
 # 5. Entities
 
-| Note Type \ Subject Type             | `subjectType/book`                                               | `subjectType/author`                                  | `subjectType/field` |
-| ------------------------------------ | ---------------------------------------------------------------- | ----------------------------------------------------- | ------------------- |
-| `noteType/reference` *(Mudawwanāt/)* | [[Arkhīf/Qawālib/zotlit-profile.default\|Zotero Book Reference]] | [[Arkhīf/Qawālib/Author Reference\|Author Reference]] | Not defined yet.    |
-| `noteType/literature` *(Marājiʿ/)*   | [[Arkhīf/Qawālib/Book Literature\|Book Literature]]              | Not defined yet.                                      | Not defined yet.    |
+| Note Type \ Subject Type | `subjectType/book`                                               | `subjectType/author`                                  | `subjectType/field` |
+| ------------------------ | ---------------------------------------------------------------- | ----------------------------------------------------- | ------------------- |
+| `noteType/reference`     | [[Arkhīf/Qawālib/zotlit-profile.default\|Zotero Book Reference]] | [[Arkhīf/Qawālib/Author Reference\|Author Reference]] | Not defined yet.    |
+| `noteType/literature`    | [[Arkhīf/Qawālib/Book Literature\|Book Literature]]              | Not defined yet.                                      | Not defined yet.    |
+| `noteType/permanent`     |                                                                  |                                                       |                     |
 # 6. Relations
 
 
