@@ -13,12 +13,12 @@
             "state": {
               "type": "markdown",
               "state": {
-                "file": "Consequences, The Verdict For Actions.md",
+                "file": "Ambition, The Indicative Of Intellect.md",
                 "mode": "source",
                 "source": false
               },
               "icon": "lucide-file",
-              "title": "Consequences, The Verdict For Actions"
+              "title": "Ambition, The Indicative Of Intellect"
             }
           }
         ]
@@ -93,7 +93,7 @@
       {
         "id": "178049e861d7b8db",
         "type": "tabs",
-        "dimension": 68.59060402684564,
+        "dimension": 59.527121001390825,
         "children": [
           {
             "id": "82bccbe36756be44",
@@ -147,7 +147,7 @@
       {
         "id": "5378b58930c2e75c",
         "type": "tabs",
-        "dimension": 31.409395973154364,
+        "dimension": 40.47287899860918,
         "children": [
           {
             "id": "96b644ed2e9f29e2",
@@ -155,7 +155,7 @@
             "state": {
               "type": "backlink",
               "state": {
-                "file": "Religious Exhortations' Eventual Futility.md",
+                "file": "Ambition, The Indicative Of Intellect.md",
                 "collapseAll": true,
                 "extraContext": false,
                 "sortOrder": "alphabetical",
@@ -189,7 +189,7 @@
             "state": {
               "type": "outline",
               "state": {
-                "file": "Mudawwanāt/Consequences As Verdict For Actions.md",
+                "file": "Ambition, The Indicative Of Intellect.md",
                 "followCursor": false,
                 "showSearch": false,
                 "searchQuery": ""
@@ -204,7 +204,7 @@
             "state": {
               "type": "localgraph",
               "state": {
-                "file": "README.md",
+                "file": "Ambition, The Indicative Of Intellect.md",
                 "options": {
                   "collapse-filter": true,
                   "search": "",
@@ -241,13 +241,11 @@
               "title": "Local graph"
             }
           }
-        ],
-        "currentTab": 3
+        ]
       }
     ],
     "direction": "horizontal",
-    "width": 415.0999755859375,
-    "collapsed": true
+    "width": 415.0999755859375
   },
   "left-ribbon": {
     "hiddenItems": {
@@ -269,6 +267,13 @@
   },
   "active": "1f7b587f64cb15ac",
   "lastOpenFiles": [
+    "Marājiʿ/Captured Thoughts.md",
+    "Punishment As The Embellishment Of It.md",
+    "Prudence, The Hallmark Of Sapience.md",
+    "The Human Non-Compliance Propensity.md",
+    "Consequences, The Verdict For Actions.md",
+    "Religious Exhortations' Eventual Futility.md",
+    "README.md",
     "Arkhīf/Iṣdārāt/26.12.03 - Verdicts/Cover.png",
     "Arkhīf/Iṣdārāt/26.12.03 - Verdicts/Slide 1.png",
     "Arkhīf/Iṣdārāt/26.12.03 - Verdicts/Slide 2.png",
@@ -281,17 +286,11 @@
     "Arkhīf/Iṣdārāt/Slide 1.png",
     "Arkhīf/Iṣdārāt/Slide 2.png",
     "Arkhīf/Iṣdārāt/Slide 3.png",
-    "Arkhīf/Iṣdārāt/Slide 6.png",
-    "The Human Non-Compliance Propensity.md",
-    "README.md",
-    "Consequences, The Verdict For Actions.md",
     "Arkhīf/Iṣdārāt/26.12.02 - Non-Compliance",
     "Marājiʿ/Imām Ibn al-Jawzī.md",
     "Arkhīf/Iṣdārāt",
-    "Religious Exhortations' Eventual Futility.md",
     "Arkhīf/Iṣdārāt/26.11.01 - Exhortations",
     "Marājiʿ/Qur’ān/آل عمران · Ali 'Imran/آل عمران · Ali 'Imran · 95.md",
-    "Marājiʿ/Captured Thoughts.md",
     "The Boundless Divine Grace.md",
     "The Indispensability Of Self-Scrutiny.md",
     "Preparation Is The Perpetual Pursuit.md",
@@ -314,7 +313,6 @@
     "Marājiʿ/Qur’ān/آل عمران · Ali 'Imran/آل عمران · Ali 'Imran · 99.md",
     "Marājiʿ/Qur’ān/آل عمران · Ali 'Imran/آل عمران · Ali 'Imran · 97.md",
     "Masūdāt/Qur'anQuerer/test/lib/validate.mjs",
-    "Masūdāt/Qur'anQuerer/node_modules/yaml/README.md",
     "Arkhīf/Lawḥāt/11062026 - Ilmon'sVaultStructure.canvas",
     "Tiesin Workflow Overview V1.canvas"
   ]
