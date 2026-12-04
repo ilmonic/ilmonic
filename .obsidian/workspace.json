@@ -11,14 +11,12 @@
             "id": "1f7b587f64cb15ac",
             "type": "leaf",
             "state": {
-              "type": "markdown",
+              "type": "image",
               "state": {
-                "file": "Punishment As The Embellishment Of It.md",
-                "mode": "source",
-                "source": false
+                "file": "Arkhīf/Iṣdārāt/Logo.png"
               },
-              "icon": "lucide-file",
-              "title": "Punishment As The Embellishment Of It"
+              "icon": "lucide-image",
+              "title": "Logo"
             }
           }
         ]
@@ -155,7 +153,7 @@
             "state": {
               "type": "backlink",
               "state": {
-                "file": "Punishment As The Embellishment Of It.md",
+                "file": "Arkhīf/Iṣdārāt/Logo.png",
                 "collapseAll": true,
                 "extraContext": false,
                 "sortOrder": "alphabetical",
@@ -267,11 +265,12 @@
   },
   "active": "1f7b587f64cb15ac",
   "lastOpenFiles": [
+    "Punishment As The Embellishment Of It.md",
+    "Arkhīf/Iṣdārāt/Logo.png",
     "Ambition, The Indicative Of Intellect.md",
     "The Boundless Divine Grace.md",
     "Marājiʿ/Imām Ibn al-Jawzī.md",
     "Marājiʿ/Captured Thoughts.md",
-    "Punishment As The Embellishment Of It.md",
     "Prudence, The Hallmark Of Sapience.md",
     "The Human Non-Compliance Propensity.md",
     "Consequences, The Verdict For Actions.md",
@@ -288,7 +287,6 @@
     "Arkhīf/Iṣdārāt/Cover.png",
     "Arkhīf/Iṣdārāt/Slide 1.png",
     "Arkhīf/Iṣdārāt/Slide 2.png",
-    "Arkhīf/Iṣdārāt/Slide 3.png",
     "Arkhīf/Iṣdārāt/26.12.02 - Non-Compliance",
     "Arkhīf/Iṣdārāt",
     "Arkhīf/Iṣdārāt/26.11.01 - Exhortations",
@@ -311,7 +309,6 @@
     "Arkhīf/Sijillāt/Qawālib.base",
     "Arkhīf/Sijillāt/Marājiʿ.base",
     "Arkhīf/Sijillāt/Mudawwanāt.base",
-    "Marājiʿ/Qur’ān/آل عمران · Ali 'Imran/آل عمران · Ali 'Imran · 99.md",
     "Masūdāt/Qur'anQuerer/test/lib/validate.mjs",
     "Arkhīf/Lawḥāt/11062026 - Ilmon'sVaultStructure.canvas",
     "Tiesin Workflow Overview V1.canvas"
