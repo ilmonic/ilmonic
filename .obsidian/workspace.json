@@ -11,12 +11,14 @@
             "id": "1f7b587f64cb15ac",
             "type": "leaf",
             "state": {
-              "type": "image",
+              "type": "markdown",
               "state": {
-                "file": "Arkhīf/Iṣdārāt/Logo.png"
+                "file": "The Indispensability Of Self-Scrutiny.md",
+                "mode": "source",
+                "source": false
               },
-              "icon": "lucide-image",
-              "title": "Logo"
+              "icon": "lucide-file",
+              "title": "The Indispensability Of Self-Scrutiny"
             }
           }
         ]
@@ -82,7 +84,8 @@
       }
     ],
     "direction": "horizontal",
-    "width": 316.81703186035156
+    "width": 316.81703186035156,
+    "collapsed": true
   },
   "right": {
     "id": "09875ecb8b646b8f",
@@ -153,7 +156,7 @@
             "state": {
               "type": "backlink",
               "state": {
-                "file": "Arkhīf/Iṣdārāt/Logo.png",
+                "file": "The Indispensability Of Self-Scrutiny.md",
                 "collapseAll": true,
                 "extraContext": false,
                 "sortOrder": "alphabetical",
@@ -265,8 +268,16 @@
   },
   "active": "1f7b587f64cb15ac",
   "lastOpenFiles": [
-    "Arkhīf/Murfaqāt/20261127 - branding, maybe, idk.png",
+    "Arkhīf/Iṣdārāt/26.12.05 - Self-Scrutiny/Slide 3.png",
+    "Arkhīf/Iṣdārāt/26.12.05 - Self-Scrutiny/Slide 2.png",
+    "Arkhīf/Iṣdārāt/26.12.05 - Self-Scrutiny/Slide 4.png",
+    "Arkhīf/Iṣdārāt/26.12.05 - Self-Scrutiny/Slide 1.png",
+    "The Indispensability Of Self-Scrutiny.md",
+    "Arkhīf/Iṣdārāt/26.12.05 - Self-Scrutiny/Cover.png",
+    "Arkhīf/Iṣdārāt/26.12.05 - Self-Scrutiny",
+    "Arkhīf/Iṣdārāt/New folder",
     "Arkhīf/Iṣdārāt/Logo.png",
+    "Arkhīf/Murfaqāt/20261127 - branding, maybe, idk.png",
     "Punishment As The Embellishment Of It.md",
     "Ambition, The Indicative Of Intellect.md",
     "The Boundless Divine Grace.md",
@@ -280,19 +291,11 @@
     "Arkhīf/Iṣdārāt/26.12.03 - Verdicts/Cover.png",
     "Arkhīf/Iṣdārāt/26.12.03 - Verdicts/Slide 1.png",
     "Arkhīf/Iṣdārāt/26.12.03 - Verdicts/Slide 2.png",
-    "Arkhīf/Iṣdārāt/26.12.03 - Verdicts/Slide 3.png",
-    "Arkhīf/Iṣdārāt/26.12.03 - Verdicts/Slide 5.png",
-    "Arkhīf/Iṣdārāt/26.12.03 - Verdicts/Slide 4.png",
     "Arkhīf/Iṣdārāt/26.12.03 - Verdicts",
-    "Arkhīf/Iṣdārāt/New folder",
-    "Arkhīf/Iṣdārāt/Cover.png",
-    "Arkhīf/Iṣdārāt/Slide 1.png",
-    "Arkhīf/Iṣdārāt/Slide 2.png",
     "Arkhīf/Iṣdārāt/26.12.02 - Non-Compliance",
     "Arkhīf/Iṣdārāt",
     "Arkhīf/Iṣdārāt/26.11.01 - Exhortations",
     "Marājiʿ/Qur’ān/آل عمران · Ali 'Imran/آل عمران · Ali 'Imran · 95.md",
-    "The Indispensability Of Self-Scrutiny.md",
     "Preparation Is The Perpetual Pursuit.md",
     "The Calamity Of Aberrated Cogitation.md",
     "Arkhīf/Qawālib/Permanent.md",
@@ -310,7 +313,6 @@
     "Arkhīf/Sijillāt/Qawālib.base",
     "Arkhīf/Sijillāt/Marājiʿ.base",
     "Arkhīf/Sijillāt/Mudawwanāt.base",
-    "Masūdāt/Qur'anQuerer/test/lib/validate.mjs",
     "Arkhīf/Lawḥāt/11062026 - Ilmon'sVaultStructure.canvas",
     "Tiesin Workflow Overview V1.canvas"
   ]

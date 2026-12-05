@@ -7,7 +7,7 @@ chapterNumber: "4"
 chapterName: The Comfort of Illusion [Worldly Pleasures]
 ---
 Contemplation on the matters of this life is not a vanity for the intellectual.
-And it is indeed the self, the most worthy of stubborn examination 
+And it is indeed the self, the most worthy of stubborn examination.
 
 > [!Quote] [Surah Ar-Room, 30:8](https://quran.com/30/8)
 > {أَوَلَمْ يَتَفَكَّرُوا۟ فِىٓ أَنفُسِهِم ۗ مَّا خَلَقَ ٱللَّهُ ٱلسَّمَٰوَٰتِ وَٱلْأَرْضَ وَمَا بَيْنَهُمَآ إِلَّا بِٱلْحَقِّ وَأَجَلٍۢ مُّسَمًّۭى ۗ وَإِنَّ كَثِيرًۭا مِّنَ ٱلنَّاسِ بِلِقَآئِ رَبِّهِمْ لَكَٰفِرُونَ}
@@ -30,7 +30,7 @@ How else would one disclose the deceiving duplicities we persistently and cluele
 >
 > {you did fear the people whereas Allah had a better right that you should fear Him.}
 
-3. Grounded reasoning **only** justifies once self-servicing.
+2. Grounded reasoning **only** used in justifications once self-servicing.
 > [!Quote] [[Marājiʿ/Captured Thoughts|Captured Thoughts]] Page [73](zotero://open/library/items/FYSA9UFZ?annotation=RAN3YAKQ&page=73)
 >
 > [It is ironic that] your desirous self (nafs) provokes you to do what you are unsure of but you cannot win it over matters that you are certain of!
