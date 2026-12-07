@@ -47,7 +47,7 @@ The most veiled yet volatile of sanctions *(would love to use "Comeuppance" mean
 > «صيد الخاطر» (ص27):  
 > «فأول عقوباتهم: إعراضهم عن الحق شغلا بالخلق»
 
--> One veiled sanctions is **the deprivation from devout reverence**.
+-> One veiled sanction is **the deprivation from devout reverence**.
 > [!Quote] [[Marājiʿ/Captured Thoughts|Captured Thoughts]] Page [78](zotero://open/library/items/FYSA9UFZ?annotation=SZXTFIUI&page=78)
 >
 > and from amongst the hidden punishments they also suffer from is that they are deprived o f tasting the sweetness (halawa) of invoking Allah in secret and when worshipping Him.
