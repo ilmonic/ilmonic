@@ -1,7 +1,7 @@
 filters:
   and:
     - file.ext == "md"
-    - file.folder == "Mudawwanāt"
+    - file.folder == "/"
 views:
   - type: table
     name: All
@@ -23,7 +23,7 @@ views:
       - chapterName
     sort:
       - property: chapterNumber
-        direction: ASC
+        direction: DESC
     columnSize:
       note.chapterNumber: 13
       file.name: 335
