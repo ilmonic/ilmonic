@@ -16,7 +16,7 @@ If god is so merciful why would he burden a servant of his for no **apparent** r
 > «خطرت لي فكرة فيما يجري على كثير من العالم من المصائب الشديدة والبلايا العظيمة، التي تتناهى إلى نهاية الصعوبة، فقلت: سبحان الله! إن الله أكرم الأكرمين، والكرم يوجب المسامحة، فما وجه هذه المعاقبة؟!»
 
 And the reason appears to be **spare** him out of his own wrongdoings.
-And if one fails to see such. It's is indeed out of his heedlessness *(ghafla)*, denial or pure obliviousness for his own transgressions.
+And if one fails to see such. It's is indeed out of his heedlessness, denial or obliviousness for his own transgressions.
 
 > [!Quote] [[Marājiʿ/Captured Thoughts|Captured Thoughts]] Page [84](zotero://open/library/items/FYSA9UFZ?annotation=S2I4XAI6&page=84)
 >
