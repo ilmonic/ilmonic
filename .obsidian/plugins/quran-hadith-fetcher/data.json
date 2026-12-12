@@ -6,6 +6,9 @@
   "quranTranslation": "en.hilali",
   "hadithLanguage": "en",
   "hadithTranslation": "en",
+  "tafsirProvider": "tafsir-spa5k",
+  "tafsirId": "en-tafisr-ibn-kathir",
+  "tafsirLanguage": "en",
   "quranWebsite": "quran-com",
   "hadithLinkDestination": "provider",
   "customQuranUrl": "https://www.myquranwebsite.com/$surah/$ayah-$ayahlast",
@@ -22,6 +25,10 @@
     "hadithClose": "",
     "callout": "quote",
     "customCalloutType": "",
+    "footnoteCallout": "note",
+    "footnoteCustomCalloutType": "",
+    "tafsirCallout": "abstract",
+    "tafsirCustomCalloutType": "",
     "showLink": true,
     "ayahNumberOpen": "⟪",
     "ayahNumberClose": "⟫",
@@ -59,17 +66,7 @@
       "title": "Fix Mistranslation of Ayah",
       "description": "",
       "from": "Verses",
-      "to": "Ayah",
-      "enabled": true,
-      "caseSensitive": false
-    },
-    {
-      "id": "ayat-to-ayah",
-      "language": "en",
-      "title": "Use Standard English letters for Ayah",
-      "description": "",
-      "from": "Ayât",
-      "to": "Ayah",
+      "to": "Ayaat",
       "enabled": true,
       "caseSensitive": false
     },
@@ -112,6 +109,16 @@
       "to": "Messengers",
       "enabled": true,
       "caseSensitive": false
+    },
+    {
+      "id": "b-to-ibn",
+      "language": "en",
+      "title": "Expand abbreviated Ibn",
+      "description": "",
+      "from": "b.",
+      "to": "Ibn",
+      "enabled": true,
+      "caseSensitive": false
     }
   ],
   "blessingNormalization": true,
@@ -121,9 +128,12 @@
   "textConversionsEnabled": true,
   "quranFetchLimit": 30,
   "hadithFetchLimit": 15,
+  "tafsirFetchLimit": 30,
   "commandVisibility": {
     "fetch-quran": true,
     "fetch-hadith": true,
+    "all-in-one": true,
+    "all-in-one-tab": true,
     "set-quran-provider": false,
     "set-quran-language": false,
     "set-quran-translation": false,
@@ -131,6 +141,9 @@
     "set-hadith-provider": false,
     "set-hadith-translation": false,
     "set-hadith-website": false,
+    "set-tafsir-provider": false,
+    "set-tafsir-book": false,
+    "set-tafsir-language": false,
     "manage-offline-databases": false,
     "check-provider-health": true,
     "normalize-salutations": true,
@@ -144,6 +157,7 @@
     "link": true,
     "quranRangeMode": "line-by-line",
     "quranFootnotes": false,
+    "tafsir": false,
     "hadithSeparateIsnad": true
   },
   "lastHadithOptions": {
@@ -153,6 +167,12 @@
     "link": true,
     "quranRangeMode": "line-by-line",
     "quranFootnotes": false,
+    "tafsir": false,
     "hadithSeparateIsnad": true
-  }
+  },
+  "lastAllInOneTab": "quran",
+  "lastAllInOneSurah": 1,
+  "lastAllInOneAyah": "1",
+  "lastAllInOneBook": "",
+  "lastAllInOneReference": "1"
 }
