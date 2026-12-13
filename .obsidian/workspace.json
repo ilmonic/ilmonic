@@ -13,26 +13,12 @@
             "state": {
               "type": "markdown",
               "state": {
-                "file": "Barakah Formula - 7 Means.md",
-                "mode": "source",
+                "file": "The 7 Means Of Barakah Formula.md",
+                "mode": "preview",
                 "source": false
               },
               "icon": "lucide-file",
-              "title": "Barakah Formula - 7 Means"
-            }
-          },
-          {
-            "id": "3dcccd7326300dc3",
-            "type": "leaf",
-            "state": {
-              "type": "markdown",
-              "state": {
-                "file": "Marājiʿ/Qur’ān/نوح · Nuh/نوح · Nuh · 10.md",
-                "mode": "source",
-                "source": false
-              },
-              "icon": "lucide-file",
-              "title": "نوح · Nuh · 10"
+              "title": "The 7 Means Of Barakah Formula"
             }
           }
         ]
@@ -66,19 +52,6 @@
             }
           },
           {
-            "id": "39f38a359123f4c5",
-            "type": "leaf",
-            "state": {
-              "type": "bookmarks",
-              "state": {
-                "showSearch": false,
-                "searchQuery": ""
-              },
-              "icon": "lucide-bookmark",
-              "title": "Bookmarks"
-            }
-          },
-          {
             "id": "88eff596f56a57bc",
             "type": "leaf",
             "state": {
@@ -92,13 +65,27 @@
               "icon": "lucide-folder-closed",
               "title": "Files"
             }
+          },
+          {
+            "id": "39f38a359123f4c5",
+            "type": "leaf",
+            "state": {
+              "type": "bookmarks",
+              "state": {
+                "showSearch": false,
+                "searchQuery": ""
+              },
+              "icon": "lucide-bookmark",
+              "title": "Bookmarks"
+            }
           }
         ],
-        "currentTab": 2
+        "currentTab": 1
       }
     ],
     "direction": "horizontal",
-    "width": 265.5
+    "width": 265.5,
+    "collapsed": true
   },
   "right": {
     "id": "09875ecb8b646b8f",
@@ -282,16 +269,23 @@
   },
   "active": "1f7b587f64cb15ac",
   "lastOpenFiles": [
-    "Arkhīf/Murfaqāt/Pasted image 20261212191202.png",
-    "Marājiʿ/Captured Thoughts.md",
     "Marājiʿ/Qur’ān/نوح · Nuh/نوح · Nuh · 10.md",
-    "Barakah Formula - 7 Means.md",
+    "Arkhīf/Iṣdārāt/2026.12.13.Barakah/14.jpg",
+    "Arkhīf/Iṣdārāt/2026.12.13.Barakah/15.jpg",
+    "Arkhīf/Iṣdārāt/2026.12.13.Barakah/16.jpg",
+    "Arkhīf/Iṣdārāt/2026.12.13.Barakah/17.jpg",
+    "Arkhīf/Iṣdārāt/2026.12.13.Barakah/18.jpg",
+    "Arkhīf/Iṣdārāt/2026.12.13.Barakah/13.jpg",
+    "Arkhīf/Iṣdārāt/2026.12.13.Barakah/12.jpg",
+    "Arkhīf/Iṣdārāt/2026.12.13.Barakah/11.jpg",
+    "Arkhīf/Iṣdārāt/2026.12.13.Barakah/10.jpg",
+    "Arkhīf/Iṣdārāt/2026.12.13.Barakah/9.jpg",
+    "Arkhīf/Iṣdārāt/2026.12.13.Barakah",
+    "Arkhīf/Iṣdārāt/New folder",
+    "The 7 Means Of Barakah Formula.md",
+    "Punishment As The Embellishment Of It.md",
+    "Marājiʿ/Captured Thoughts.md",
     "Punishment As Merciful Sin Remission.md",
-    "Arkhīf/Iṣdārāt/2026.12.11.Remission/5.jpg",
-    "Arkhīf/Iṣdārāt/2026.12.11.Remission/3.jpg",
-    "Arkhīf/Iṣdārāt/2026.12.11.Remission/4.jpg",
-    "Arkhīf/Iṣdārāt/2026.12.11.Remission/2.jpg",
-    "Arkhīf/Iṣdārāt/2026.12.11.Remission/1.jpg",
     "Arkhīf/Iṣdārāt/2026.12.11.Remission",
     "Ambition, The Indicative Of Intellect.md",
     "The Calamity Of Aberrated Cogitation.md",
@@ -299,18 +293,11 @@
     "Preparation Is The Perpetual Pursuit.md",
     "Marājiʿ/Imām Ibn al-Jawzī.md",
     "Arkhīf/Sijillāt/Mudawwanāt.base",
-    "Punishment As The Embellishment Of It.md",
     "Prudence, The Hallmark Of Sapience.md",
-    "Arkhīf/Iṣdārāt/12-06-2026 - Prudence/Slide 2.png",
-    "Arkhīf/Iṣdārāt/12-06-2026 - Prudence/Slide 3.png",
-    "Arkhīf/Iṣdārāt/12-06-2026 - Prudence/Slide 1.png",
-    "Arkhīf/Iṣdārāt/12-06-2026 - Prudence/Cover.png",
     "Arkhīf/Iṣdārāt/12-06-2026 - Prudence",
-    "Arkhīf/Iṣdārāt/12-06-2026-Prudence/Slide 3.png",
     "Arkhīf/Iṣdārāt/12-06-2026-Prudence",
     "The Indispensability Of Self-Scrutiny.md",
     "Arkhīf/Iṣdārāt/26.12.05 - Self-Scrutiny",
-    "Arkhīf/Iṣdārāt/New folder",
     "The Human Non-Compliance Propensity.md",
     "Consequences, The Verdict For Actions.md",
     "Religious Exhortations' Eventual Futility.md",
@@ -318,7 +305,6 @@
     "Arkhīf/Iṣdārāt/26.12.03 - Verdicts",
     "Arkhīf/Iṣdārāt/26.12.02 - Non-Compliance",
     "Arkhīf/Iṣdārāt",
-    "Arkhīf/Iṣdārāt/26.11.01 - Exhortations",
     "Marājiʿ/Qur’ān/آل عمران · Ali 'Imran/آل عمران · Ali 'Imran · 95.md",
     "Arkhīf/Qawālib/Permanent.md",
     "Arkhīf/Qawālib/Author Reference.md",
