@@ -2,9 +2,7 @@
 tags:
   - noteType/literature
   - subjectType/newsletter
-book:
-chapterNumber: I will have to set the template for both reference and literature that have subjectType/newsletter
-chapterName: but not today yayayaya
+newsletter:
 ---
 How is that we all know that one person with this profound seamlessness and effortlessness in their lives. And it's almost frustrating as if we are either:
 1. Genuinely missing out on secret formula/technique
