@@ -24,3 +24,9 @@ views:
       and:
         - file.tags.containsAll("noteType/reference", "subjectType/book")
         - list(author).contains(this)
+  - type: table
+    name: NewslettersByThisWriter
+    filters:
+      and:
+        - file.tags.containsAll("noteType/reference", "subjectType/blogPost")
+        - list(writer).contains(this)

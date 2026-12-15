@@ -22,21 +22,45 @@
             }
           },
           {
-            "id": "6fc8077523230832",
+            "id": "da91f51f3eed21eb",
+            "type": "leaf",
+            "state": {
+              "type": "zotlit-library",
+              "state": {},
+              "icon": "zotlit-mark",
+              "title": "Zotero library"
+            }
+          },
+          {
+            "id": "7168bf24178f2569",
             "type": "leaf",
             "state": {
               "type": "markdown",
               "state": {
-                "file": "The Divine Prudence In Anguish.md",
+                "file": "Arkhīf/Qawālib/zotlit-profile.book-reference-copy.md",
+                "mode": "source",
+                "source": true
+              },
+              "icon": "lucide-file",
+              "title": "zotlit-profile.book-reference-copy"
+            }
+          },
+          {
+            "id": "b3ce3f66ae52ba10",
+            "type": "leaf",
+            "state": {
+              "type": "markdown",
+              "state": {
+                "file": "Marājiʿ/وَٱلَّذِينَ ءَامَنُوٓاْ أَشَدُّ حُبًّا لِّلَّهِ.md",
                 "mode": "source",
                 "source": false
               },
               "icon": "lucide-file",
-              "title": "The Divine Prudence In Anguish"
+              "title": "وَٱلَّذِينَ ءَامَنُوٓاْ أَشَدُّ حُبًّا لِّلَّهِ"
             }
           }
         ],
-        "currentTab": 1
+        "currentTab": 3
       }
     ],
     "direction": "vertical"
@@ -116,8 +140,8 @@
             "state": {
               "type": "git-view",
               "state": {},
-              "icon": "git-pull-request",
-              "title": "Source Control"
+              "icon": "lucide-ghost",
+              "title": "git-view"
             }
           },
           {
@@ -131,8 +155,8 @@
                 "pinnedItemKey": "IKT7UKZ9",
                 "query": "filters: attachment == this.attachment\nviews:\n  - type: annotations\n    name: Zotero annotations\n    from: annotations\n    sort:\n      - property: sortIndex\n        direction: DESC\n"
               },
-              "icon": "highlighter",
-              "title": "Zotero annotations"
+              "icon": "lucide-ghost",
+              "title": "zotero-annotation-view"
             }
           },
           {
@@ -143,8 +167,8 @@
               "state": {
                 "folded": []
               },
-              "icon": "book-open",
-              "title": "Contents"
+              "icon": "lucide-ghost",
+              "title": "binders-contents"
             }
           },
           {
@@ -153,8 +177,8 @@
             "state": {
               "type": "binders-inspector",
               "state": {},
-              "icon": "sticky-note",
-              "title": "Inspector"
+              "icon": "lucide-ghost",
+              "title": "binders-inspector"
             }
           }
         ]
@@ -281,53 +305,152 @@
       "zotlit:Open Zotero library": false
     }
   },
-  "active": "6fc8077523230832",
+  "floating": {
+    "id": "dd21e6f5f2bf8e5d",
+    "type": "floating",
+    "children": [
+      {
+        "id": "3bae596cf607dfb1",
+        "type": "window",
+        "children": [
+          {
+            "id": "303a73b856a11286",
+            "type": "tabs",
+            "children": [
+              {
+                "id": "d63d27a7763c74d7",
+                "type": "leaf",
+                "state": {
+                  "type": "zotlit-template-data-explorer",
+                  "state": {
+                    "itemIndexedKey": "58VTHILH",
+                    "anchorAnnotationKey": null,
+                    "root": "note",
+                    "collapsedSections": [],
+                    "sourceFile": "Arkhīf/Qawālib/zotlit-profile.book-reference-copy.md"
+                  },
+                  "icon": "braces",
+                  "title": "وَٱلَّذِينَ ءَامَنُوٓاْ أَشَدُّ حُبًّا لِّلَّهِ · Fields"
+                },
+                "group": "996e0cc13b16882e"
+              }
+            ]
+          },
+          {
+            "id": "fa9f48831da382b4",
+            "type": "tabs",
+            "children": [
+              {
+                "id": "696ae0971b0be178",
+                "type": "leaf",
+                "state": {
+                  "type": "zotlit-template-workbench",
+                  "state": {
+                    "file": "Arkhīf/Qawālib/zotlit-profile.book-reference-copy.md",
+                    "tab": "properties",
+                    "itemIndexedKey": "58VTHILH",
+                    "annotationId": null,
+                    "advanced": false
+                  },
+                  "icon": "file-pen-line",
+                  "title": "Newsletter Reference · Profile"
+                },
+                "group": "996e0cc13b16882e"
+              }
+            ]
+          },
+          {
+            "id": "3756b6a38769610f",
+            "type": "tabs",
+            "children": [
+              {
+                "id": "54816da5e4eb43dd",
+                "type": "leaf",
+                "state": {
+                  "type": "zotlit-note-preview",
+                  "state": {
+                    "source": {
+                      "path": "Arkhīf/Qawālib/zotlit-profile.book-reference-copy.md"
+                    },
+                    "item": "58VTHILH",
+                    "annotationId": "[\"connected:obsidian\",\"EZYS87YR\"]",
+                    "root": "note",
+                    "tab": "properties",
+                    "kind": "profile",
+                    "advanced": false,
+                    "variant": "main",
+                    "citationExample": "one-item",
+                    "partialProfile": null,
+                    "mode": "create",
+                    "live": true,
+                    "showMarkdown": false,
+                    "showManaged": false
+                  },
+                  "icon": "eye",
+                  "title": "وَٱلَّذِينَ ءَامَنُوٓاْ أَشَدُّ حُبًّا لِّلَّهِ · Preview"
+                },
+                "group": "996e0cc13b16882e"
+              }
+            ]
+          }
+        ],
+        "direction": "vertical",
+        "x": -1467,
+        "y": 6,
+        "width": 1443,
+        "height": 902,
+        "maximize": false,
+        "zoom": 0
+      }
+    ]
+  },
+  "active": "b3ce3f66ae52ba10",
   "lastOpenFiles": [
+    "Marājiʿ/ire.md",
+    "Arkhīf/Iṣdārāt/2026.12.15.Love/2026.12.15.Love_16.jpg",
+    "Arkhīf/Iṣdārāt/2026.12.15.Love/2026.12.15.Love_15.jpg",
+    "Arkhīf/Iṣdārāt/2026.12.15.Love/2026.12.15.Love_14.jpg",
+    "Arkhīf/Iṣdārāt/2026.12.15.Love/2026.12.15.Love_13.jpg",
+    "Arkhīf/Iṣdārāt/2026.12.15.Love/2026.12.15.Love_12.jpg",
+    "Arkhīf/Iṣdārāt/2026.12.15.Love/2026.12.15.Love_11.jpg",
+    "Arkhīf/Iṣdārāt/2026.12.15.Love/2026.12.15.Love_10.jpg",
+    "Arkhīf/Iṣdārāt/2026.12.15.Love/2026.12.15.Love_9.jpg",
+    "Arkhīf/Iṣdārāt/2026.12.15.Love/2026.12.15.Love_8.jpg",
+    "Arkhīf/Iṣdārāt/2026.12.15.Love/2026.12.15.Love_7.jpg",
+    "Arkhīf/Iṣdārāt/2026.12.15.Love",
+    "Arkhīf/Iṣdārāt/New folder",
+    "The Only Deserving Of Unconditional Love.md",
+    "Marājiʿ/وَٱلَّذِينَ ءَامَنُوٓاْ أَشَدُّ حُبًّا لِّلَّهِ.md",
+    "Arkhīf/Qawālib/Author Reference.md",
+    "Arkhīf/Qawālib/Book Literature.md",
+    "Arkhīf/Qawālib/Permanent.md",
+    "Marājiʿ/Rebecca.md",
+    "Marājiʿ/Captured Thoughts.md",
+    "Marājiʿ/You Believe in Qadr. So Why Does It Still Hurt_.md",
+    "Arkhīf/Qawālib/zotlit-profile.book-reference-copy.md",
+    "Arkhīf/Qawālib/Writer Reference.md",
+    "The 7 Means Of Barakah Formula.md",
+    "Arkhīf/Sijillāt/Marājiʿ.base",
+    "Arkhīf/Sijillāt/Mudawwanāt.base",
+    "Arkhīf/Sijillāt/Qur’ān.base",
+    "Arkhīf/Sijillāt/Qawālib.base",
+    "Arkhīf/Qawālib/zotlit-profile.book.md",
+    "Marājiʿ/You Believe in Qadr. So Why Does It Still Hurt.md",
+    "Marājiʿ/BKRNQWDW.md",
+    "Arkhīf/Qawālib/zotlit-profile.newsletter-reference.md",
+    "Marājiʿ/Imām Ibn al-Jawzī.md",
+    "The Divine Prudence In Anguish.md",
     "Ambition, The Indicative Of Intellect.md",
     "Punishment As The Embellishment Of It.md",
     "Arkhīf/Iṣdārāt/desktop.ini",
     "Punishment As Merciful Sin Remission.md",
     "The Calamity Of Aberrated Cogitation.md",
     "Preparation Is The Perpetual Pursuit.md",
-    "The Divine Prudence In Anguish.md",
-    "Arkhīf/Murfaqāt/Pasted image 20261214115739.png",
-    "Arkhīf/Murfaqāt/Pasted image 20261214115618.png",
-    "Arkhīf/Murfaqāt/Pasted image 20261214115430.png",
-    "The 7 Means Of Barakah Formula.md",
-    "Arkhīf/Murfaqāt/Pasted image 20261214113901.png",
-    "Arkhīf/Sijillāt/Qawālib.base",
-    "Arkhīf/Qawālib/zotlit-profile.newsletter-reference.md",
     "Marājiʿ/Qur’ān/نوح · Nuh/نوح · Nuh · 10.md",
-    "Arkhīf/Iṣdārāt/2026.12.13.Barakah/14.jpg",
-    "Arkhīf/Iṣdārāt/2026.12.13.Barakah/15.jpg",
-    "Arkhīf/Iṣdārāt/2026.12.13.Barakah/16.jpg",
-    "Arkhīf/Iṣdārāt/2026.12.13.Barakah/17.jpg",
-    "Arkhīf/Iṣdārāt/2026.12.13.Barakah/18.jpg",
-    "Arkhīf/Iṣdārāt/2026.12.13.Barakah/13.jpg",
     "Arkhīf/Iṣdārāt/2026.12.13.Barakah",
-    "Arkhīf/Iṣdārāt/New folder",
-    "Marājiʿ/Captured Thoughts.md",
     "Arkhīf/Iṣdārāt/2026.12.11.Remission",
     "The Boundless Divine Grace.md",
-    "Marājiʿ/Imām Ibn al-Jawzī.md",
-    "Arkhīf/Sijillāt/Mudawwanāt.base",
-    "Prudence, The Hallmark Of Sapience.md",
     "Arkhīf/Iṣdārāt/12-06-2026 - Prudence",
-    "Arkhīf/Iṣdārāt/12-06-2026-Prudence",
-    "The Indispensability Of Self-Scrutiny.md",
-    "Arkhīf/Iṣdārāt/26.12.05 - Self-Scrutiny",
-    "The Human Non-Compliance Propensity.md",
-    "Consequences, The Verdict For Actions.md",
-    "Religious Exhortations' Eventual Futility.md",
-    "README.md",
-    "Arkhīf/Iṣdārāt/26.12.03 - Verdicts",
-    "Marājiʿ/Qur’ān/آل عمران · Ali 'Imran/آل عمران · Ali 'Imran · 95.md",
-    "Arkhīf/Qawālib/Permanent.md",
-    "Arkhīf/Qawālib/Author Reference.md",
-    "Arkhīf/Qawālib/Ayah Reference.md",
-    "Arkhīf/Qawālib/Book Literature.md",
-    "Marājiʿ/Qur’ān/الأنبياء · Al-Anbya/الأنبياء · Al-Anbya.md",
-    "Marājiʿ/Qur’ān/ص · Sad/ص · Sad.md",
     "Arkhīf/Lawḥāt/11062026 - Ilmon'sVaultStructure.canvas",
     "Tiesin Workflow Overview V1.canvas"
   ]

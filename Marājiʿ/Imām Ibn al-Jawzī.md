@@ -17,6 +17,6 @@ roles:
   - philologist
 mentors:
 ---
-mcv n # Books Authored
+# Books Authored
 
 ![[Marājiʿ.base#BooksByThisAuthor]]
