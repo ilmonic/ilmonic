@@ -30,37 +30,9 @@
               "icon": "zotlit-mark",
               "title": "Zotero library"
             }
-          },
-          {
-            "id": "7168bf24178f2569",
-            "type": "leaf",
-            "state": {
-              "type": "markdown",
-              "state": {
-                "file": "Arkhīf/Qawālib/zotlit-profile.book-reference-copy.md",
-                "mode": "source",
-                "source": true
-              },
-              "icon": "lucide-file",
-              "title": "zotlit-profile.book-reference-copy"
-            }
-          },
-          {
-            "id": "b3ce3f66ae52ba10",
-            "type": "leaf",
-            "state": {
-              "type": "markdown",
-              "state": {
-                "file": "Marājiʿ/وَٱلَّذِينَ ءَامَنُوٓاْ أَشَدُّ حُبًّا لِّلَّهِ.md",
-                "mode": "source",
-                "source": false
-              },
-              "icon": "lucide-file",
-              "title": "وَٱلَّذِينَ ءَامَنُوٓاْ أَشَدُّ حُبًّا لِّلَّهِ"
-            }
           }
         ],
-        "currentTab": 3
+        "currentTab": 1
       }
     ],
     "direction": "vertical"
@@ -305,107 +277,15 @@
       "zotlit:Open Zotero library": false
     }
   },
-  "floating": {
-    "id": "dd21e6f5f2bf8e5d",
-    "type": "floating",
-    "children": [
-      {
-        "id": "3bae596cf607dfb1",
-        "type": "window",
-        "children": [
-          {
-            "id": "303a73b856a11286",
-            "type": "tabs",
-            "children": [
-              {
-                "id": "d63d27a7763c74d7",
-                "type": "leaf",
-                "state": {
-                  "type": "zotlit-template-data-explorer",
-                  "state": {
-                    "itemIndexedKey": "58VTHILH",
-                    "anchorAnnotationKey": null,
-                    "root": "note",
-                    "collapsedSections": [],
-                    "sourceFile": "Arkhīf/Qawālib/zotlit-profile.book-reference-copy.md"
-                  },
-                  "icon": "braces",
-                  "title": "وَٱلَّذِينَ ءَامَنُوٓاْ أَشَدُّ حُبًّا لِّلَّهِ · Fields"
-                },
-                "group": "996e0cc13b16882e"
-              }
-            ]
-          },
-          {
-            "id": "fa9f48831da382b4",
-            "type": "tabs",
-            "children": [
-              {
-                "id": "696ae0971b0be178",
-                "type": "leaf",
-                "state": {
-                  "type": "zotlit-template-workbench",
-                  "state": {
-                    "file": "Arkhīf/Qawālib/zotlit-profile.book-reference-copy.md",
-                    "tab": "properties",
-                    "itemIndexedKey": "58VTHILH",
-                    "annotationId": null,
-                    "advanced": false
-                  },
-                  "icon": "file-pen-line",
-                  "title": "Newsletter Reference · Profile"
-                },
-                "group": "996e0cc13b16882e"
-              }
-            ]
-          },
-          {
-            "id": "3756b6a38769610f",
-            "type": "tabs",
-            "children": [
-              {
-                "id": "54816da5e4eb43dd",
-                "type": "leaf",
-                "state": {
-                  "type": "zotlit-note-preview",
-                  "state": {
-                    "source": {
-                      "path": "Arkhīf/Qawālib/zotlit-profile.book-reference-copy.md"
-                    },
-                    "item": "58VTHILH",
-                    "annotationId": "[\"connected:obsidian\",\"EZYS87YR\"]",
-                    "root": "note",
-                    "tab": "properties",
-                    "kind": "profile",
-                    "advanced": false,
-                    "variant": "main",
-                    "citationExample": "one-item",
-                    "partialProfile": null,
-                    "mode": "create",
-                    "live": true,
-                    "showMarkdown": false,
-                    "showManaged": false
-                  },
-                  "icon": "eye",
-                  "title": "وَٱلَّذِينَ ءَامَنُوٓاْ أَشَدُّ حُبًّا لِّلَّهِ · Preview"
-                },
-                "group": "996e0cc13b16882e"
-              }
-            ]
-          }
-        ],
-        "direction": "vertical",
-        "x": -1467,
-        "y": 6,
-        "width": 1443,
-        "height": 902,
-        "maximize": false,
-        "zoom": 0
-      }
-    ]
-  },
-  "active": "b3ce3f66ae52ba10",
+  "active": "88eff596f56a57bc",
   "lastOpenFiles": [
+    "Marājiʿ/وَٱلَّذِينَ ءَامَنُوٓاْ أَشَدُّ حُبًّا لِّلَّهِ.md",
+    "Marājiʿ/The Psychology of Tahajud.md",
+    "Marājiʿ/The Psychology of Tahajud - by mevy - mercimerci.md",
+    "Arkhīf/Qawālib/zotlit-profile.book-reference-copy.md",
+    "Arkhīf/Qawālib/zotlit-profile.book.md",
+    "Arkhīf/Iṣdārāt/2026.12.15.Love/2026.12.15.Love.af~lock~",
+    "Arkhīf/Iṣdārāt/2026.12.15.Love/2026.12.15.Love.af",
     "Marājiʿ/ire.md",
     "Arkhīf/Iṣdārāt/2026.12.15.Love/2026.12.15.Love_16.jpg",
     "Arkhīf/Iṣdārāt/2026.12.15.Love/2026.12.15.Love_15.jpg",
@@ -420,21 +300,18 @@
     "Arkhīf/Iṣdārāt/2026.12.15.Love",
     "Arkhīf/Iṣdārāt/New folder",
     "The Only Deserving Of Unconditional Love.md",
-    "Marājiʿ/وَٱلَّذِينَ ءَامَنُوٓاْ أَشَدُّ حُبًّا لِّلَّهِ.md",
     "Arkhīf/Qawālib/Author Reference.md",
     "Arkhīf/Qawālib/Book Literature.md",
     "Arkhīf/Qawālib/Permanent.md",
     "Marājiʿ/Rebecca.md",
     "Marājiʿ/Captured Thoughts.md",
     "Marājiʿ/You Believe in Qadr. So Why Does It Still Hurt_.md",
-    "Arkhīf/Qawālib/zotlit-profile.book-reference-copy.md",
     "Arkhīf/Qawālib/Writer Reference.md",
     "The 7 Means Of Barakah Formula.md",
     "Arkhīf/Sijillāt/Marājiʿ.base",
     "Arkhīf/Sijillāt/Mudawwanāt.base",
     "Arkhīf/Sijillāt/Qur’ān.base",
     "Arkhīf/Sijillāt/Qawālib.base",
-    "Arkhīf/Qawālib/zotlit-profile.book.md",
     "Marājiʿ/You Believe in Qadr. So Why Does It Still Hurt.md",
     "Marājiʿ/BKRNQWDW.md",
     "Arkhīf/Qawālib/zotlit-profile.newsletter-reference.md",
@@ -448,9 +325,6 @@
     "Preparation Is The Perpetual Pursuit.md",
     "Marājiʿ/Qur’ān/نوح · Nuh/نوح · Nuh · 10.md",
     "Arkhīf/Iṣdārāt/2026.12.13.Barakah",
-    "Arkhīf/Iṣdārāt/2026.12.11.Remission",
-    "The Boundless Divine Grace.md",
-    "Arkhīf/Iṣdārāt/12-06-2026 - Prudence",
     "Arkhīf/Lawḥāt/11062026 - Ilmon'sVaultStructure.canvas",
     "Tiesin Workflow Overview V1.canvas"
   ]

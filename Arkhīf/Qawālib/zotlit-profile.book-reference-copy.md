@@ -16,7 +16,7 @@ frontmatter:
   - key: writers
     expr: "\"[[Marājiʿ/\" | append: zt.creators[0] | append: \"|\" | append: zt.creators[0] | append: \"]];;;[[Marājiʿ/\" | append: zt.creators[1] | append: \"|\" | append: zt.creators[1] | append: \"]];;;[[Marājiʿ/\" | append: zt.creators[2] | append: \"|\" | append: zt.creators[2] | append: \"]];;;[[Marājiʿ/\" | append: zt.creators[3] | append: \"|\" | append: zt.creators[3] | append: \"]]END\" | remove: \"[[Marājiʿ/|]]\" | replace: \";;;;;;\", \";;;\" | replace: \";;;;;;\", \";;;\" | remove: \";;;END\" | remove: \"END\" | split: \";;;\""
   - key: tags
-    expr: '"noteType/reference,subjectType/" | append: zt.itemType | split: ","'
+    expr: "\"noteType/reference,subjectType/newsletter\" | split: \",\""
   - key: rating
     value:
       $eval: "3"
