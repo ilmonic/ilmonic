@@ -67,3 +67,59 @@ If a design works in one setting then it's not a solution -> It's a problem. The
 **Step 3: Friction & Flow:** Is this element adding clarity or just visual noise, and are there too many fonts, too many color choices, or multiple competing focal points?
 
 **Step 4: Transferability:** Can you still read the type and recognize the visual identity when shrunk down, how do designs hold up on dark versus light backgrounds, and will they work across formats like mobile screens, print flyers, or motion graphics?
+# Grids
+## 1. Baseline Grids
+consider using different type sizes that still align with the baseline grid. 
+
+## 2. Column Grids
+To create even more visual interest try overlapping elements across multiple columns.
+
+## 3. Modular Grid
+Where each element or graphic gets its own module.
+Allows consistency whilst allowing the designer to give different types of content.
+Very the modular size by giving it more space.
+Breaking the monotony whilst keeping everything else organized.
+## 4. The Manuscript Grid
+It's the basic grid to make the text easy to read.
+## 5. Hierarchy Grid
+A grid based on hierarchy. This is so interesting it's the grid that appears when you see all the text boxes visible on affinity. That's so interesting.
+## 6. Golden Ratio Grid
+Makes Logos. The perfect proportions ratio.
+-> **Do not grow attached to one grid. Use it as a starting point.**
+## 7. Asymmetric Grids
+Ty some layering with letting text and images overlap.
+## 8. Squarer Grid
+For The visually appealing gallery. Instagram is a great example.
+## 9. Rule Of Third Grid
+The secret weapon to stunning visuals.
+You can break out of it for a surprise.
+## 10. Compound Grid
+![[Arkhīf/Murfaqāt/Pasted image 20261218093508.png]]
+Getting the good from both worlds,
+
+## 11. Isometric Grids
+I believe this is too advanced and will hinder more than benefit.
+## 12. Circular Grid
+Round and organic shapes. Creates interesting shapes between your elements.
+## 13. Triangular Grid
+
+Geometric patterns. That's it lol. 
+
+# Layout Techniques
+The start of this video is my favorite so far.
+The layout breaking in and of itself is not the absence of design, it's a deliberate design decision where the breaking itself becomes an element of the poster.
+![[Arkhīf/Murfaqāt/Pasted image 20261218094025.png]]
+That's so interesting. I've always had that intuition and yet I couldn't articulate it until now.
+- Always check for balance and "too heavy" corners. (I've done this yesterday)
+
+> Near Tangency: Two edges being close enough that the eye makes them one. 
+
+-> This is why when I design it either snaps with the other edges or completely positioned differently. This makes sense. Because a little *"misalignment"* is tiring to the eye. That's so interesting.
+
+Always use one global focal point.
+
+Few steps to follow when testing a posters layout:
+![[Arkhīf/Murfaqāt/Pasted image 20261218094938.png]]
+Another testing a poster's design:
+![[Arkhīf/Murfaqāt/Pasted image 20261218095315.png]]
+My first beginner design course is done!!!
