@@ -22,17 +22,60 @@
             }
           },
           {
-            "id": "e89a7e7a001fc432",
+            "id": "179e96045db33976",
+            "type": "leaf",
+            "state": {
+              "type": "zotlit-library",
+              "state": {},
+              "icon": "zotlit-mark",
+              "title": "Zotero library"
+            }
+          },
+          {
+            "id": "7f6aa3e5bebabc74",
             "type": "leaf",
             "state": {
               "type": "markdown",
               "state": {
-                "file": "Marājiʿ/وَٱلَّذِينَ ءَامَنُوٓاْ أَشَدُّ حُبًّا لِّلَّهِ.md",
+                "file": "Marājiʿ/I Want to Discuss Surah Al-Kahf and Fyodor Dostoevsky.md",
                 "mode": "source",
                 "source": false
               },
               "icon": "lucide-file",
-              "title": "وَٱلَّذِينَ ءَامَنُوٓاْ أَشَدُّ حُبًّا لِّلَّهِ"
+              "title": "I Want to Discuss Surah Al-Kahf and Fyodor Dostoevsky"
+            }
+          },
+          {
+            "id": "8cedc6e49d4bf256",
+            "type": "leaf",
+            "state": {
+              "type": "bases",
+              "state": {
+                "file": "Arkhīf/Sijillāt/Mudawwanāt.base",
+                "viewName": "LiteratureOnThisNewsletter"
+              },
+              "icon": "lucide-table",
+              "title": "Mudawwanāt"
+            }
+          }
+        ]
+      },
+      {
+        "id": "cbe61d980ff00ef1",
+        "type": "tabs",
+        "children": [
+          {
+            "id": "23f2623c00089ba2",
+            "type": "leaf",
+            "state": {
+              "type": "markdown",
+              "state": {
+                "file": "The Supremacy Of Our Emotional Bracket.md",
+                "mode": "source",
+                "source": false
+              },
+              "icon": "lucide-file",
+              "title": "The Supremacy Of Our Emotional Bracket"
             }
           }
         ]
@@ -98,7 +141,8 @@
       }
     ],
     "direction": "horizontal",
-    "width": 253.5
+    "width": 253.5,
+    "collapsed": true
   },
   "right": {
     "id": "09875ecb8b646b8f",
@@ -115,8 +159,8 @@
             "state": {
               "type": "git-view",
               "state": {},
-              "icon": "lucide-ghost",
-              "title": "git-view"
+              "icon": "git-pull-request",
+              "title": "Source Control"
             }
           },
           {
@@ -127,36 +171,15 @@
               "state": {
                 "followMode": "pinned",
                 "previousMode": "zotero-reader",
-                "pinnedItemKey": "IKT7UKZ9",
+                "pinnedItemKey": "AUBKJLJA",
                 "query": "filters: attachment == this.attachment\nviews:\n  - type: annotations\n    name: Zotero annotations\n    from: annotations\n    sort:\n      - property: sortIndex\n        direction: DESC\n"
               },
-              "icon": "lucide-ghost",
-              "title": "zotero-annotation-view"
-            }
-          },
-          {
-            "id": "17c14a949187cf4f",
-            "type": "leaf",
-            "state": {
-              "type": "binders-contents",
-              "state": {
-                "folded": []
-              },
-              "icon": "lucide-ghost",
-              "title": "binders-contents"
-            }
-          },
-          {
-            "id": "f169b50774ffadca",
-            "type": "leaf",
-            "state": {
-              "type": "binders-inspector",
-              "state": {},
-              "icon": "lucide-ghost",
-              "title": "binders-inspector"
+              "icon": "highlighter",
+              "title": "Zotero annotations"
             }
           }
-        ]
+        ],
+        "currentTab": 1
       },
       {
         "id": "5378b58930c2e75c",
@@ -169,7 +192,7 @@
             "state": {
               "type": "backlink",
               "state": {
-                "file": "The psychology of Barakah.md",
+                "file": "The Supremacy Of Our Emotional Bracket.md",
                 "collapseAll": true,
                 "extraContext": false,
                 "sortOrder": "alphabetical",
@@ -259,8 +282,7 @@
       }
     ],
     "direction": "horizontal",
-    "width": 415.0999755859375,
-    "collapsed": true
+    "width": 415.0999755859375
   },
   "left-ribbon": {
     "hiddenItems": {
@@ -280,14 +302,17 @@
       "zotlit:Open Zotero library": false
     }
   },
-  "active": "1f7b587f64cb15ac",
+  "active": "23f2623c00089ba2",
   "lastOpenFiles": [
-    "Arkhīf/Qawālib/zotlit-profile.youtube-course-literature-copy.md",
     "Marājiʿ/Mastering Layout Design - Graphic Design Course.md",
+    "The Supremacy Of Our Emotional Bracket.md",
+    "Marājiʿ/I Want to Discuss Surah Al-Kahf and Fyodor Dostoevsky.md",
+    "Arkhīf/Sijillāt/Mudawwanāt.base",
+    "Marājiʿ/وَٱلَّذِينَ ءَامَنُوٓاْ أَشَدُّ حُبًّا لِّلَّهِ.md",
+    "Arkhīf/Qawālib/zotlit-profile.youtube-course-literature-copy.md",
     "Arkhīf/Qawālib/zotlit-profile.video-reference-copy.md",
     "Marājiʿ/Fundamentals of Graphic Design.md",
     "The 7 Means Of Barakah Formula.md",
-    "Marājiʿ/وَٱلَّذِينَ ءَامَنُوٓاْ أَشَدُّ حُبًّا لِّلَّهِ.md",
     "Arkhīf/Murfaqāt/Pasted image 20261218095315.png",
     "Arkhīf/Murfaqāt/Pasted image 20261218094938.png",
     "Arkhīf/Murfaqāt/Pasted image 20261218094025.png",
@@ -317,16 +342,12 @@
     "Marājiʿ/You Believe in Qadr. So Why Does It Still Hurt_.md",
     "Arkhīf/Qawālib/Writer Reference.md",
     "Arkhīf/Sijillāt/Marājiʿ.base",
-    "Arkhīf/Sijillāt/Mudawwanāt.base",
     "Arkhīf/Sijillāt/Qur’ān.base",
     "Arkhīf/Sijillāt/Qawālib.base",
     "Marājiʿ/You Believe in Qadr. So Why Does It Still Hurt.md",
     "Marājiʿ/BKRNQWDW.md",
     "Arkhīf/Qawālib/zotlit-profile.newsletter-reference.md",
     "Marājiʿ/Imām Ibn al-Jawzī.md",
-    "The Divine Prudence In Anguish.md",
-    "Ambition, The Indicative Of Intellect.md",
-    "Punishment As The Embellishment Of It.md",
     "Arkhīf/Iṣdārāt/desktop.ini",
     "Arkhīf/Lawḥāt/11062026 - Ilmon'sVaultStructure.canvas",
     "Tiesin Workflow Overview V1.canvas"

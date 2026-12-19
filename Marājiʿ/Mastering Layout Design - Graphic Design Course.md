@@ -8,7 +8,7 @@ tags:
   - subjectType/webpage
 rating: 3
 zotero-key: 6JMWR7ZD
-zotlit-profile: Course Reference (ocrMuzprBBaR)
+zotlit-profile: YouTube Course Reference (ocrMuzprBBaR)
 ---
 # Mastering Layout Design: Graphic Design Course
 The **grid** helps us organize our elements in a way that feels balanced and easy to follow.
