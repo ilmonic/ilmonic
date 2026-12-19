@@ -2,7 +2,7 @@
   "cssTheme": "Baseline",
   "baseFontSizeAction": false,
   "baseFontSize": 18,
-  "theme": "moonstone",
+  "theme": "obsidian",
   "interfaceFontFamily": "Segoe UI",
   "showRibbon": true,
   "enabledCssSnippets": [

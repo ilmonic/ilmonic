@@ -2,13 +2,13 @@
 fullTitle: "Mastering Layout Design: Graphic Design Course"
 speaker: "[Satori Graphics](https://www.youtube.com/@SatoriGraphics)"
 url: http://www.youtube.com/playlist?list=PLbuKWrJ53TTo
-published: null
+published:
 tags:
   - noteType/reference
   - subjectType/webpage
 rating: 3
 zotero-key: 6JMWR7ZD
-zotlit-profile: Video Reference (ocrMuzprBBaR)
+zotlit-profile: Course Reference (ocrMuzprBBaR)
 ---
 # Mastering Layout Design: Graphic Design Course
 The **grid** helps us organize our elements in a way that feels balanced and easy to follow.

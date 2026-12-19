@@ -13,40 +13,29 @@
             "state": {
               "type": "markdown",
               "state": {
-                "file": "The 7 Means Of Barakah Formula.md",
+                "file": "Marājiʿ/Mastering Layout Design - Graphic Design Course.md",
                 "mode": "source",
                 "source": false
               },
               "icon": "lucide-file",
-              "title": "The 7 Means Of Barakah Formula"
+              "title": "Mastering Layout Design - Graphic Design Course"
             }
           },
           {
-            "id": "da91f51f3eed21eb",
-            "type": "leaf",
-            "state": {
-              "type": "zotlit-library",
-              "state": {},
-              "icon": "zotlit-mark",
-              "title": "Zotero library"
-            }
-          },
-          {
-            "id": "1ab7598aa5db2ffc",
+            "id": "e89a7e7a001fc432",
             "type": "leaf",
             "state": {
               "type": "markdown",
               "state": {
-                "file": "Marājiʿ/Fundamentals of Graphic Design.md",
+                "file": "Marājiʿ/وَٱلَّذِينَ ءَامَنُوٓاْ أَشَدُّ حُبًّا لِّلَّهِ.md",
                 "mode": "source",
                 "source": false
               },
               "icon": "lucide-file",
-              "title": "Fundamentals of Graphic Design"
+              "title": "وَٱلَّذِينَ ءَامَنُوٓاْ أَشَدُّ حُبًّا لِّلَّهِ"
             }
           }
-        ],
-        "currentTab": 2
+        ]
       }
     ],
     "direction": "vertical"
@@ -109,7 +98,7 @@
       }
     ],
     "direction": "horizontal",
-    "width": 265.5
+    "width": 253.5
   },
   "right": {
     "id": "09875ecb8b646b8f",
@@ -291,14 +280,18 @@
       "zotlit:Open Zotero library": false
     }
   },
-  "active": "1ab7598aa5db2ffc",
+  "active": "1f7b587f64cb15ac",
   "lastOpenFiles": [
+    "Arkhīf/Qawālib/zotlit-profile.youtube-course-literature-copy.md",
     "Marājiʿ/Mastering Layout Design - Graphic Design Course.md",
+    "Arkhīf/Qawālib/zotlit-profile.video-reference-copy.md",
+    "Marājiʿ/Fundamentals of Graphic Design.md",
+    "The 7 Means Of Barakah Formula.md",
+    "Marājiʿ/وَٱلَّذِينَ ءَامَنُوٓاْ أَشَدُّ حُبًّا لِّلَّهِ.md",
     "Arkhīf/Murfaqāt/Pasted image 20261218095315.png",
     "Arkhīf/Murfaqāt/Pasted image 20261218094938.png",
     "Arkhīf/Murfaqāt/Pasted image 20261218094025.png",
     "Arkhīf/Murfaqāt/Pasted image 20261218093508.png",
-    "Marājiʿ/Fundamentals of Graphic Design.md",
     "Arkhīf/Iṣdārāt/2026.12.17.Abberation/2026.12.17.Abberation_6.jpg",
     "Arkhīf/Iṣdārāt/2026.12.17.Abberation/2026.12.17.Abberation_5.jpg",
     "Arkhīf/Iṣdārāt/2026.12.17.Abberation/2026.12.17.Abberation_4.jpg",
@@ -307,7 +300,6 @@
     "Arkhīf/Iṣdārāt/2026.12.17.Abberation/2026.12.17.Abberation_1.jpg",
     "Arkhīf/Iṣdārāt/2026.12.17.Abberation",
     "Arkhīf/Iṣdārāt/New folder",
-    "Marājiʿ/وَٱلَّذِينَ ءَامَنُوٓاْ أَشَدُّ حُبًّا لِّلَّهِ.md",
     "Marājiʿ/The Psychology of Tahajud.md",
     "Marājiʿ/The Psychology of Tahajud - by mevy - mercimerci.md",
     "Arkhīf/Qawālib/zotlit-profile.book-reference-copy.md",
@@ -324,7 +316,6 @@
     "Marājiʿ/Captured Thoughts.md",
     "Marājiʿ/You Believe in Qadr. So Why Does It Still Hurt_.md",
     "Arkhīf/Qawālib/Writer Reference.md",
-    "The 7 Means Of Barakah Formula.md",
     "Arkhīf/Sijillāt/Marājiʿ.base",
     "Arkhīf/Sijillāt/Mudawwanāt.base",
     "Arkhīf/Sijillāt/Qur’ān.base",
@@ -337,7 +328,6 @@
     "Ambition, The Indicative Of Intellect.md",
     "Punishment As The Embellishment Of It.md",
     "Arkhīf/Iṣdārāt/desktop.ini",
-    "Punishment As Merciful Sin Remission.md",
     "Arkhīf/Lawḥāt/11062026 - Ilmon'sVaultStructure.canvas",
     "Tiesin Workflow Overview V1.canvas"
   ]
