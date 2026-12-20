@@ -1,14 +1,14 @@
 ---
 aliases:
-  - "Surah Ar-Rum"
-  - "Chapter 30"
+  - Surah Ar-Rum
+  - Chapter 30
 tags:
-  - "noteType/reference"
-  - "subjectType/surah"
+  - noteType/reference
+  - subjectType/surah
 surahNumber: 30
 surahArabicName: "[الروم](https://quran.com/30)"
 verses: 60
-revelationPlace: "makkah"
+revelationPlace: makkah
 revelationOrder: 84
 ---
 > [!question] <span class="quran-surah-name surah-30">الروم</span>

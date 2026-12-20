@@ -1,14 +1,14 @@
 ---
 aliases:
-  - "Surah Al-Balad"
-  - "Chapter 90"
+  - Surah Al-Balad
+  - Chapter 90
 tags:
-  - "noteType/reference"
-  - "subjectType/surah"
+  - noteType/reference
+  - subjectType/surah
 surahNumber: 90
 surahArabicName: "[البلد](https://quran.com/90)"
 verses: 20
-revelationPlace: "makkah"
+revelationPlace: makkah
 revelationOrder: 35
 ---
 > [!question] <span class="quran-surah-name surah-90">البلد</span>

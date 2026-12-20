@@ -1,14 +1,14 @@
 ---
 aliases:
-  - "Surah Al-Mutaffifin"
-  - "Chapter 83"
+  - Surah Al-Mutaffifin
+  - Chapter 83
 tags:
-  - "noteType/reference"
-  - "subjectType/surah"
+  - noteType/reference
+  - subjectType/surah
 surahNumber: 83
 surahArabicName: "[المطففين](https://quran.com/83)"
 verses: 36
-revelationPlace: "makkah"
+revelationPlace: makkah
 revelationOrder: 86
 ---
 > [!question] <span class="quran-surah-name surah-83">المطففين</span>

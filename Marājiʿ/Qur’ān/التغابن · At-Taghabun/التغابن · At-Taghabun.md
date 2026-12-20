@@ -1,14 +1,14 @@
 ---
 aliases:
-  - "Surah At-Taghabun"
-  - "Chapter 64"
+  - Surah At-Taghabun
+  - Chapter 64
 tags:
-  - "noteType/reference"
-  - "subjectType/surah"
+  - noteType/reference
+  - subjectType/surah
 surahNumber: 64
 surahArabicName: "[التغابن](https://quran.com/64)"
 verses: 18
-revelationPlace: "madinah"
+revelationPlace: madinah
 revelationOrder: 108
 ---
 > [!question] <span class="quran-surah-name surah-64">التغابن</span>

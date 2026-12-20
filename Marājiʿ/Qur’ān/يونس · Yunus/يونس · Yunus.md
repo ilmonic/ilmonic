@@ -1,14 +1,14 @@
 ---
 aliases:
-  - "Surah Yunus"
-  - "Chapter 10"
+  - Surah Yunus
+  - Chapter 10
 tags:
-  - "noteType/reference"
-  - "subjectType/surah"
+  - noteType/reference
+  - subjectType/surah
 surahNumber: 10
 surahArabicName: "[يونس](https://quran.com/10)"
 verses: 109
-revelationPlace: "makkah"
+revelationPlace: makkah
 revelationOrder: 51
 ---
 > [!question] <span class="quran-surah-name surah-10">يونس</span>

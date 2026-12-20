@@ -1,14 +1,14 @@
 ---
 aliases:
-  - "Surah As-Sajdah"
-  - "Chapter 32"
+  - Surah As-Sajdah
+  - Chapter 32
 tags:
-  - "noteType/reference"
-  - "subjectType/surah"
+  - noteType/reference
+  - subjectType/surah
 surahNumber: 32
 surahArabicName: "[السجدة](https://quran.com/32)"
 verses: 30
-revelationPlace: "makkah"
+revelationPlace: makkah
 revelationOrder: 75
 ---
 > [!question] <span class="quran-surah-name surah-32">السجدة</span>

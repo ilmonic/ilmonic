@@ -1,14 +1,14 @@
 ---
 aliases:
-  - "Surah Al-Munafiqun"
-  - "Chapter 63"
+  - Surah Al-Munafiqun
+  - Chapter 63
 tags:
-  - "noteType/reference"
-  - "subjectType/surah"
+  - noteType/reference
+  - subjectType/surah
 surahNumber: 63
 surahArabicName: "[المنافقون](https://quran.com/63)"
 verses: 11
-revelationPlace: "madinah"
+revelationPlace: madinah
 revelationOrder: 104
 ---
 > [!question] <span class="quran-surah-name surah-63">المنافقون</span>

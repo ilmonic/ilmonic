@@ -1,6 +1,5 @@
 ---
-fullTitle: "[The Psychology of
-  Tahajud](https://mercimerci.substack.com/p/the-psychology-of-tahajud)"
+fullTitle: "[The Psychology of Tahajud](https://mercimerci.substack.com/p/the-psychology-of-tahajud)"
 abstract: I’ve been thinking a lot about tahajud lately.
 publishDate: 2026.01.01
 writers:
@@ -14,7 +13,7 @@ zotlit-profile: Newsletter Reference (uM8b2Rt70WXF)
 ---
 # Mudawwanāt
 
-![[Mudawwanāt.base#LiteratureOnThisNewsletter]]
+![[Mudawwanāt.base#MudawwanātOnThisMarjiʿ]]
 
 # [Annotations](zotero://select/library/items/XAQXYARK)
 

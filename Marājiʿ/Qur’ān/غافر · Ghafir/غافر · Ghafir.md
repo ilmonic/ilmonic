@@ -1,14 +1,14 @@
 ---
 aliases:
-  - "Surah Ghafir"
-  - "Chapter 40"
+  - Surah Ghafir
+  - Chapter 40
 tags:
-  - "noteType/reference"
-  - "subjectType/surah"
+  - noteType/reference
+  - subjectType/surah
 surahNumber: 40
 surahArabicName: "[غافر](https://quran.com/40)"
 verses: 85
-revelationPlace: "makkah"
+revelationPlace: makkah
 revelationOrder: 60
 ---
 > [!question] <span class="quran-surah-name surah-40">غافر</span>

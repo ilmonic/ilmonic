@@ -28,7 +28,9 @@ frontmatter:
   - key: rating
     value:
       $eval: "3"
-match: {"and":["itemType == \"videoRecording\""]}
+match:
+  and:
+    - itemType == "videoRecording"
 ---
 # {{ zt.title }}
 

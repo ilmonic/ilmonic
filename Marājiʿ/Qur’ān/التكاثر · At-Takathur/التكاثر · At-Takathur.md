@@ -1,14 +1,14 @@
 ---
 aliases:
-  - "Surah At-Takathur"
-  - "Chapter 102"
+  - Surah At-Takathur
+  - Chapter 102
 tags:
-  - "noteType/reference"
-  - "subjectType/surah"
+  - noteType/reference
+  - subjectType/surah
 surahNumber: 102
 surahArabicName: "[التكاثر](https://quran.com/102)"
 verses: 8
-revelationPlace: "makkah"
+revelationPlace: makkah
 revelationOrder: 16
 ---
 > [!question] <span class="quran-surah-name surah-102">التكاثر</span>

@@ -1,14 +1,14 @@
 ---
 aliases:
-  - "Surah Al-Ikhlas"
-  - "Chapter 112"
+  - Surah Al-Ikhlas
+  - Chapter 112
 tags:
-  - "noteType/reference"
-  - "subjectType/surah"
+  - noteType/reference
+  - subjectType/surah
 surahNumber: 112
 surahArabicName: "[الإخلاص](https://quran.com/112)"
 verses: 4
-revelationPlace: "makkah"
+revelationPlace: makkah
 revelationOrder: 22
 ---
 > [!question] <span class="quran-surah-name surah-112">الإخلاص</span>

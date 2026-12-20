@@ -1,14 +1,14 @@
 ---
 aliases:
-  - "Surah Al-Fath"
-  - "Chapter 48"
+  - Surah Al-Fath
+  - Chapter 48
 tags:
-  - "noteType/reference"
-  - "subjectType/surah"
+  - noteType/reference
+  - subjectType/surah
 surahNumber: 48
 surahArabicName: "[الفتح](https://quran.com/48)"
 verses: 29
-revelationPlace: "madinah"
+revelationPlace: madinah
 revelationOrder: 111
 ---
 > [!question] <span class="quran-surah-name surah-48">الفتح</span>

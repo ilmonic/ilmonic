@@ -1,14 +1,14 @@
 ---
 aliases:
-  - "Surah Al-Mursalat"
-  - "Chapter 77"
+  - Surah Al-Mursalat
+  - Chapter 77
 tags:
-  - "noteType/reference"
-  - "subjectType/surah"
+  - noteType/reference
+  - subjectType/surah
 surahNumber: 77
 surahArabicName: "[المرسلات](https://quran.com/77)"
 verses: 50
-revelationPlace: "makkah"
+revelationPlace: makkah
 revelationOrder: 33
 ---
 > [!question] <span class="quran-surah-name surah-77">المرسلات</span>

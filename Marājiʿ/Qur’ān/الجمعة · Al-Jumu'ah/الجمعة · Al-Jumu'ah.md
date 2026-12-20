@@ -1,14 +1,14 @@
 ---
 aliases:
-  - "Surah Al-Jumu'ah"
-  - "Chapter 62"
+  - Surah Al-Jumu'ah
+  - Chapter 62
 tags:
-  - "noteType/reference"
-  - "subjectType/surah"
+  - noteType/reference
+  - subjectType/surah
 surahNumber: 62
 surahArabicName: "[الجمعة](https://quran.com/62)"
 verses: 11
-revelationPlace: "madinah"
+revelationPlace: madinah
 revelationOrder: 110
 ---
 > [!question] <span class="quran-surah-name surah-62">الجمعة</span>

@@ -1,14 +1,14 @@
 ---
 aliases:
-  - "Surah Al-Mu'minun"
-  - "Chapter 23"
+  - Surah Al-Mu'minun
+  - Chapter 23
 tags:
-  - "noteType/reference"
-  - "subjectType/surah"
+  - noteType/reference
+  - subjectType/surah
 surahNumber: 23
 surahArabicName: "[المؤمنون](https://quran.com/23)"
 verses: 118
-revelationPlace: "makkah"
+revelationPlace: makkah
 revelationOrder: 74
 ---
 > [!question] <span class="quran-surah-name surah-23">المؤمنون</span>

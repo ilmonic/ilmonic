@@ -1,14 +1,14 @@
 ---
 aliases:
-  - "Surah Al-Qiyamah"
-  - "Chapter 75"
+  - Surah Al-Qiyamah
+  - Chapter 75
 tags:
-  - "noteType/reference"
-  - "subjectType/surah"
+  - noteType/reference
+  - subjectType/surah
 surahNumber: 75
 surahArabicName: "[القيامة](https://quran.com/75)"
 verses: 40
-revelationPlace: "makkah"
+revelationPlace: makkah
 revelationOrder: 31
 ---
 > [!question] <span class="quran-surah-name surah-75">القيامة</span>

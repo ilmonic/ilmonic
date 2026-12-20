@@ -1,14 +1,14 @@
 ---
 aliases:
-  - "Surah An-Najm"
-  - "Chapter 53"
+  - Surah An-Najm
+  - Chapter 53
 tags:
-  - "noteType/reference"
-  - "subjectType/surah"
+  - noteType/reference
+  - subjectType/surah
 surahNumber: 53
 surahArabicName: "[النجم](https://quran.com/53)"
 verses: 62
-revelationPlace: "makkah"
+revelationPlace: makkah
 revelationOrder: 23
 ---
 > [!question] <span class="quran-surah-name surah-53">النجم</span>

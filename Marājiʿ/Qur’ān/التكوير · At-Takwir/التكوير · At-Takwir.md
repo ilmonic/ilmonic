@@ -1,14 +1,14 @@
 ---
 aliases:
-  - "Surah At-Takwir"
-  - "Chapter 81"
+  - Surah At-Takwir
+  - Chapter 81
 tags:
-  - "noteType/reference"
-  - "subjectType/surah"
+  - noteType/reference
+  - subjectType/surah
 surahNumber: 81
 surahArabicName: "[التكوير](https://quran.com/81)"
 verses: 29
-revelationPlace: "makkah"
+revelationPlace: makkah
 revelationOrder: 7
 ---
 > [!question] <span class="quran-surah-name surah-81">التكوير</span>

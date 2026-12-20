@@ -1,14 +1,14 @@
 ---
 aliases:
-  - "Surah Sad"
-  - "Chapter 38"
+  - Surah Sad
+  - Chapter 38
 tags:
-  - "noteType/reference"
-  - "subjectType/surah"
+  - noteType/reference
+  - subjectType/surah
 surahNumber: 38
 surahArabicName: "[ص](https://quran.com/38)"
 verses: 88
-revelationPlace: "makkah"
+revelationPlace: makkah
 revelationOrder: 38
 ---
 > [!question] <span class="quran-surah-name surah-38">ص</span>

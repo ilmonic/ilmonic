@@ -1,14 +1,14 @@
 ---
 aliases:
-  - "Surah Al-A'raf"
-  - "Chapter 7"
+  - Surah Al-A'raf
+  - Chapter 7
 tags:
-  - "noteType/reference"
-  - "subjectType/surah"
+  - noteType/reference
+  - subjectType/surah
 surahNumber: 7
 surahArabicName: "[الأعراف](https://quran.com/7)"
 verses: 206
-revelationPlace: "makkah"
+revelationPlace: makkah
 revelationOrder: 39
 ---
 > [!question] <span class="quran-surah-name surah-7">الأعراف</span>

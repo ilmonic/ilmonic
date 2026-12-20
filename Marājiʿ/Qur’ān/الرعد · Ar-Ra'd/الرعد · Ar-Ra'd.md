@@ -1,14 +1,14 @@
 ---
 aliases:
-  - "Surah Ar-Ra'd"
-  - "Chapter 13"
+  - Surah Ar-Ra'd
+  - Chapter 13
 tags:
-  - "noteType/reference"
-  - "subjectType/surah"
+  - noteType/reference
+  - subjectType/surah
 surahNumber: 13
 surahArabicName: "[الرعد](https://quran.com/13)"
 verses: 43
-revelationPlace: "madinah"
+revelationPlace: madinah
 revelationOrder: 96
 ---
 > [!question] <span class="quran-surah-name surah-13">الرعد</span>

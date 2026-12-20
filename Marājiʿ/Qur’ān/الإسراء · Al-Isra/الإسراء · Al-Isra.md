@@ -1,14 +1,14 @@
 ---
 aliases:
-  - "Surah Al-Isra"
-  - "Chapter 17"
+  - Surah Al-Isra
+  - Chapter 17
 tags:
-  - "noteType/reference"
-  - "subjectType/surah"
+  - noteType/reference
+  - subjectType/surah
 surahNumber: 17
 surahArabicName: "[الإسراء](https://quran.com/17)"
 verses: 111
-revelationPlace: "makkah"
+revelationPlace: makkah
 revelationOrder: 50
 ---
 > [!question] <span class="quran-surah-name surah-17">الإسراء</span>

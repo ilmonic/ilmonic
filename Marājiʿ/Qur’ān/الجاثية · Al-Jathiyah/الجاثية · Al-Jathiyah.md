@@ -1,14 +1,14 @@
 ---
 aliases:
-  - "Surah Al-Jathiyah"
-  - "Chapter 45"
+  - Surah Al-Jathiyah
+  - Chapter 45
 tags:
-  - "noteType/reference"
-  - "subjectType/surah"
+  - noteType/reference
+  - subjectType/surah
 surahNumber: 45
 surahArabicName: "[الجاثية](https://quran.com/45)"
 verses: 37
-revelationPlace: "makkah"
+revelationPlace: makkah
 revelationOrder: 65
 ---
 > [!question] <span class="quran-surah-name surah-45">الجاثية</span>

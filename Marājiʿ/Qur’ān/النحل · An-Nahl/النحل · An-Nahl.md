@@ -1,14 +1,14 @@
 ---
 aliases:
-  - "Surah An-Nahl"
-  - "Chapter 16"
+  - Surah An-Nahl
+  - Chapter 16
 tags:
-  - "noteType/reference"
-  - "subjectType/surah"
+  - noteType/reference
+  - subjectType/surah
 surahNumber: 16
 surahArabicName: "[النحل](https://quran.com/16)"
 verses: 128
-revelationPlace: "makkah"
+revelationPlace: makkah
 revelationOrder: 70
 ---
 > [!question] <span class="quran-surah-name surah-16">النحل</span>

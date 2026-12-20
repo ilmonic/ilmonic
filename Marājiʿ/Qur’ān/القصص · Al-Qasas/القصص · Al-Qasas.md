@@ -1,14 +1,14 @@
 ---
 aliases:
-  - "Surah Al-Qasas"
-  - "Chapter 28"
+  - Surah Al-Qasas
+  - Chapter 28
 tags:
-  - "noteType/reference"
-  - "subjectType/surah"
+  - noteType/reference
+  - subjectType/surah
 surahNumber: 28
 surahArabicName: "[القصص](https://quran.com/28)"
 verses: 88
-revelationPlace: "makkah"
+revelationPlace: makkah
 revelationOrder: 49
 ---
 > [!question] <span class="quran-surah-name surah-28">القصص</span>

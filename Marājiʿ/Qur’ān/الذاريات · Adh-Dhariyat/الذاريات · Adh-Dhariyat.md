@@ -1,14 +1,14 @@
 ---
 aliases:
-  - "Surah Adh-Dhariyat"
-  - "Chapter 51"
+  - Surah Adh-Dhariyat
+  - Chapter 51
 tags:
-  - "noteType/reference"
-  - "subjectType/surah"
+  - noteType/reference
+  - subjectType/surah
 surahNumber: 51
 surahArabicName: "[الذاريات](https://quran.com/51)"
 verses: 60
-revelationPlace: "makkah"
+revelationPlace: makkah
 revelationOrder: 67
 ---
 > [!question] <span class="quran-surah-name surah-51">الذاريات</span>

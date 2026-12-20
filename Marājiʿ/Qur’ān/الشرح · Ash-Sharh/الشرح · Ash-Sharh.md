@@ -1,14 +1,14 @@
 ---
 aliases:
-  - "Surah Ash-Sharh"
-  - "Chapter 94"
+  - Surah Ash-Sharh
+  - Chapter 94
 tags:
-  - "noteType/reference"
-  - "subjectType/surah"
+  - noteType/reference
+  - subjectType/surah
 surahNumber: 94
 surahArabicName: "[الشرح](https://quran.com/94)"
 verses: 8
-revelationPlace: "makkah"
+revelationPlace: makkah
 revelationOrder: 12
 ---
 > [!question] <span class="quran-surah-name surah-94">الشرح</span>

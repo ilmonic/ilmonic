@@ -1,14 +1,14 @@
 ---
 aliases:
-  - "Surah Al-Infitar"
-  - "Chapter 82"
+  - Surah Al-Infitar
+  - Chapter 82
 tags:
-  - "noteType/reference"
-  - "subjectType/surah"
+  - noteType/reference
+  - subjectType/surah
 surahNumber: 82
 surahArabicName: "[الإنفطار](https://quran.com/82)"
 verses: 19
-revelationPlace: "makkah"
+revelationPlace: makkah
 revelationOrder: 82
 ---
 > [!question] <span class="quran-surah-name surah-82">الإنفطار</span>

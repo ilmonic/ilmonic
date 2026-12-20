@@ -1,14 +1,14 @@
 ---
 aliases:
-  - "Surah An-Naba"
-  - "Chapter 78"
+  - Surah An-Naba
+  - Chapter 78
 tags:
-  - "noteType/reference"
-  - "subjectType/surah"
+  - noteType/reference
+  - subjectType/surah
 surahNumber: 78
 surahArabicName: "[النبإ](https://quran.com/78)"
 verses: 40
-revelationPlace: "makkah"
+revelationPlace: makkah
 revelationOrder: 80
 ---
 > [!question] <span class="quran-surah-name surah-78">النبإ</span>

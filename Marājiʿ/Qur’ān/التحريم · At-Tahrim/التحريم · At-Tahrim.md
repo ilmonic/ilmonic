@@ -1,14 +1,14 @@
 ---
 aliases:
-  - "Surah At-Tahrim"
-  - "Chapter 66"
+  - Surah At-Tahrim
+  - Chapter 66
 tags:
-  - "noteType/reference"
-  - "subjectType/surah"
+  - noteType/reference
+  - subjectType/surah
 surahNumber: 66
 surahArabicName: "[التحريم](https://quran.com/66)"
 verses: 12
-revelationPlace: "madinah"
+revelationPlace: madinah
 revelationOrder: 107
 ---
 > [!question] <span class="quran-surah-name surah-66">التحريم</span>

@@ -1,14 +1,14 @@
 ---
 aliases:
-  - "Surah An-Naml"
-  - "Chapter 27"
+  - Surah An-Naml
+  - Chapter 27
 tags:
-  - "noteType/reference"
-  - "subjectType/surah"
+  - noteType/reference
+  - subjectType/surah
 surahNumber: 27
 surahArabicName: "[النمل](https://quran.com/27)"
 verses: 93
-revelationPlace: "makkah"
+revelationPlace: makkah
 revelationOrder: 48
 ---
 > [!question] <span class="quran-surah-name surah-27">النمل</span>

@@ -1,14 +1,14 @@
 ---
 aliases:
-  - "Surah Al-Kahf"
-  - "Chapter 18"
+  - Surah Al-Kahf
+  - Chapter 18
 tags:
-  - "noteType/reference"
-  - "subjectType/surah"
+  - noteType/reference
+  - subjectType/surah
 surahNumber: 18
 surahArabicName: "[الكهف](https://quran.com/18)"
 verses: 110
-revelationPlace: "makkah"
+revelationPlace: makkah
 revelationOrder: 69
 ---
 > [!question] <span class="quran-surah-name surah-18">الكهف</span>

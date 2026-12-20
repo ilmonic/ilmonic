@@ -1,14 +1,14 @@
 ---
 aliases:
-  - "Surah Al-Hashr"
-  - "Chapter 59"
+  - Surah Al-Hashr
+  - Chapter 59
 tags:
-  - "noteType/reference"
-  - "subjectType/surah"
+  - noteType/reference
+  - subjectType/surah
 surahNumber: 59
 surahArabicName: "[الحشر](https://quran.com/59)"
 verses: 24
-revelationPlace: "madinah"
+revelationPlace: madinah
 revelationOrder: 101
 ---
 > [!question] <span class="quran-surah-name surah-59">الحشر</span>

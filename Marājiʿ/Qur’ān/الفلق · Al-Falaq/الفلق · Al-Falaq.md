@@ -1,14 +1,14 @@
 ---
 aliases:
-  - "Surah Al-Falaq"
-  - "Chapter 113"
+  - Surah Al-Falaq
+  - Chapter 113
 tags:
-  - "noteType/reference"
-  - "subjectType/surah"
+  - noteType/reference
+  - subjectType/surah
 surahNumber: 113
 surahArabicName: "[الفلق](https://quran.com/113)"
 verses: 5
-revelationPlace: "makkah"
+revelationPlace: makkah
 revelationOrder: 20
 ---
 > [!question] <span class="quran-surah-name surah-113">الفلق</span>

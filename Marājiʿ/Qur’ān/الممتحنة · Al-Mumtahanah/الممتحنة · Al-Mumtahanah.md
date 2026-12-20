@@ -1,14 +1,14 @@
 ---
 aliases:
-  - "Surah Al-Mumtahanah"
-  - "Chapter 60"
+  - Surah Al-Mumtahanah
+  - Chapter 60
 tags:
-  - "noteType/reference"
-  - "subjectType/surah"
+  - noteType/reference
+  - subjectType/surah
 surahNumber: 60
 surahArabicName: "[الممتحنة](https://quran.com/60)"
 verses: 13
-revelationPlace: "madinah"
+revelationPlace: madinah
 revelationOrder: 91
 ---
 > [!question] <span class="quran-surah-name surah-60">الممتحنة</span>

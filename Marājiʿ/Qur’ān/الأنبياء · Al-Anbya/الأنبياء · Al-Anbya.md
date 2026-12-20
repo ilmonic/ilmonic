@@ -1,14 +1,14 @@
 ---
 aliases:
-  - "Surah Al-Anbya"
-  - "Chapter 21"
+  - Surah Al-Anbya
+  - Chapter 21
 tags:
-  - "noteType/reference"
-  - "subjectType/surah"
+  - noteType/reference
+  - subjectType/surah
 surahNumber: 21
 surahArabicName: "[الأنبياء](https://quran.com/21)"
 verses: 112
-revelationPlace: "makkah"
+revelationPlace: makkah
 revelationOrder: 73
 ---
 > [!question] <span class="quran-surah-name surah-21">الأنبياء</span>

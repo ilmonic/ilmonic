@@ -1,14 +1,14 @@
 ---
 aliases:
-  - "Surah Fussilat"
-  - "Chapter 41"
+  - Surah Fussilat
+  - Chapter 41
 tags:
-  - "noteType/reference"
-  - "subjectType/surah"
+  - noteType/reference
+  - subjectType/surah
 surahNumber: 41
 surahArabicName: "[فصلت](https://quran.com/41)"
 verses: 54
-revelationPlace: "makkah"
+revelationPlace: makkah
 revelationOrder: 61
 ---
 > [!question] <span class="quran-surah-name surah-41">فصلت</span>

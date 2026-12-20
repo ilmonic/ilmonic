@@ -1,14 +1,14 @@
 ---
 aliases:
-  - "Surah Yusuf"
-  - "Chapter 12"
+  - Surah Yusuf
+  - Chapter 12
 tags:
-  - "noteType/reference"
-  - "subjectType/surah"
+  - noteType/reference
+  - subjectType/surah
 surahNumber: 12
 surahArabicName: "[يوسف](https://quran.com/12)"
 verses: 111
-revelationPlace: "makkah"
+revelationPlace: makkah
 revelationOrder: 53
 ---
 > [!question] <span class="quran-surah-name surah-12">يوسف</span>

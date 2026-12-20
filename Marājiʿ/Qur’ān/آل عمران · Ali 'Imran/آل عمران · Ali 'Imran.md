@@ -1,14 +1,14 @@
 ---
 aliases:
-  - "Surah Ali 'Imran"
-  - "Chapter 3"
+  - Surah Ali 'Imran
+  - Chapter 3
 tags:
-  - "noteType/reference"
-  - "subjectType/surah"
+  - noteType/reference
+  - subjectType/surah
 surahNumber: 3
 surahArabicName: "[آل عمران](https://quran.com/3)"
 verses: 200
-revelationPlace: "madinah"
+revelationPlace: madinah
 revelationOrder: 89
 ---
 > [!question] <span class="quran-surah-name surah-3">آل عمران</span>

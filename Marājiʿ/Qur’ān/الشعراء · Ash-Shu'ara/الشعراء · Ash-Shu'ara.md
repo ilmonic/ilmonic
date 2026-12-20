@@ -1,14 +1,14 @@
 ---
 aliases:
-  - "Surah Ash-Shu'ara"
-  - "Chapter 26"
+  - Surah Ash-Shu'ara
+  - Chapter 26
 tags:
-  - "noteType/reference"
-  - "subjectType/surah"
+  - noteType/reference
+  - subjectType/surah
 surahNumber: 26
 surahArabicName: "[الشعراء](https://quran.com/26)"
 verses: 227
-revelationPlace: "makkah"
+revelationPlace: makkah
 revelationOrder: 47
 ---
 > [!question] <span class="quran-surah-name surah-26">الشعراء</span>

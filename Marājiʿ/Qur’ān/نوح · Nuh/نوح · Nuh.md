@@ -1,14 +1,14 @@
 ---
 aliases:
-  - "Surah Nuh"
-  - "Chapter 71"
+  - Surah Nuh
+  - Chapter 71
 tags:
-  - "noteType/reference"
-  - "subjectType/surah"
+  - noteType/reference
+  - subjectType/surah
 surahNumber: 71
 surahArabicName: "[نوح](https://quran.com/71)"
 verses: 28
-revelationPlace: "makkah"
+revelationPlace: makkah
 revelationOrder: 71
 ---
 > [!question] <span class="quran-surah-name surah-71">نوح</span>

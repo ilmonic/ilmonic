@@ -1,7 +1,7 @@
 ---
 id: default
 name: Reference Book
-version: '1.4'
+version: "1.4"
 author: Ilmon
 contract: 3
 filename: |
@@ -11,15 +11,16 @@ frontmatter:
   - key: fullTitle
     expr: zt.title
   - key: arabicTitle
-    expr: "zt.extra.raw"
+    expr: zt.extra.raw
   - key: author
     expr: '"[[Marājiʿ/" | append: zt.authorsShort | append: "|" | append: zt.authorsShort | append: "]]"'
   - key: publisher
     expr: zt.publisher
   - key: tags
-    expr: "\"noteType/reference,subjectType/\" | append: zt.itemType | split: \",\""
+    expr: '"noteType/reference,subjectType/" | append: zt.itemType | split: ","'
   - key: rating
-    value: {"$eval":"3"}
+    value:
+      $eval: "3"
 description: Very cool automatic book template
 ---
 # Mudawwanāt

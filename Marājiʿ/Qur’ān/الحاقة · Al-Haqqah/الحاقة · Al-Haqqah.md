@@ -1,14 +1,14 @@
 ---
 aliases:
-  - "Surah Al-Haqqah"
-  - "Chapter 69"
+  - Surah Al-Haqqah
+  - Chapter 69
 tags:
-  - "noteType/reference"
-  - "subjectType/surah"
+  - noteType/reference
+  - subjectType/surah
 surahNumber: 69
 surahArabicName: "[الحاقة](https://quran.com/69)"
 verses: 52
-revelationPlace: "makkah"
+revelationPlace: makkah
 revelationOrder: 78
 ---
 > [!question] <span class="quran-surah-name surah-69">الحاقة</span>

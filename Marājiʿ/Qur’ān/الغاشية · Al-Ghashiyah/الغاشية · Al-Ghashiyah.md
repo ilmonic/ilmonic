@@ -1,14 +1,14 @@
 ---
 aliases:
-  - "Surah Al-Ghashiyah"
-  - "Chapter 88"
+  - Surah Al-Ghashiyah
+  - Chapter 88
 tags:
-  - "noteType/reference"
-  - "subjectType/surah"
+  - noteType/reference
+  - subjectType/surah
 surahNumber: 88
 surahArabicName: "[الغاشية](https://quran.com/88)"
 verses: 26
-revelationPlace: "makkah"
+revelationPlace: makkah
 revelationOrder: 68
 ---
 > [!question] <span class="quran-surah-name surah-88">الغاشية</span>

@@ -1,14 +1,14 @@
 ---
 aliases:
-  - "Surah Al-Ahqaf"
-  - "Chapter 46"
+  - Surah Al-Ahqaf
+  - Chapter 46
 tags:
-  - "noteType/reference"
-  - "subjectType/surah"
+  - noteType/reference
+  - subjectType/surah
 surahNumber: 46
 surahArabicName: "[الأحقاف](https://quran.com/46)"
 verses: 35
-revelationPlace: "makkah"
+revelationPlace: makkah
 revelationOrder: 66
 ---
 > [!question] <span class="quran-surah-name surah-46">الأحقاف</span>

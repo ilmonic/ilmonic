@@ -1,14 +1,14 @@
 ---
 aliases:
-  - "Surah Luqman"
-  - "Chapter 31"
+  - Surah Luqman
+  - Chapter 31
 tags:
-  - "noteType/reference"
-  - "subjectType/surah"
+  - noteType/reference
+  - subjectType/surah
 surahNumber: 31
 surahArabicName: "[لقمان](https://quran.com/31)"
 verses: 34
-revelationPlace: "makkah"
+revelationPlace: makkah
 revelationOrder: 57
 ---
 > [!question] <span class="quran-surah-name surah-31">لقمان</span>

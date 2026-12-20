@@ -13,27 +13,13 @@ views:
     columnSize:
       file.name: 459
   - type: table
-    name: LiteratureOnThisBook
+    name: MudawwanātOnThisMarjiʿ
     filters:
       and:
-        - list(book).contains(this)
+        - file.links.contains(this.file)
     order:
-      - chapterNumber
       - file.name
-      - chapterName
-    sort:
-      - property: chapterNumber
-        direction: DESC
-    columnSize:
-      note.chapterNumber: 13
-      file.name: 335
-      note.chapterName: 413
-  - type: table
-    name: LiteratureOnThisNewsletter
-    order:
-      - chapterNumber
-      - file.name
-      - chapterName
+      - file.tags
     sort:
       - property: chapterNumber
         direction: DESC

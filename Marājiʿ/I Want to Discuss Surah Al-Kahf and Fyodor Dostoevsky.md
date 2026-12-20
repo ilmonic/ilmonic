@@ -1,7 +1,5 @@
 ---
-fullTitle: "[I Want to Discuss Surah Al-Kahf and Fyodor
-  Dostoevsky](https://queqila.substack.com/p/i-want-to-discuss-surah-al-kahf-an\
-  d)"
+fullTitle: "[I Want to Discuss Surah Al-Kahf and Fyodor Dostoevsky](https://queqila.substack.com/p/i-want-to-discuss-surah-al-kahf-and)"
 abstract: I want both.
 publishDate: 2026.03.22
 writers:
@@ -15,7 +13,7 @@ zotlit-profile: Newsletter Reference (uM8b2Rt70WXF)
 ---
 # Mudawwanāt
 
-![[Mudawwanāt.base#LiteratureOnThisNewsletter]]
+![[Mudawwanāt.base#MudawwanātOnThisMarjiʿ]]
 
 # [Annotations](zotero://select/library/items/AUBKJLJA)
 

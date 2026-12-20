@@ -1,14 +1,14 @@
 ---
 aliases:
-  - "Surah Al-Qadr"
-  - "Chapter 97"
+  - Surah Al-Qadr
+  - Chapter 97
 tags:
-  - "noteType/reference"
-  - "subjectType/surah"
+  - noteType/reference
+  - subjectType/surah
 surahNumber: 97
 surahArabicName: "[القدر](https://quran.com/97)"
 verses: 5
-revelationPlace: "makkah"
+revelationPlace: makkah
 revelationOrder: 25
 ---
 > [!question] <span class="quran-surah-name surah-97">القدر</span>

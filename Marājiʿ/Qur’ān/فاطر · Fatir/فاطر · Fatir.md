@@ -1,14 +1,14 @@
 ---
 aliases:
-  - "Surah Fatir"
-  - "Chapter 35"
+  - Surah Fatir
+  - Chapter 35
 tags:
-  - "noteType/reference"
-  - "subjectType/surah"
+  - noteType/reference
+  - subjectType/surah
 surahNumber: 35
 surahArabicName: "[فاطر](https://quran.com/35)"
 verses: 45
-revelationPlace: "makkah"
+revelationPlace: makkah
 revelationOrder: 43
 ---
 > [!question] <span class="quran-surah-name surah-35">فاطر</span>

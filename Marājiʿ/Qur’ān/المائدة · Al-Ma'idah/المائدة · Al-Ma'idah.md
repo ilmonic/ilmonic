@@ -1,14 +1,14 @@
 ---
 aliases:
-  - "Surah Al-Ma'idah"
-  - "Chapter 5"
+  - Surah Al-Ma'idah
+  - Chapter 5
 tags:
-  - "noteType/reference"
-  - "subjectType/surah"
+  - noteType/reference
+  - subjectType/surah
 surahNumber: 5
 surahArabicName: "[المائدة](https://quran.com/5)"
 verses: 120
-revelationPlace: "madinah"
+revelationPlace: madinah
 revelationOrder: 112
 ---
 > [!question] <span class="quran-surah-name surah-5">المائدة</span>

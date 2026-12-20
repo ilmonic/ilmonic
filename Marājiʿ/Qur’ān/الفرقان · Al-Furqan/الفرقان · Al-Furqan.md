@@ -1,14 +1,14 @@
 ---
 aliases:
-  - "Surah Al-Furqan"
-  - "Chapter 25"
+  - Surah Al-Furqan
+  - Chapter 25
 tags:
-  - "noteType/reference"
-  - "subjectType/surah"
+  - noteType/reference
+  - subjectType/surah
 surahNumber: 25
 surahArabicName: "[الفرقان](https://quran.com/25)"
 verses: 77
-revelationPlace: "makkah"
+revelationPlace: makkah
 revelationOrder: 42
 ---
 > [!question] <span class="quran-surah-name surah-25">الفرقان</span>

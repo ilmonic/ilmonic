@@ -1,14 +1,14 @@
 ---
 aliases:
-  - "Surah Al-Ma'un"
-  - "Chapter 107"
+  - Surah Al-Ma'un
+  - Chapter 107
 tags:
-  - "noteType/reference"
-  - "subjectType/surah"
+  - noteType/reference
+  - subjectType/surah
 surahNumber: 107
 surahArabicName: "[الماعون](https://quran.com/107)"
 verses: 7
-revelationPlace: "makkah"
+revelationPlace: makkah
 revelationOrder: 17
 ---
 > [!question] <span class="quran-surah-name surah-107">الماعون</span>

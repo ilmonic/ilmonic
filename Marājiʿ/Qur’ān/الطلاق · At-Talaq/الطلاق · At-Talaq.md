@@ -1,14 +1,14 @@
 ---
 aliases:
-  - "Surah At-Talaq"
-  - "Chapter 65"
+  - Surah At-Talaq
+  - Chapter 65
 tags:
-  - "noteType/reference"
-  - "subjectType/surah"
+  - noteType/reference
+  - subjectType/surah
 surahNumber: 65
 surahArabicName: "[الطلاق](https://quran.com/65)"
 verses: 12
-revelationPlace: "madinah"
+revelationPlace: madinah
 revelationOrder: 99
 ---
 > [!question] <span class="quran-surah-name surah-65">الطلاق</span>

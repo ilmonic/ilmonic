@@ -1,14 +1,14 @@
 ---
 aliases:
-  - "Surah Al-Hujurat"
-  - "Chapter 49"
+  - Surah Al-Hujurat
+  - Chapter 49
 tags:
-  - "noteType/reference"
-  - "subjectType/surah"
+  - noteType/reference
+  - subjectType/surah
 surahNumber: 49
 surahArabicName: "[الحجرات](https://quran.com/49)"
 verses: 18
-revelationPlace: "madinah"
+revelationPlace: madinah
 revelationOrder: 106
 ---
 > [!question] <span class="quran-surah-name surah-49">الحجرات</span>

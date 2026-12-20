@@ -1,14 +1,14 @@
 ---
 aliases:
-  - "Surah Al-Hadid"
-  - "Chapter 57"
+  - Surah Al-Hadid
+  - Chapter 57
 tags:
-  - "noteType/reference"
-  - "subjectType/surah"
+  - noteType/reference
+  - subjectType/surah
 surahNumber: 57
 surahArabicName: "[الحديد](https://quran.com/57)"
 verses: 29
-revelationPlace: "madinah"
+revelationPlace: madinah
 revelationOrder: 94
 ---
 > [!question] <span class="quran-surah-name surah-57">الحديد</span>

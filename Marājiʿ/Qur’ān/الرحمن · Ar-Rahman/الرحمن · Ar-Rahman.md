@@ -1,14 +1,14 @@
 ---
 aliases:
-  - "Surah Ar-Rahman"
-  - "Chapter 55"
+  - Surah Ar-Rahman
+  - Chapter 55
 tags:
-  - "noteType/reference"
-  - "subjectType/surah"
+  - noteType/reference
+  - subjectType/surah
 surahNumber: 55
 surahArabicName: "[الرحمن](https://quran.com/55)"
 verses: 78
-revelationPlace: "madinah"
+revelationPlace: madinah
 revelationOrder: 97
 ---
 > [!question] <span class="quran-surah-name surah-55">الرحمن</span>

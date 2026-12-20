@@ -1,14 +1,14 @@
 ---
 aliases:
-  - "Surah Al-Fil"
-  - "Chapter 105"
+  - Surah Al-Fil
+  - Chapter 105
 tags:
-  - "noteType/reference"
-  - "subjectType/surah"
+  - noteType/reference
+  - subjectType/surah
 surahNumber: 105
 surahArabicName: "[الفيل](https://quran.com/105)"
 verses: 5
-revelationPlace: "makkah"
+revelationPlace: makkah
 revelationOrder: 19
 ---
 > [!question] <span class="quran-surah-name surah-105">الفيل</span>

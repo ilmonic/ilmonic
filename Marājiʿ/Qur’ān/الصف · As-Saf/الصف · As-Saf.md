@@ -1,14 +1,14 @@
 ---
 aliases:
-  - "Surah As-Saf"
-  - "Chapter 61"
+  - Surah As-Saf
+  - Chapter 61
 tags:
-  - "noteType/reference"
-  - "subjectType/surah"
+  - noteType/reference
+  - subjectType/surah
 surahNumber: 61
 surahArabicName: "[الصف](https://quran.com/61)"
 verses: 14
-revelationPlace: "madinah"
+revelationPlace: madinah
 revelationOrder: 109
 ---
 > [!question] <span class="quran-surah-name surah-61">الصف</span>

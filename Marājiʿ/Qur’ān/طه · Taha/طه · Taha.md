@@ -1,14 +1,14 @@
 ---
 aliases:
-  - "Surah Taha"
-  - "Chapter 20"
+  - Surah Taha
+  - Chapter 20
 tags:
-  - "noteType/reference"
-  - "subjectType/surah"
+  - noteType/reference
+  - subjectType/surah
 surahNumber: 20
 surahArabicName: "[طه](https://quran.com/20)"
 verses: 135
-revelationPlace: "makkah"
+revelationPlace: makkah
 revelationOrder: 45
 ---
 > [!question] <span class="quran-surah-name surah-20">طه</span>

@@ -1,14 +1,14 @@
 ---
 aliases:
-  - "Surah Ibrahim"
-  - "Chapter 14"
+  - Surah Ibrahim
+  - Chapter 14
 tags:
-  - "noteType/reference"
-  - "subjectType/surah"
+  - noteType/reference
+  - subjectType/surah
 surahNumber: 14
 surahArabicName: "[ابراهيم](https://quran.com/14)"
 verses: 52
-revelationPlace: "makkah"
+revelationPlace: makkah
 revelationOrder: 72
 ---
 > [!question] <span class="quran-surah-name surah-14">ابراهيم</span>

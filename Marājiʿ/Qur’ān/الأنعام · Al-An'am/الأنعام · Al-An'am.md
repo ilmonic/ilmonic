@@ -1,14 +1,14 @@
 ---
 aliases:
-  - "Surah Al-An'am"
-  - "Chapter 6"
+  - Surah Al-An'am
+  - Chapter 6
 tags:
-  - "noteType/reference"
-  - "subjectType/surah"
+  - noteType/reference
+  - subjectType/surah
 surahNumber: 6
 surahArabicName: "[الأنعام](https://quran.com/6)"
 verses: 165
-revelationPlace: "makkah"
+revelationPlace: makkah
 revelationOrder: 55
 ---
 > [!question] <span class="quran-surah-name surah-6">الأنعام</span>

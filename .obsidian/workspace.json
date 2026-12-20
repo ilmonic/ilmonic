@@ -13,12 +13,12 @@
             "state": {
               "type": "markdown",
               "state": {
-                "file": "Marājiʿ/Mastering Layout Design - Graphic Design Course.md",
+                "file": "Marājiʿ/I Want to Discuss Surah Al-Kahf and Fyodor Dostoevsky.md",
                 "mode": "source",
                 "source": false
               },
               "icon": "lucide-file",
-              "title": "Mastering Layout Design - Graphic Design Course"
+              "title": "I Want to Discuss Surah Al-Kahf and Fyodor Dostoevsky"
             }
           },
           {
@@ -29,53 +29,6 @@
               "state": {},
               "icon": "zotlit-mark",
               "title": "Zotero library"
-            }
-          },
-          {
-            "id": "7f6aa3e5bebabc74",
-            "type": "leaf",
-            "state": {
-              "type": "markdown",
-              "state": {
-                "file": "Marājiʿ/I Want to Discuss Surah Al-Kahf and Fyodor Dostoevsky.md",
-                "mode": "source",
-                "source": false
-              },
-              "icon": "lucide-file",
-              "title": "I Want to Discuss Surah Al-Kahf and Fyodor Dostoevsky"
-            }
-          },
-          {
-            "id": "8cedc6e49d4bf256",
-            "type": "leaf",
-            "state": {
-              "type": "bases",
-              "state": {
-                "file": "Arkhīf/Sijillāt/Mudawwanāt.base",
-                "viewName": "LiteratureOnThisNewsletter"
-              },
-              "icon": "lucide-table",
-              "title": "Mudawwanāt"
-            }
-          }
-        ]
-      },
-      {
-        "id": "cbe61d980ff00ef1",
-        "type": "tabs",
-        "children": [
-          {
-            "id": "23f2623c00089ba2",
-            "type": "leaf",
-            "state": {
-              "type": "markdown",
-              "state": {
-                "file": "The Supremacy Of Our Emotional Bracket.md",
-                "mode": "source",
-                "source": false
-              },
-              "icon": "lucide-file",
-              "title": "The Supremacy Of Our Emotional Bracket"
             }
           }
         ]
@@ -141,8 +94,7 @@
       }
     ],
     "direction": "horizontal",
-    "width": 253.5,
-    "collapsed": true
+    "width": 253.5
   },
   "right": {
     "id": "09875ecb8b646b8f",
@@ -192,7 +144,7 @@
             "state": {
               "type": "backlink",
               "state": {
-                "file": "The Supremacy Of Our Emotional Bracket.md",
+                "file": "Marājiʿ/I Want to Discuss Surah Al-Kahf and Fyodor Dostoevsky.md",
                 "collapseAll": true,
                 "extraContext": false,
                 "sortOrder": "alphabetical",
@@ -302,17 +254,30 @@
       "zotlit:Open Zotero library": false
     }
   },
-  "active": "23f2623c00089ba2",
+  "active": "1f7b587f64cb15ac",
   "lastOpenFiles": [
-    "Marājiʿ/Mastering Layout Design - Graphic Design Course.md",
+    "Mastering Layout Design - Graphic Design Course.md",
+    "Fundamentals of Graphic Design.md",
+    "Arkhīf/Qawālib/zotlit-profile.youtube-course-literature.md",
+    "Arkhīf/Qawālib/zotlit-profile.youtube-course-reference.md",
+    "Arkhīf/Qawālib/zotlit-profile.newsletter-reference.md",
     "The Supremacy Of Our Emotional Bracket.md",
-    "Marājiʿ/I Want to Discuss Surah Al-Kahf and Fyodor Dostoevsky.md",
+    "Preparation Is The Perpetual Pursuit.md",
     "Arkhīf/Sijillāt/Mudawwanāt.base",
-    "Marājiʿ/وَٱلَّذِينَ ءَامَنُوٓاْ أَشَدُّ حُبًّا لِّلَّهِ.md",
-    "Arkhīf/Qawālib/zotlit-profile.youtube-course-literature-copy.md",
-    "Arkhīf/Qawālib/zotlit-profile.video-reference-copy.md",
-    "Marājiʿ/Fundamentals of Graphic Design.md",
+    "The Boundless Divine Grace.md",
     "The 7 Means Of Barakah Formula.md",
+    "Arkhīf/Qawālib/zotlit-profile.book.md",
+    "Arkhīf/Qawālib/Ayah Reference.md",
+    "Arkhīf/Qawālib/zotlit-profile.video.md",
+    "Arkhīf/Qawālib/zotlit-profile.default.md",
+    "Arkhīf/Qawālib/Writer Reference.md",
+    "Arkhīf/Qawālib/zotlit-profile.book-reference-copy.md",
+    "Arkhīf/Qawālib/zotlit-profile.video-reference-copy.md",
+    "Arkhīf/Qawālib/zotlit-profile.youtube-course-literature-copy.md",
+    "Arkhīf/Sijillāt/Marājiʿ.base",
+    "Marājiʿ/I Want to Discuss Surah Al-Kahf and Fyodor Dostoevsky.md",
+    "Arkhīf/Sijillāt/Qawālib.base",
+    "Marājiʿ/وَٱلَّذِينَ ءَامَنُوٓاْ أَشَدُّ حُبًّا لِّلَّهِ.md",
     "Arkhīf/Murfaqāt/Pasted image 20261218095315.png",
     "Arkhīf/Murfaqāt/Pasted image 20261218094938.png",
     "Arkhīf/Murfaqāt/Pasted image 20261218094025.png",
@@ -327,8 +292,6 @@
     "Arkhīf/Iṣdārāt/New folder",
     "Marājiʿ/The Psychology of Tahajud.md",
     "Marājiʿ/The Psychology of Tahajud - by mevy - mercimerci.md",
-    "Arkhīf/Qawālib/zotlit-profile.book-reference-copy.md",
-    "Arkhīf/Qawālib/zotlit-profile.book.md",
     "Arkhīf/Iṣdārāt/2026.12.15.Love/2026.12.15.Love.af~lock~",
     "Arkhīf/Iṣdārāt/2026.12.15.Love/2026.12.15.Love.af",
     "Marājiʿ/ire.md",
@@ -337,17 +300,7 @@
     "Arkhīf/Qawālib/Author Reference.md",
     "Arkhīf/Qawālib/Book Literature.md",
     "Arkhīf/Qawālib/Permanent.md",
-    "Marājiʿ/Rebecca.md",
-    "Marājiʿ/Captured Thoughts.md",
-    "Marājiʿ/You Believe in Qadr. So Why Does It Still Hurt_.md",
-    "Arkhīf/Qawālib/Writer Reference.md",
-    "Arkhīf/Sijillāt/Marājiʿ.base",
     "Arkhīf/Sijillāt/Qur’ān.base",
-    "Arkhīf/Sijillāt/Qawālib.base",
-    "Marājiʿ/You Believe in Qadr. So Why Does It Still Hurt.md",
-    "Marājiʿ/BKRNQWDW.md",
-    "Arkhīf/Qawālib/zotlit-profile.newsletter-reference.md",
-    "Marājiʿ/Imām Ibn al-Jawzī.md",
     "Arkhīf/Iṣdārāt/desktop.ini",
     "Arkhīf/Lawḥāt/11062026 - Ilmon'sVaultStructure.canvas",
     "Tiesin Workflow Overview V1.canvas"

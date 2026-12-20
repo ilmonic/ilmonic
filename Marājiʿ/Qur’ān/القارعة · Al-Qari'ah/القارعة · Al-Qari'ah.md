@@ -1,14 +1,14 @@
 ---
 aliases:
-  - "Surah Al-Qari'ah"
-  - "Chapter 101"
+  - Surah Al-Qari'ah
+  - Chapter 101
 tags:
-  - "noteType/reference"
-  - "subjectType/surah"
+  - noteType/reference
+  - subjectType/surah
 surahNumber: 101
 surahArabicName: "[القارعة](https://quran.com/101)"
 verses: 11
-revelationPlace: "makkah"
+revelationPlace: makkah
 revelationOrder: 30
 ---
 > [!question] <span class="quran-surah-name surah-101">القارعة</span>

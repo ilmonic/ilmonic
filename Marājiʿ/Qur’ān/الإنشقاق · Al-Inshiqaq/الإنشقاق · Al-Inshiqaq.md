@@ -1,14 +1,14 @@
 ---
 aliases:
-  - "Surah Al-Inshiqaq"
-  - "Chapter 84"
+  - Surah Al-Inshiqaq
+  - Chapter 84
 tags:
-  - "noteType/reference"
-  - "subjectType/surah"
+  - noteType/reference
+  - subjectType/surah
 surahNumber: 84
 surahArabicName: "[الإنشقاق](https://quran.com/84)"
 verses: 25
-revelationPlace: "makkah"
+revelationPlace: makkah
 revelationOrder: 83
 ---
 > [!question] <span class="quran-surah-name surah-84">الإنشقاق</span>

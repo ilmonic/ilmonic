@@ -14,18 +14,21 @@ frontmatter:
   - key: publishDate
     expr: 'zt.date.value | date: "%Y.%m.%d"'
   - key: writers
-    expr: "\"[[Marājiʿ/\" | append: zt.creators[0] | append: \"|\" | append: zt.creators[0] | append: \"]];;;[[Marājiʿ/\" | append: zt.creators[1] | append: \"|\" | append: zt.creators[1] | append: \"]];;;[[Marājiʿ/\" | append: zt.creators[2] | append: \"|\" | append: zt.creators[2] | append: \"]];;;[[Marājiʿ/\" | append: zt.creators[3] | append: \"|\" | append: zt.creators[3] | append: \"]]END\" | remove: \"[[Marājiʿ/|]]\" | replace: \";;;;;;\", \";;;\" | replace: \";;;;;;\", \";;;\" | remove: \";;;END\" | remove: \"END\" | split: \";;;\""
+    expr: '"[[Marājiʿ/" | append: zt.creators[0] | append: "|" | append: zt.creators[0] | append: "]];;;[[Marājiʿ/" | append: zt.creators[1] | append: "|" | append: zt.creators[1] | append: "]];;;[[Marājiʿ/" | append: zt.creators[2] | append: "|" | append: zt.creators[2] | append: "]];;;[[Marājiʿ/" | append: zt.creators[3] | append: "|" | append: zt.creators[3] | append: "]]END" | remove: "[[Marājiʿ/|]]" | replace: ";;;;;;", ";;;" | replace: ";;;;;;", ";;;" | remove: ";;;END" | remove: "END" | split: ";;;"'
   - key: tags
-    expr: "\"noteType/reference,subjectType/newsletter\" | split: \",\""
+    expr: '"noteType/reference,subjectType/newsletter" | split: ","'
   - key: rating
     value:
       $eval: "3"
 description: Very cool automatic newsletter template
-match: {"and":["itemType == \"blogPost\"","type == \"Substack newsletter\""]}
+match:
+  and:
+    - itemType == "blogPost"
+    - type == "Substack newsletter"
 ---
 # Mudawwanāt
 
-![[Mudawwanāt.base#LiteratureOnThisNewsletter]]
+![[Mudawwanāt.base#MudawwanātOnThisMarjiʿ]]
 
 # [Annotations]({{ zt.backlink }})
 
@@ -45,7 +48,7 @@ views:
 
 --- zotlit:annotation ---
 {% bq %}
-[!Quote] [[Marājiʿ/{{ zt.parentItem.shortTitle }}|{{ zt.parentItem.shortTitle }}]] {% if zt.pageLabel and zt.pageLabel != "" %}Page [{{ zt.pageLabel }}]({{ zt.backlink }}){% else %}[Zotero]({{ zt.backlink }}){% endif %}
+[!Quote] [[Marājiʿ/{{ zt.parentItem.title }}|{{ zt.parentItem.title }}]] . {% if zt.pageLabel and zt.pageLabel != "" %}Page [{{ zt.pageLabel }}]({{ zt.backlink }}){% else %}[Zotero]({{ zt.backlink }}){% endif %}
 
 {{ zt.imgLink | embed }}{{ zt.text }}{% if zt.citation %} {{ zt.citation }}{% endif %}
 {% if zt.comment %}

@@ -1,9 +1,6 @@
 ---
-fullTitle: "[You Believe in Qadr. So Why Does It Still
-  Hurt?](https://soulfultherapistrebecca.substack.com/p/you-believe-in-qadr-so-\
-  why-does-it)"
-abstract: On wanting, letting go, and the gap between saying alhamdulillah and
-  actually meaning it.
+fullTitle: "[You Believe in Qadr. So Why Does It Still Hurt?](https://soulfultherapistrebecca.substack.com/p/you-believe-in-qadr-so-why-does-it)"
+abstract: On wanting, letting go, and the gap between saying alhamdulillah and actually meaning it.
 publishDate: 2026.03.13
 writer:
   - "[[Marājiʿ/Rebecca|Rebecca]]"
@@ -16,7 +13,7 @@ zotlit-profile: Newsletter Reference (uM8b2Rt70WXF)
 ---
 # Mudawwanāt
 
-![[Mudawwanāt.base#LiteratureOnThisNewsletter]]
+![[Mudawwanāt.base#MudawwanātOnThisMarjiʿ]]
 
 # [Annotations](zotero://select/library/items/BKRNQWDW)
 

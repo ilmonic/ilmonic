@@ -1,14 +1,14 @@
 ---
 aliases:
-  - "Surah Al-Mujadila"
-  - "Chapter 58"
+  - Surah Al-Mujadila
+  - Chapter 58
 tags:
-  - "noteType/reference"
-  - "subjectType/surah"
+  - noteType/reference
+  - subjectType/surah
 surahNumber: 58
 surahArabicName: "[المجادلة](https://quran.com/58)"
 verses: 22
-revelationPlace: "madinah"
+revelationPlace: madinah
 revelationOrder: 105
 ---
 > [!question] <span class="quran-surah-name surah-58">المجادلة</span>

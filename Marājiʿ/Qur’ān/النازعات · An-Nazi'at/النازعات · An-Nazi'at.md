@@ -1,14 +1,14 @@
 ---
 aliases:
-  - "Surah An-Nazi'at"
-  - "Chapter 79"
+  - Surah An-Nazi'at
+  - Chapter 79
 tags:
-  - "noteType/reference"
-  - "subjectType/surah"
+  - noteType/reference
+  - subjectType/surah
 surahNumber: 79
 surahArabicName: "[النازعات](https://quran.com/79)"
 verses: 46
-revelationPlace: "makkah"
+revelationPlace: makkah
 revelationOrder: 81
 ---
 > [!question] <span class="quran-surah-name surah-79">النازعات</span>

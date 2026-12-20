@@ -1,14 +1,14 @@
 ---
 aliases:
-  - "Surah At-Tawbah"
-  - "Chapter 9"
+  - Surah At-Tawbah
+  - Chapter 9
 tags:
-  - "noteType/reference"
-  - "subjectType/surah"
+  - noteType/reference
+  - subjectType/surah
 surahNumber: 9
 surahArabicName: "[التوبة](https://quran.com/9)"
 verses: 129
-revelationPlace: "madinah"
+revelationPlace: madinah
 revelationOrder: 113
 ---
 > [!question] <span class="quran-surah-name surah-9">التوبة</span>

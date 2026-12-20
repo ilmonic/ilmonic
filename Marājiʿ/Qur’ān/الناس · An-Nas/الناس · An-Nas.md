@@ -1,14 +1,14 @@
 ---
 aliases:
-  - "Surah An-Nas"
-  - "Chapter 114"
+  - Surah An-Nas
+  - Chapter 114
 tags:
-  - "noteType/reference"
-  - "subjectType/surah"
+  - noteType/reference
+  - subjectType/surah
 surahNumber: 114
 surahArabicName: "[الناس](https://quran.com/114)"
 verses: 6
-revelationPlace: "makkah"
+revelationPlace: makkah
 revelationOrder: 21
 ---
 > [!question] <span class="quran-surah-name surah-114">الناس</span>

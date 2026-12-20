@@ -1,14 +1,14 @@
 ---
 aliases:
-  - "Surah Al-Fatihah"
-  - "Chapter 1"
+  - Surah Al-Fatihah
+  - Chapter 1
 tags:
-  - "noteType/reference"
-  - "subjectType/surah"
+  - noteType/reference
+  - subjectType/surah
 surahNumber: 1
 surahArabicName: "[الفاتحة](https://quran.com/1)"
 verses: 7
-revelationPlace: "makkah"
+revelationPlace: makkah
 revelationOrder: 5
 ---
 > [!question] <span class="quran-surah-name surah-1">الفاتحة</span>

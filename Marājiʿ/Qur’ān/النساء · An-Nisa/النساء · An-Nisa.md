@@ -1,14 +1,14 @@
 ---
 aliases:
-  - "Surah An-Nisa"
-  - "Chapter 4"
+  - Surah An-Nisa
+  - Chapter 4
 tags:
-  - "noteType/reference"
-  - "subjectType/surah"
+  - noteType/reference
+  - subjectType/surah
 surahNumber: 4
 surahArabicName: "[النساء](https://quran.com/4)"
 verses: 176
-revelationPlace: "madinah"
+revelationPlace: madinah
 revelationOrder: 92
 ---
 > [!question] <span class="quran-surah-name surah-4">النساء</span>

@@ -1,14 +1,14 @@
 ---
 aliases:
-  - "Surah Al-Jinn"
-  - "Chapter 72"
+  - Surah Al-Jinn
+  - Chapter 72
 tags:
-  - "noteType/reference"
-  - "subjectType/surah"
+  - noteType/reference
+  - subjectType/surah
 surahNumber: 72
 surahArabicName: "[الجن](https://quran.com/72)"
 verses: 28
-revelationPlace: "makkah"
+revelationPlace: makkah
 revelationOrder: 40
 ---
 > [!question] <span class="quran-surah-name surah-72">الجن</span>

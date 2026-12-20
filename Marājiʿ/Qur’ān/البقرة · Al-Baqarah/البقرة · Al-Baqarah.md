@@ -1,14 +1,14 @@
 ---
 aliases:
-  - "Surah Al-Baqarah"
-  - "Chapter 2"
+  - Surah Al-Baqarah
+  - Chapter 2
 tags:
-  - "noteType/reference"
-  - "subjectType/surah"
+  - noteType/reference
+  - subjectType/surah
 surahNumber: 2
 surahArabicName: "[البقرة](https://quran.com/2)"
 verses: 286
-revelationPlace: "madinah"
+revelationPlace: madinah
 revelationOrder: 87
 ---
 > [!question] <span class="quran-surah-name surah-2">البقرة</span>

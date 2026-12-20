@@ -21,7 +21,9 @@ frontmatter:
     value:
       $eval: "3"
 description: Very cool automatic book template
-match: {"and":["itemType == \"book\""]}
+match:
+  and:
+    - itemType == "book"
 ---
 # Mudawwanāt
 

@@ -1,14 +1,14 @@
 ---
 aliases:
-  - "Surah Muhammad"
-  - "Chapter 47"
+  - Surah Muhammad
+  - Chapter 47
 tags:
-  - "noteType/reference"
-  - "subjectType/surah"
+  - noteType/reference
+  - subjectType/surah
 surahNumber: 47
 surahArabicName: "[محمد](https://quran.com/47)"
 verses: 38
-revelationPlace: "madinah"
+revelationPlace: madinah
 revelationOrder: 95
 ---
 > [!question] <span class="quran-surah-name surah-47">محمد</span>
