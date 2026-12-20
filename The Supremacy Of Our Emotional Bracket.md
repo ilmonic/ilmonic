@@ -1,11 +1,11 @@
 I've heard this somewhere:
 > *Date someone with the same frequency as you so you don't have to translate your soul for the rest of your life.*
 
-And I'd say there is more incentive than just a simple convenience:
+And I'd say there is more incentives to having such standards than just a simple convenience:
 
 **First**, dating someone outside ones "Emotional Bracket" is a disregard of both souls and a neglection of two emotional brackets that were set all important reasons.
 
-**Second**, life becomes enactment satisfying an underlying moral and pervasive promise of "you are my ever special person", and the clock is ticking based on how good of a deceiver you are to yourself and the other not so special person.
+**Second**, life becomes a perpetual enactment satisfying an underlying moral and pervasive promise of *"you are my ever special person"*, and the clock is ticking based on how good of a deceiver you are to yourself and the other not so special person.
 
 **Third**, you grow this moral burden of ever sustaining this highly resistant, self-depleting, degenerative illusion of a connection that was never there to sustain in the first place, and once drained you start investigating your own integrity and virtues.
 
