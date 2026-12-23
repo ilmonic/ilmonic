@@ -1,8 +1,15 @@
 ---
+fullTitle: "[The psychology of Barakah](https://aishaayyda.substack.com/p/the-psychology-of-barakah)"
+abstract: I used to wonder how some Muslims have Barakah in literally everything.
+publishDate: 2026.11.17
+writers:
+  - "[[Marājiʿ/Aiisha Dahir|Aiisha Dahir]]"
 tags:
-  - noteType/literature
   - subjectType/newsletter
-newsletter:
+  - noteType/literature
+rating: 2
+zotero-key: FEEGNNFJg6807942
+zotlit-profile: Newsletter Literature (uM8b2Rt70WXF)
 ---
 How is that we all know that one person with this profound seamlessness and effortlessness in their lives. And it's almost frustrating as if we are either:
 1. Genuinely missing out on secret formula/technique
@@ -74,4 +81,18 @@ Barakah enters a home when the Allah's names echoes through its walls. And Sujoo
 
 ![[Marājiʿ/Qur’ān/سبإ · Saba/سبإ · Saba · 39|34:39]]
 
+# [Annotations](zotero://select/groups/6807942/items/FEEGNNFJ)
+---
 
+```zotquery
+views:
+  - type: annotations
+    name: Annotations
+    from: annotations
+    filters: item == this.item
+    sort:
+      - property: attachment.dateAdded
+        direction: ASC
+      - property: sortIndex
+        direction: ASC
+```

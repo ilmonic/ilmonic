@@ -1,3 +1,16 @@
+---
+fullTitle: "[I Want to Discuss Surah Al-Kahf and Fyodor Dostoevsky](https://queqila.substack.com/p/i-want-to-discuss-surah-al-kahf-and)"
+abstract: I want both.
+publishDate: 2026.03.22
+writers:
+  - "[[Marājiʿ/Aqilah Jamaluddin|Aqilah Jamaluddin]]"
+tags:
+  - noteType/literature
+  - subjectType/newsletter
+rating: 2
+zotero-key: HM3ESKFIg6807942
+zotlit-profile: Newsletter Literature (uM8b2Rt70WXF)
+---
 I've heard this somewhere:
 > *Date someone with the same frequency as you so you don't have to translate your soul for the rest of your life.*
 
@@ -20,6 +33,18 @@ Determine the necessities and preconditions of a good life and live every day to
 Honestly genuine question:
 -> **What's the point of living without the preconditions you've set for it or the trials behind making those preconditions occur?**
 
-> [!Quote] [[Marājiʿ/I Want to Discuss Surah Al-Kahf and Fyodor Dostoevsky|I Want to Discuss Surah Al-Kahf and Fyodor Dostoevsky]] . [Zotero](zotero://open/library/items/G5WB5CX5?annotation=FRA6PXG7)
->
-> This is why finding your people matters so deeply. There is something that happens to your brain when you are in a room with someone who truly gets you, who lights up at the same references, who pushes back on your ideas in ways that sharpen, who laughs at the same specific things. I find it genuinely stimulating. Shared intellectual and emotional frequency is super nourishing. You think better. You feel safer to be more fully yourself.
+# [Annotations](zotero://select/groups/6807942/items/HM3ESKFI)
+---
+
+```zotquery
+views:
+  - type: annotations
+    name: Annotations
+    from: annotations
+    filters: item == this.item
+    sort:
+      - property: attachment.dateAdded
+        direction: ASC
+      - property: sortIndex
+        direction: ASC
+```

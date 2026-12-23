@@ -1,7 +1,7 @@
 ---
 id: uM8b2Rt70WXF
-name: Newsletter Reference
-version: "1.3"
+name: Newsletter Literature
+version: "1.5"
 author: Ilmon
 contract: 3
 filename: "{{ zt.title | default: zt.citationKey | default: zt.key }}{% suffix %}"
@@ -16,7 +16,7 @@ frontmatter:
   - key: writers
     expr: '"[[Marājiʿ/" | append: zt.creators[0] | append: "|" | append: zt.creators[0] | append: "]];;;[[Marājiʿ/" | append: zt.creators[1] | append: "|" | append: zt.creators[1] | append: "]];;;[[Marājiʿ/" | append: zt.creators[2] | append: "|" | append: zt.creators[2] | append: "]];;;[[Marājiʿ/" | append: zt.creators[3] | append: "|" | append: zt.creators[3] | append: "]]END" | remove: "[[Marājiʿ/|]]" | replace: ";;;;;;", ";;;" | replace: ";;;;;;", ";;;" | remove: ";;;END" | remove: "END" | split: ";;;"'
   - key: tags
-    expr: '"noteType/reference,subjectType/newsletter" | split: ","'
+    expr: '"noteType/literature,subjectType/newsletter" | split: ","'
   - key: rating
     value:
       $eval: "3"
@@ -25,12 +25,12 @@ match:
   and:
     - itemType == "blogPost"
     - type == "Substack newsletter"
+folder: ''
 ---
-# Mudawwanāt
-
-![[Mudawwanāt.base#MudawwanātOnThisMarjiʿ]]
+...
 
 # [Annotations]({{ zt.backlink }})
+---
 
 ```zotquery
 views:
@@ -44,7 +44,6 @@ views:
       - property: sortIndex
         direction: ASC
 ```
-
 
 --- zotlit:annotation ---
 {% bq %}
